@@ -20,11 +20,11 @@ func fill_exp(exp_cur, exp_max, lvl) -> void:
 	var percent = (float(exp_cur) / float(exp_max)) * 100.0
 	var formatted = "(%.2f%%)" % percent
 	
-	if lvl == 15:
+	if lvl == 30:
 		percent = 100
-		base_text = " EXP " + str(exp_cur) + " MAX LEVEL 15 "
+		base_text = " EXP " + str(int(exp_cur)) + " MAX LEVEL 30 "
 	else:
-		base_text = " EXP " + str(exp_cur) + " / " + str(exp_max) + " " + str(formatted) + " LEVEL " + str(lvl)
+		base_text = " EXP " + str(int(exp_cur)) + " / " + str(int(exp_max)) + " " + str(formatted) + " LEVEL " + str(int(lvl))
 
 	var font = label.get_theme_font("normal_font")
 	var font_size = label.get_theme_font_size("normal_font_size")

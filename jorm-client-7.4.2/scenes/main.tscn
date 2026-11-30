@@ -248,6 +248,17 @@ meta_underlined = false
 selection_enabled = true
 script = ExtResource("3_gkcnj")
 
+[node name="smooth_exp_bar" type="RichTextLabel" parent="canvas" unique_id=1608031217]
+offset_left = 392.0
+offset_top = 896.0
+offset_right = 1264.0
+offset_bottom = 916.0
+theme_override_fonts/normal_font = ExtResource("19_jxno8")
+bbcode_enabled = true
+text = "[#############################################    1/10  (10%)             ############################################]"
+scroll_active = false
+script = ExtResource("10_flati")
+
 [node name="mouse_click_options" type="RichTextLabel" parent="canvas" unique_id=1190637951]
 clip_contents = false
 offset_left = -304.0
@@ -278,17 +289,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 1
 color = Color(0.243137, 0, 0.243137, 1)
-
-[node name="smooth_exp_bar" type="RichTextLabel" parent="canvas" unique_id=1608031217]
-offset_left = 392.0
-offset_top = 896.0
-offset_right = 1264.0
-offset_bottom = 916.0
-theme_override_fonts/normal_font = ExtResource("19_jxno8")
-bbcode_enabled = true
-text = "[#############################################    1/10  (10%)             ############################################]"
-scroll_active = false
-script = ExtResource("10_flati")
 
 [node name="reload_client_button" type="Button" parent="canvas" unique_id=1117813866]
 offset_left = -128.0
