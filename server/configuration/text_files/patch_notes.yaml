@@ -34,12 +34,23 @@ versions:
     title: Synergies
     unixtime: 1775631568
     features:
+      - -- TANK -- 
       - Guard, Daimon and Bash now synergize
       - Guard stores damage that can be used for Bash
       - Daimon allows Guard to not break on damage received
+      - -- ROGUE -- 
+      - Sap shamelessly added from WoW
+      - Sap has no use requirements if you are stealthed
+      - Stealth has a chance to not be dispelled when struck
+      - Stealth halves all non stab damage / healing you do
+      - -- HEALER
       -
+      - -- MAGE --
       -
-      -
+      - -- OTHER --
+      - Brain Sap renamed to Brain Zap
+
+
   "191126":
     id: "191126"
     title: World

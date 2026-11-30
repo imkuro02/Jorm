@@ -65,6 +65,7 @@ class ActorStatManager:
         }
 
     def is_max_level(self):
+        # MAX LEVEL
         return self.stats[StatType.LVL] >= 30
             
     def gain_stat_points(self, stat=StatType.GRIT, points=1):
@@ -148,7 +149,7 @@ class SkillManager:
 
     def has_skill(self, skill_id):
         return self.skills.get(skill_id, 0) > 0
-        
+
     # modify skill script values
     def add_skill_script_values_modifiers(self, skill_id, script_value, value):
         self.skill_script_values_modifiers.append((skill_id, script_value, value))

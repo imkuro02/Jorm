@@ -274,11 +274,18 @@ colors = {
 
 
 def match_word(word: str, l: list, get_score=False):
+    # convert all to lowercase
+    word = word.lower()
+    _l = [x.lower() for x in l]
+
     # dont process empty, return first
     if not word.strip():
         return l[0]
 
-    best_match, best_score = process.extractOne(word, l)[:2]
+    best_match, best_score = process.extractOne(word, _l)[:2]
+    # get index of _l and then apply it to non lowercase list
+    best_match = l[_l.index(best_match)]
+
 
     if get_score:
         return best_match, best_score

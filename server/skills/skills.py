@@ -788,6 +788,7 @@ class SkillFinisher(SkillDamageByGritFlow):
 class SkillDamageByFlowApplyBleed(SkillDamageByFlow):
     def use(self):
         # super().use(dmg_stat_scale = StatType.FLOW, dmg_type = DamageType.PHYSICAL)
+
         damage_obj = super().use()
         return damage_obj
 
@@ -1260,6 +1261,34 @@ class SkillThorns(Skill):
             )
             self.other.affect_manager.set_affect_object(thorns_affect)
 
+class SkillSap(Skill):
+    def use(self):
+        other_in_order = self.other in self.user.room.combat.order
+        other_less_flow = self.other.stat_manager.stats[StatType.FLOW] <= self.user.stat_manager.stats[StatType.FLOW]
+        
+        affect = self.user.affect_manager.affects.get('Stealthed', None)
+        if affect == None:
+            if not other_less_flow:
+                self.user.send_line('Target has too much FLOW to be sapped by you.')
+                self.dont_finish_turn = True
+                return
+            if not other_in_order:
+                self.user.send_line('Target can only be sapped if they are acting after you.')
+                self.dont_finish_turn = True
+                return
+
+        super().use()
+        aff = affects.AffectSapped(
+            affect_source_actor=self.user,
+            affect_target_actor=self.other,
+            name="Sapped",
+            description=f"Sapped, cannot act. Breaks on damage",
+            get_prediction_string_append="(Sapped)",
+            get_prediction_string_clear=True,
+            turns=int(self.calculate_script_value(value = 'duration')),
+            dispellable = True,
+        )
+        self.other.affect_manager.set_affect_object(aff)
 
 class SkillStealth(Skill):
     def use(self):

@@ -220,6 +220,7 @@ class AffectDelayedAction(Affect):
 
         self.affect_target_actor.finish_turn()
 
+# XD stuns stunned 
 
 class AffectStunned(Affect):
     # called at start of turn
@@ -237,6 +238,28 @@ class AffectStunned(Affect):
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.affect_target_actor.finish_turn()
+
+class AffectSapped(Affect):
+    # called at start of turn
+    def __init__(self, *args, **kwargs):
+        if 'priority' not in kwargs:
+            kwargs['priority'] = 1
+        super().__init__(*args, **kwargs)
+
+    def set_turn(self):
+        super().set_turn()
+        list_pretty_name_objects = [self.affect_target_actor]
+        self.affect_target_actor.pretty_broadcast(
+            f"{self.affect_target_actor.id} are too sapped to act!",
+            f"{self.affect_target_actor.id} is too sapped to act!",
+            list_pretty_name_objects = list_pretty_name_objects
+        )
+        self.affect_target_actor.finish_turn()
+
+    def take_damage_before_calc(self, damage_obj: Damage):
+        if damage_obj.damage_type not in [DamageType.HEALING, DamageType.CANCELLED]:
+            self.on_finished()
+        return damage_obj 
 
 class AffectPrimed(Affect):
     def __init__(self, *args, **kwargs):
@@ -637,9 +660,9 @@ class AffectStealth(Affect):
         self.affect_target_actor.stat_manager.stats[StatType.FLOW] += self.new_stat
 
     def deal_damage(self, damage_obj: "Damage"):
-        self.on_finished(silent=False)
-        if damage_obj.damage_type != DamageType.PHYSICAL:
-            return damage_obj
+        #self.on_finished(silent=False)
+        #if damage_obj.damage_type != DamageType.PHYSICAL:
+        #    return damage_obj
 
         # systems.utils.debug_print(systems.utils.get_object_parent(damage_obj.damage_source_action))
         # return damage_obj
@@ -647,6 +670,7 @@ class AffectStealth(Affect):
             return damage_obj
 
         if damage_obj.damage_source_action.skill_id != "stab":
+            damage_obj.damage_value = int(damage_obj.damage_value * .5)
             return damage_obj
 
         damage_obj.damage_value += int(damage_obj.damage_value * self.bonus)
@@ -656,7 +680,9 @@ class AffectStealth(Affect):
         if damage_obj.damage_type != DamageType.HEALING:
             if damage_obj.damage_type == DamageType.PHYSICAL:
                 damage_obj.damage_value -= int(damage_obj.damage_value * self.bonus)
-            self.on_finished(silent=False)
+            broken = random.randint(0,100) >= max(self.bonus * 100, 90)
+            if broken:
+                self.on_finished(silent=False)
         return damage_obj
 
     def on_finished(self, silent=False):

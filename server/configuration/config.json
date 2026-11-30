@@ -1,5 +1,5 @@
 {
-    "SHA-256": "7af8f1a2c0c2d1c6e441ee84f6817c9f9a4e09efe140115dc438593139017e91",
+    "SHA-256": "e545005aa71a71964bb9493fe7035549eedf94304f24460f5f915955e1993ef1",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -4011,6 +4011,46 @@
                 ]
             }
         },
+        "sap": {
+            "skill_id": "sap",
+            "name": "Sap",
+            "description": "Sap a target, preventing them from acting for DURATION of turns.\nThe effect stops the moment they take ANY damage.\nSap cannot be used on targets that have acted this turn.\nSap cannot be used on targets with more FLOW than you.\nBeing stealthed ignores these requirements completely.\nSap cannot be resisted by HOLD or WARD.\n",
+            "script_to_run": "Sap",
+            "sound": "DAMAGE_PHYSICAL_DEALT",
+            "target_others_is_valid": true,
+            "target_item_is_valid": false,
+            "target_self_is_valid": false,
+            "can_use_in_combat": true,
+            "can_use_out_of_combat": false,
+            "can_be_passive": false,
+            "can_be_practiced": true,
+            "practice_cost": 1,
+            "level_req": 1.0,
+            "is_offensive": 1.0,
+            "end_turn": true,
+            "script_values": {
+                "levels": [
+                    1.0,
+                    1.0,
+                    3.0
+                ],
+                "cooldown": [
+                    3.0,
+                    3.0,
+                    1.0
+                ],
+                "duration": [
+                    3.0,
+                    99.0,
+                    1.0
+                ],
+                "charges": [
+                    6.0,
+                    99.0,
+                    2.0
+                ]
+            }
+        },
         "slash": {
             "skill_id": "slash",
             "name": "Slash",
@@ -4614,7 +4654,7 @@
         "stealth": {
             "skill_id": "stealth",
             "name": "Stealth",
-            "description": "Applies Stealth for DURATION of turns.\nGain BONUS% Flow.\nUsing Stab will deal BONUS% extra damage.\nReceiving any damage will instantly dispel Stealth.\nReceive BONUS% less physical damage.\n",
+            "description": "Applies Stealth for DURATION of turns.\nGain BONUS% Flow.\nUsing Stab will deal BONUS% extra damage.\nAll other skills deal half damage / healing while stealthed.\nBeing Stealthed removes some requirements for using Sap.\nReceiving any damage has a chance to dispel the stealth\nThe chance for not being dispelled is equal to BONUS%, up to 90%.\nReceive BONUS% less physical damage.\n",
             "script_to_run": "Stealth",
             "sound": "BUFF",
             "target_others_is_valid": false,
@@ -4645,9 +4685,9 @@
                     1.0
                 ],
                 "bonus": [
-                    15.0,
+                    25.0,
                     300.0,
-                    5.0
+                    25.0
                 ]
             }
         },
@@ -4948,7 +4988,7 @@
         },
         "pig_dash": {
             "skill_id": "pig_dash",
-            "name": "Swine Dash",
+            "name": "Swine Crash",
             "description": "Dash at multiple targets, acting like an AOE Bash..\n",
             "script_to_run": "PigDash",
             "sound": "DAMAGE_PHYSICAL_DEALT",
@@ -5268,7 +5308,7 @@
         },
         "brain_sap": {
             "skill_id": "brain_sap",
-            "name": "Brain Sap",
+            "name": "Brain Zap",
             "description": "Deal magical damage based on your Mind.\n",
             "script_to_run": "DamageByMind",
             "sound": "DAMAGE_MAGIC_DEALT",
