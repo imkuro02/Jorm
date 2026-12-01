@@ -77,7 +77,7 @@ def get_icon_item(obj):
                 continue
             icon = icon.replace(f'@c{index}', color)
             index += 1
-        icon = "\n".join(icon.split("\n")[:-1])
+        icon = "\n".join(icon.split("\n"))
 
     return icon
 
@@ -159,7 +159,7 @@ def get_icon_player(obj):
         icon.append(list_weapon[i])
         icon.append('\n')
 
-    icon_compiled = ''.join(icon)
+    icon_compiled = ''.join(icon)[:-1]
     return icon_compiled
 
 
@@ -175,10 +175,14 @@ def envelope_icon(obj, icon):
 def get_icon(obj):
     if type(obj).__name__ == 'Player':
         _icon = icon_ear_eye_nose(get_icon_player(obj))
+        #return 'X'+_icon+'Y'
         return _icon
+
     if systems.utils.get_object_parent(obj) == 'Item':
         _icon = icon_ear_eye_nose(get_icon_item(obj), remove = True)
+        #return 'X'+_icon+'Y'
         return _icon
+
     #icon_id = obj.npc_id
     icon_id = obj.icon_id
     icon_style = obj.status
@@ -192,7 +196,12 @@ def get_icon(obj):
         icon_art = ""
         for i in icon:
             icon_art += border + i + "\n"
+
+        icon_art = '\n'.join(icon)
+        
+        #return 'X'+icon_art+'Y'
         return icon_art
+
         
         
     icon_to_get = icon_id
@@ -201,10 +210,16 @@ def get_icon(obj):
         border = ""  #'@normal|  '
         icon = ICONS[icon_to_get]
         icon = icon.split("\n")
+
         icon_art = ""
         for i in icon:
             icon_art += border + i + "\n"
+        icon_art = '\n'.join(icon)
+
+        #return 'X'+icon_art+'Y'
         return icon_art
+
+
 
     return ''
 

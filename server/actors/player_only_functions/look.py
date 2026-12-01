@@ -788,7 +788,7 @@ def get_packed_icons(self, status = None):
         #    continue
         if len(icons) >= 8:
             continue
-        icon = i.get_icon(who_checks = self) 
+        icon = i.get_icon(who_checks = self)
         #icon = i.get_icon(who_checks = self) #get_icon(i.npc_id)
         #icon = i.get_icon(who_checks = self)[:-1] #get_icon(i.npc_id)
 
@@ -830,6 +830,10 @@ def get_packed_icons(self, status = None):
                 widths[index] = len(elem_raw)
 
             heights[index] += 1
+
+        #if elem_raw == '':
+        #    heights[index] -= 1
+            
         index += 1
 
     max_height = 0
@@ -897,6 +901,9 @@ def get_packed_icons(self, status = None):
         start += amount
         see.append(t.get_table())
     
+    padding_top = 1
+    padding_bot = 1
+    see = (['']*padding_top)+see+(['']*padding_bot)
     
     return see
 

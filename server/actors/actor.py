@@ -797,14 +797,18 @@ class Actor:
                     if type(self).__name__ != "Player":
                         output += '\n'+get_icon(self)
         '''
+
+
         if identifier != None:
             if type(identifier).__name__ == "Player":
                 if identifier.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-                    output += '\n'+get_icon(self)
+                    padding_top = 1
+                    padding_bot = 1
+                    output += ('\n'*padding_top)+('\n'*1)+get_icon(self)+('\n'*padding_bot)
 
         if True: #if not is_glancing:
             if self.description != None:
-                output += f"{Color.DESCRIPTION}{self.description}{Color.NORMAL}"
+                output += f"\n{Color.DESCRIPTION}{self.description}{Color.NORMAL}"
 
         if self.dont_join_fights:
             return output
