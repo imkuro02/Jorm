@@ -20,6 +20,7 @@ class SETTINGS:
     VIEW_MAP = "ViewMap"
     VIEW_MAP_WALLS = 'ViewMapWalls'
     VIEW_ASCII_ART = "ViewAsciiArt"
+    VIEW_ASCII_ART_COMBAT = "ViewAsciiArtCombat"
     PVP = "Pvp"
     RESET = "Reset"
     LOGOUT = "Logout"
@@ -49,6 +50,7 @@ class SETTINGS:
         VIEW_MAP,
         VIEW_MAP_WALLS,
         VIEW_ASCII_ART,
+        VIEW_ASCII_ART_COMBAT,
         PVP,
         RESET,
         LOGOUT,
@@ -83,6 +85,7 @@ class Settings:
             SETTINGS.VIEW_MAP: "Display ascii map on movement",
             SETTINGS.VIEW_MAP_WALLS: "Currently broken",
             SETTINGS.VIEW_ASCII_ART: "Display icons for mobs",
+            SETTINGS.VIEW_ASCII_ART_COMBAT: "Display icons during combat",
             SETTINGS.DEBUG: "Debug information",
             SETTINGS.ALIAS: "Shortcuts for long commands, \"help alias\" for more info",
             #SETTINGS.EGO: "EXP gain increased by 25% of ego, damage taken +100% of ego, damage dealt is damage/ego",
@@ -106,6 +109,7 @@ class Settings:
             SETTINGS.VIEW_MAP: True,
             SETTINGS.VIEW_MAP_WALLS: True,
             SETTINGS.VIEW_ASCII_ART: True,
+            SETTINGS.VIEW_ASCII_ART_COMBAT: True,
             SETTINGS.DEBUG: False,
             SETTINGS.DEBUGMUTED: False,
             SETTINGS.ALIAS: {},
@@ -360,6 +364,18 @@ class Settings:
                 self.settings[SETTINGS.VIEW_ASCII_ART] = self.true_or_false(value)
                 self.actor.send_line(
                     f"View Ascii Art enabled: {self.settings[SETTINGS.VIEW_ASCII_ART]}"
+                )
+
+            case SETTINGS.VIEW_ASCII_ART_COMBAT:
+                if len(line) == 1:
+                    self.actor.send_line(
+                        "View Ascii Art Combat setting needs an argument (on or off?)"
+                    )
+                    return
+                value = line[1]
+                self.settings[SETTINGS.VIEW_ASCII_ART_COMBAT] = self.true_or_false(value)
+                self.actor.send_line(
+                    f"View Ascii Art Combat enabled: {self.settings[SETTINGS.VIEW_ASCII_ART_COMBAT]}"
                 )
 
             case SETTINGS.VIEW_ROOM:

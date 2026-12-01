@@ -788,7 +788,9 @@ def get_packed_icons(self, status = None):
         #    continue
         if len(icons) >= 8:
             continue
-        icon = i.get_icon(who_checks = self) #get_icon(i.npc_id)
+        icon = i.get_icon(who_checks = self) 
+        #icon = i.get_icon(who_checks = self) #get_icon(i.npc_id)
+        #icon = i.get_icon(who_checks = self)[:-1] #get_icon(i.npc_id)
 
         #if self.protocol.enabled_godot:
         #    import configuration.config
@@ -954,7 +956,7 @@ def command_look(self, line, return_gmcp=False, short = False):
             if i == self:
                 _ = _.replace('is','are')
             see.append(_)
-
+        
         if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
             see.append('\n'.join(self.get_packed_icons()))
                 
