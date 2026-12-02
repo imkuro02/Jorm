@@ -22,11 +22,6 @@ import items.manager as items
 
 
 def command_scrap_dialog_start(self, player, line):
-    questions = {
-        'reforge':    'What do you want to scrap?',
-    }
-
-    options = {}
     reforges = {}
     for item in player.inventory_manager.items.values():
         if not item.can_tinker_with():
@@ -36,6 +31,13 @@ def command_scrap_dialog_start(self, player, line):
     if reforges == {}:
         player.send_line('You are lacking items to scrap')
         return
+        
+    questions = {
+        'reforge':    'What do you want to scrap?',
+    }
+
+    options = {}
+    
 
     options = {
         'reforge': reforges.copy(),
@@ -150,11 +152,6 @@ def command_scrap(self, line):
 
 
 def command_reforge_dialog_start(self, player, line):
-    questions = {
-        'reforge':    'What equipment do you want to reforge?',
-    }
-
-    options = {}
     reforges = {}
     for item in player.inventory_manager.items.values():
         if item.item_type != ItemType.EQUIPMENT:
@@ -166,6 +163,13 @@ def command_reforge_dialog_start(self, player, line):
     if reforges == {}:
         player.send_line('You are lacking items to reforge')
         return
+        
+    questions = {
+        'reforge':    'What equipment do you want to reforge?',
+    }
+
+    options = {}
+    
 
     options = {
         'reforge': reforges.copy(),
@@ -287,12 +291,6 @@ def command_reforge(self, line):
 
 
 def command_brew_dialog_start(self, player, line):
-    questions = {
-        'brew':    'What brew do you want to use?',
-        'herb':    'What herb do you want to use?',
-    }
-
-    options = {}
     brews = {}
     for item in player.inventory_manager.items.values():
         if 'custom_potion' != f'{item.premade_id}':
@@ -305,12 +303,22 @@ def command_brew_dialog_start(self, player, line):
         herbs[item.id] = item.name
 
     if herbs == {}:
-        player.send_line('You are lacking herbs')
+        player.send_line('You are lacking herbs (help brew)')
         return
 
-    if herbs == {}:
-        player.send_line('You are lacking brews')
+    if brews == {}:
+        player.send_line('You are lacking brews (help brew)')
         return
+
+    questions = {
+        'brew':    'What brew do you want to use?',
+        'herb':    'What herb do you want to use?',
+    }
+
+    options = {}
+    
+
+    
 
     options = {
         'brew': brews.copy(),

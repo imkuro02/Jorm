@@ -77,7 +77,7 @@ def get_icon_item(obj):
                 continue
             icon = icon.replace(f'@c{index}', color)
             index += 1
-        icon = "\n".join(icon.split("\n"))
+        icon = "\n".join(icon.split("\n")[:-1])
 
     return icon
 
