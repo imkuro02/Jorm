@@ -222,7 +222,7 @@ def check_if_skill_can_be_used(skill_object):
         if hp_cost >= user.stat_manager.stats[StatType.HP]:
             error(
                 user,
-                f"You need atleast {hp_cost + 1} {Color.stat[StatType.HP]}{StatType.name[StatType.HP]}{Color.BACK} to use {skill_name}",
+                f"Need atleast {Color.stat[StatType.HP]}{hp_cost + 1} {StatType.name[StatType.HP]}{Color.BACK} to use {skill_name}",
             )
             return False
     # if 'mp_cost' in skill['script_values']:
@@ -237,6 +237,7 @@ def check_if_skill_can_be_used(skill_object):
 
     #print(user.stat_manager.stats[StatType.HP], hp_cost)
     user.stat_manager.stats[StatType.HP] -= hp_cost
+    user.send_line(f'{Color.stat[StatType.HP]}{hp_cost} {StatType.name[StatType.HP]}{Color.NORMAL} sacrificed, {Color.stat[StatType.HP]}{user.stat_manager.stats[StatType.HP]}{Color.NORMAL} left.')
     # user.stat_manager.stats[StatType.MP] -= mp_cost
 
     return True

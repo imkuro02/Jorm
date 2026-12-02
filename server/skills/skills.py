@@ -789,11 +789,15 @@ class SkillDamageByFlowApplyBleed(SkillDamageByFlow):
     def use(self):
         # super().use(dmg_stat_scale = StatType.FLOW, dmg_type = DamageType.PHYSICAL)
 
-        damage_obj = super().use()
-        return damage_obj
+        self.damage_obj = super().use()
+        return self.damage_obj
 
     def after_use(self):
         bleed_damage = int(self.user.stat_manager.stats[StatType.LVL] / 2)
+        if self.damage_obj.damage_value == 0:
+            return
+        if self.damage_obj.damage_type == DamageType.CANCELLED:
+            return
         bleeding_affect = affects.AffectBleed(
             affect_source_actor=self.user,
             affect_target_actor=self.other,
@@ -825,8 +829,6 @@ class SkillBash(SkillDamageByGrit):
     def use(self):
         damage_obj = super().use()
         affect = self.user.affect_manager.affects.get('Primed', None)
-        print(self.user.affect_manager.affects)
-        print(affect)
         if affect == None:
             return damage_obj
 
@@ -834,8 +836,6 @@ class SkillBash(SkillDamageByGrit):
         affect.on_finished()
 
         return damage_obj
-
-
       
     def after_use(self):
         stunned_affect = affects.AffectStunned(
@@ -849,6 +849,37 @@ class SkillBash(SkillDamageByGrit):
             get_prediction_string_clear=True,
         )
         self.other.affect_manager.set_affect_object(stunned_affect)
+
+class SkillFlash(SkillDamageByMind):
+    def evaluate(self):
+        # if a target is set then the prio is 1000
+        if self.other != None:
+            return 1000
+
+        # by default get target by valid highest threat
+        self.other = self.set_other_by_threat()
+
+        # if no other is picked return 0
+        if self.other == None:
+            return 0
+            
+        return 2
+
+    def use(self):
+        damage_obj = super().use()
+        return damage_obj
+      
+    def after_use(self):
+        aff = affects.AffectFlashed(
+            affect_source_actor=self.user,
+            affect_target_actor=self.other,
+            name="Blinded",
+            description="Receives extra physical damage.",
+            turns=int(self.calculate_script_value(value = 'duration')),
+            dmg_amp = int(self.calculate_script_value(value = 'bonus')),
+            resisted_by=StatType.MAGARMOR,
+        )
+        self.other.affect_manager.set_affect_object(aff)
 
 class SkillPigDash(SkillBash):
     pass

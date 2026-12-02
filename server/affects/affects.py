@@ -370,17 +370,18 @@ class AffectNightmare(Affect):
             damage_obj.damage_type != DamageType.HEALING
             and damage_obj.damage_type != DamageType.CANCELLED
         ):
-            damage_obj.damage_taker_actor.room.combat.order.insert(
-                0, damage_obj.damage_taker_actor
-            )
+            #damage_obj.damage_taker_actor.room.combat.order.insert(
+            #    0, damage_obj.damage_taker_actor
+            #)
             
             # not tried yet
             #damage_obj.damage_taker_actor.ai.predict_use_best_skill()
             
-            
-            # damage_obj.damage_taker_actor.room.combat.current_actor = damage_obj.damage_taker_actor
-            #self.on_finished()
-            # damage_obj.damage_taker_actor.set_turn()
+            if damage_obj.damage_source_action.id != 'skill_id-brain_sap':
+                damage_obj.damage_taker_actor.room.combat.current_actor = damage_obj.damage_taker_actor
+                self.on_finished()
+                damage_obj.damage_taker_actor.set_turn()
+
         return damage_obj
 
     def on_finished(self, silent=False):
@@ -616,6 +617,34 @@ class AffectEthereal(Affect):
             )
         return damage_obj
 
+
+class AffectFlashed(Affect):
+    def __init__(self, *args, **kwargs):
+        self.dmg_amp = kwargs['dmg_amp']
+        super().__init__(*args, **kwargs)
+
+    def take_damage_before_calc(self, damage_obj: Damage):
+        if damage_obj.damage_type == DamageType.PHYSICAL:
+            damage_obj.damage_value = int(damage_obj.damage_value * self.dmg_amp)
+        
+        #if damage_obj.damage_type == DamageType.MAGICAL:
+        #    self.turns += 2
+        #if damage_obj.damage_type != DamageType.HEALING:
+        #    damage_obj.damage_value += 2 * self.turns
+        return damage_obj
+
+    def deal_damage(self, damage_obj: Damage):
+        if damage_obj.damage_type == DamageType.PHYSICAL:
+            damage_obj.damage_type = DamageType.CANCELLED
+            damage_obj.damage_value = 0
+            list_pretty_name_objects = [damage_obj.damage_source_actor]
+            damage_obj.damage_source_actor.pretty_broadcast(
+                f"{damage_obj.damage_source_actor.id} cannot deal physical damage since {damage_obj.damage_source_actor.id} are flashed",
+                f"{damage_obj.damage_source_actor.id} cannot deal physical damage since they are flashed",
+                list_pretty_name_objects = list_pretty_name_objects
+            )
+            self.on_finished()
+        return damage_obj
 
 class AffectBoostStat(Affect):
     def __init__(self, *args, **kwargs):

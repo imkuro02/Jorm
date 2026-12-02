@@ -48,9 +48,12 @@ versions:
       - -- HEALER -- 
       -   
       - -- MAGE --
-      -   
+      - Flash added, a small stun / damage amplifier
+      - Brain Zap does not wake up nightmared targets
+      - .
       - -- OTHER --
       - Brain Sap renamed to Brain Zap
+      - Skills that cost Life announce Life consumed / remaining
       - .
       - -- VERY OTHER --
       - VIEW_ASCII_ART_COMBAT setting added
