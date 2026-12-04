@@ -203,6 +203,21 @@ def command_sort(self, line):
         if self.inventory_manager.items[key].keep:
             self.raise_item(key)
 
+    # raise misc
+    for key in reversed(list(self.inventory_manager.items.keys())):
+        if self.inventory_manager.items[key].item_type == ItemType.MISC:
+            self.raise_item(key)
+
+    # raise consumable
+    for key in reversed(list(self.inventory_manager.items.keys())):
+        if self.inventory_manager.items[key].item_type == ItemType.CONSUMABLE:
+            self.raise_item(key)
+
+    # raise consumable
+    for key in reversed(list(self.inventory_manager.items.keys())):
+        if self.inventory_manager.items[key].item_type == ItemType.EQUIPMENT:
+            self.raise_item(key)
+
     # raise equipped
     for key in reversed(list(self.slots_manager.slots.keys())):
         self.raise_item(self.slots_manager.slots[key])
@@ -215,64 +230,22 @@ def command_sort(self, line):
 
 def command_inventory(self, line):
     columns = 1
-    items = self.inventory_manager.item_count()
-    if self.inventory_manager.get_inventory_limit() >= 21:
-        columns = 2
-    if self.inventory_manager.get_inventory_limit() >= 41:
-        columns = 3
-    columns = 1
     t = systems.utils.Table(columns)
-
     num = 1
     for i in self.inventory_manager.items:
         output = f"{num:2}. " + self.inventory_manager.items[i].pretty_name(self, show_affixes = True)
         num += 1
-
-        '''
-        if self.trade_manager.trade != None:
-            if (
-                i in self.trade_manager.trade.offers1
-                or i in self.trade_manager.trade.offers2
-            ):
-                output = output + f" ({Color.ITEM_TRADING}T{Color.NORMAL})"
-        '''
-
-        #if self.protocol.enabled_godot:
-        #    url = f'Identify {self.inventory_manager.items[i].pretty_name()}:identify {self.inventory_manager.items[i].id}'
-
-            
-        #    output = f'[url={url}]{output}[/url]'
-
+        
         t.add_data(output)
-        self.inventory_manager.items[i].new = False
 
-    """
-    free_slot_amount = self.inventory_manager.get_inventory_limit() - len(self.inventory_manager.items)
-    if free_slot_amount > 0:
-        for i in range(0, free_slot_amount):
-            t.add_data(f'{num:2}. ---')
-            num+=1
-    """
+        self.inventory_manager.items[i].new = False
 
     self.send_line(
         f"You carry ({self.inventory_manager.item_count()}/{self.inventory_manager.get_inventory_limit()}):\n"
         + t.get_table()
     )
 
-    """
-    for i in self.inventory_manager.items:
-        if self.inventory_manager.items[i].item_type == ItemType.EQUIPMENT:
-            output = output + f'{self.inventory_manager.items[i].name}'
-            if self.inventory_manager.items[i].equiped:   output = output + f' @green({self.inventory_manager.items[i].slot})@normal'
-            if self.inventory_manager.items[i].keep:      output = output + f' @red(K)@normal'
-            output = output + '\n'
-        else:
-            output = output + f'{self.inventory_manager.items[i].name}'
-            if self.inventory_manager.items[i].keep:      output = output + f' @red(K)@normal'
-            output = output + '\n'
 
-    self.send_line(output)
-    """
 
 
 @check_not_trading
