@@ -261,8 +261,10 @@ def command_follow(self, line = ''):
 @check_alive
 @check_not_in_party_or_is_party_leader
 def command_go(self, line = '', room_id = None):
+    skip_delay_text = False
     if self.factory.delayed_functions.remove_delayed_functions_by_caller_and_tag(caller = self, tag = 'movement') >= 1:
-        self.send_line('Traveling Cancelled')
+        #self.send_line('Traveling Cancelled')
+        skip_delay_text = True
 
     #if room_id is not none, skip checks, this means that its probably a teleport
     world = self.protocol.factory.world
@@ -360,7 +362,7 @@ def command_go(self, line = '', room_id = None):
         self.move_party_leader(room_id = new_room)
         return
 
-    if direction.delay_text == None:
+    if direction.delay_text == None or skip_delay_text:
         self.move_party_leader(room_id = new_room)
     else:
         delayed = direction.delay_text.split('\n')
