@@ -59,7 +59,7 @@ versions:
       - VIEW_ASCII_ART_COMBAT setting added
       - Tavern Key is consumed on fast travel
       - Room exits now support custom text displayed before entering
-      - You can now double go in a direction to skip entrance text
+      - Traveling Cancelled message replaced with delay text skip
   "191126":
     id: "191126"
     title: World
