@@ -23,7 +23,7 @@ wandering_mob_config = {
         'wander_pre_footprint_spawn_text':      'You hear something approaching from the #DIR#',
         'wander_pre_footprint_despawn_text':    '#SELF# arrives from #DIR#',
 
-        'wander_in_the_way_warning':            None,
+        #'wander_in_the_way_warning':            None,
     },
 
     'robot_tracks': {
@@ -39,7 +39,7 @@ wandering_mob_config = {
         'wander_pre_footprint_spawn_text':      'You hear something begin to rumble #DIR#',
         'wander_pre_footprint_despawn_text':    '#SELF# drives in from #DIR#',
 
-        'wander_in_the_way_warning':            'Beep boop, out of my way! #SELF# beeps in a playful tune',
+        #'wander_in_the_way_warning':            'Beep boop, out of my way! #SELF# beeps in a playful tune',
     },
 
     'snail_tracks': {
@@ -47,7 +47,7 @@ wandering_mob_config = {
         'wander_footprint_description':         'There is a trail of slime leading #DIR#, what do they belong to?',
         'wander_footprint_description_room':    'A trail of slime is leading #DIR#',
         'wander_footprint_spawn_text':          '#SELF# leaves a trail of slime behind.',
-        'wander_footprint_despawn_text':        'The slime trail leading #DIR# dry up and the trail goes cold.',
+        'wander_footprint_despawn_text':        'The slime trail leading #DIR# dries up and the trail goes cold.',
 
         'wander_pre_footprint_name':            'Trail of slime',
         'wander_pre_footprint_description':     'There is something rumbling #DIR#',
@@ -55,7 +55,7 @@ wandering_mob_config = {
         'wander_pre_footprint_spawn_text':      'You hear something begin to rumble #DIR#',
         'wander_pre_footprint_despawn_text':    '#SELF# creeps in from #DIR#',
 
-        'wander_in_the_way_warning':            None,
+        #'wander_in_the_way_warning':            None,
     }
 }
 class CustomWanderAroundMob(Npc):
@@ -87,7 +87,7 @@ class CustomWanderAroundMob(Npc):
         self.wander_pre_footprint_spawn_text =      'You hear something approaching from the #DIR#'
         self.wander_pre_footprint_despawn_text =    '#SELF# arrives from #DIR#'
         
-        self.wander_in_the_way_warning =            None
+        #self.wander_in_the_way_warning =            None
 
         wander_properties = [
             'wander_footprint_name',
@@ -100,7 +100,7 @@ class CustomWanderAroundMob(Npc):
             'wander_pre_footprint_description_room',
             'wander_pre_footprint_spawn_text',
             'wander_pre_footprint_despawn_text',
-            'wander_in_the_way_warning',
+            #'wander_in_the_way_warning',
         ]
 
         # _npcs rat+class=[CustomWanderAroundMob]+wandering_mob_config=[robot_tracks]
