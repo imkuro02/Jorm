@@ -65,6 +65,12 @@ edgeGroup.appendChild(edgeBlockedInput);
 edgeGroup.appendChild(label('blocked'));
 edgeGroup.appendChild(br());
 
+edgeGroup.appendChild(label('Delay Text'));
+const edgeDelayTextInput = document.createElement("textarea");
+edgeDelayTextInput.type = 'textarea';
+edgeGroup.appendChild(edgeDelayTextInput);
+edgeGroup.appendChild(br());
+
 const edgeSecretInput = document.createElement("input");
 edgeSecretInput.type = 'checkbox';
 edgeGroup.appendChild(edgeSecretInput);
@@ -120,6 +126,12 @@ function guiEdgeSetSelectedEdge(edge){
             edgeSecretInput.checked = false;
         }
 
+        if (typeof data['delay_text'] !== "undefined"){
+            edgeDelayTextInput.value = data['delay_text'];
+        } else {
+            edgeDelayTextInput.value = '';
+        }
+
         if (typeof data['item_required'] !== "undefined"){
             edgeItemRequiredInput.value = data['item_required'];
         } else {
@@ -156,8 +168,9 @@ function edge_save_json() {
         'item_required_consume': edgeItemRequiredConsumeInput.checked,
         'secret': edgeSecretInput.checked,
         'blocked': edgeBlockedInput.checked,
+        'delay_text': edgeDelayTextInput.value,
         'active_time_of_day': edgeActiveTimeOfDay.value,
-        'active_quest_state': edgeActiveQuestState.value
+        'active_quest_state': edgeActiveQuestState.value,
         
     };
 

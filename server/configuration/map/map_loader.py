@@ -158,12 +158,15 @@ def load_map():
                 "item_required_consume": False,
                 "active_time_of_day": None,
                 "active_quest_state": None,
+                "delay_text": None
             }
 
             if "secret" in json_data:
                 new_exit["secret"] = json_data["secret"]
             if "blocked" in json_data:
                 new_exit["blocked"] = json_data["blocked"]
+            if "delay_text" in json_data:
+                new_exit["delay_text"] = json_data["delay_text"]
             if "direction" in json_data:
                 new_exit["direction"] = json_data["direction"]
             else:

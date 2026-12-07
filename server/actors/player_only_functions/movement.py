@@ -360,6 +360,24 @@ def command_go(self, line = '', room_id = None):
         self.move_party_leader(room_id = new_room)
         return
 
+    if direction.delay_text == None:
+        self.move_party_leader(room_id = new_room)
+    else:
+        delayed = direction.delay_text.split('\n')
+        delay = 2
+        i = -delay
+        for d in delayed:
+            i += delay
+            self.factory.delayed_functions.add_delayed_function(
+                caller = self, tag = 'movement', delay = TICKRATE*i,
+                func=lambda d=d: self.send_line(d, sound = Audio.walk()),
+            )
+        self.factory.delayed_functions.add_delayed_function(
+            caller = self, tag = 'movement', delay = TICKRATE*(i+delay),
+            func=lambda: self.move_party_leader(room_id=new_room),
+        )
+
+    '''
     if direction.is_one_way_exit():
         self.factory.delayed_functions.add_delayed_function(
             caller = self, tag = 'movement', delay = TICKRATE*0,
@@ -383,7 +401,7 @@ def command_go(self, line = '', room_id = None):
         )
     else:
         self.move_party_leader(room_id = new_room)
-
+    '''
     
     
     

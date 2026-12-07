@@ -159,6 +159,7 @@ class Exit:
         item_required_consume=False,
         active_time_of_day=None,
         active_quest_state=None,
+        delay_text = None,
     ):
         self.room = room
         self.direction = direction
@@ -169,6 +170,7 @@ class Exit:
         self.item_required_consume = item_required_consume
         self.active_time_of_day = active_time_of_day
         self.active_quest_state = active_quest_state
+        self.delay_text = delay_text
 
     def is_one_way_exit(self):
         can_return = False
@@ -269,6 +271,7 @@ class Room:
                     "to_room_id": _exit.to_room_id,
                     "blocked": _exit.blocked,
                     "secret": _exit.secret,
+                    "delay_text": _exit.delay_text,
                     "item_required": _exit.item_required,
                     "item_required_consume": _exit.item_required_consume,
                     "active_time_of_day": _exit.active_time_of_day,
@@ -280,6 +283,7 @@ class Room:
                     "to_room_id": _exit["to_room_id"],
                     "blocked": _exit["blocked"],
                     "secret": _exit["secret"],
+                    "delay_text": _exit["delay_text"],
                     "item_required": _exit["item_required"],
                     "item_required_consume": _exit["item_required_consume"],
                     "active_time_of_day": _exit["active_time_of_day"],
@@ -293,6 +297,7 @@ class Room:
                     to_room_id=_exit_dict["to_room_id"],
                     blocked=_exit_dict["blocked"],
                     secret=_exit_dict["secret"],
+                    delay_text=_exit_dict["delay_text"],
                     item_required=_exit_dict["item_required"],
                     item_required_consume=_exit_dict["item_required_consume"],
                     active_time_of_day=_exit_dict["active_time_of_day"],

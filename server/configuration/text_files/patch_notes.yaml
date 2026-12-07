@@ -58,6 +58,7 @@ versions:
       - -- VERY OTHER --
       - VIEW_ASCII_ART_COMBAT setting added
       - Tavern Key is consumed on fast travel
+      - Room exits now support custom text displayed before entering
   "191126":
     id: "191126"
     title: World
