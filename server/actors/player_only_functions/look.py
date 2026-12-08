@@ -894,7 +894,13 @@ def get_packed_icons(self, status = None):
             icons_enemies.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
 
     for i in self.room.inventory_manager.items.values():
-        icons_items.append(i.get_icon(who_checks = self).split('\n')+[i.pretty_name(identifier = self)])
+        if i.invisible:
+            continue
+        icons_enemies.append(i.get_icon(who_checks = self, center = False).split('\n')+[i.pretty_name(identifier = self)])
+
+    icons_players.insert(0,['']*7)
+    icons_enemies.insert(0,['']*10)
+    #icons_items.insert(0,['']*10)
 
     def pack(icons, align_right = False):
         see = []
@@ -915,7 +921,7 @@ def get_packed_icons(self, status = None):
 
             index += 1
 
-        max_height = 0
+        max_height = 7
         for i in icons:
             if len(i) >= max_height:
                 max_height = len(i)
@@ -926,6 +932,9 @@ def get_packed_icons(self, status = None):
 
         # _npcs rat;_npcs spore;_npcs rat;_npcs skeleton_soldier;l
         # _npcs green_slime;_npcs skeleton_soldier;_npcs red_slime;_npcs blue_slime;_npcs rat;l
+
+        table_padding = 3
+
 
         def pack_counts(widths, heights, limit=82):
             _widths = []
@@ -941,7 +950,7 @@ def get_packed_icons(self, status = None):
                     total = 0
 
                 current.append(num)
-                total += num
+                total += num + table_padding
 
 
             if current:
@@ -951,12 +960,11 @@ def get_packed_icons(self, status = None):
             _widths = [len(w) for w in _widths]
             index = 0
             for w in _widths:
-                #print(heights[index:index+w])
-                _heights.append(max(heights[index:index+w]))
+                h = max(heights[index:index+w])
+                _heights.append(h)
                 index += w
 
             return _widths, _heights
-
 
 
 
@@ -973,12 +981,12 @@ def get_packed_icons(self, status = None):
                 padding.append(0)
                 continue
             from configuration.constants.screen import SCREEN
-            _padding = SCREEN.WIDTH - sum(widths[x:x+columns[i]])
+            _padding = SCREEN.WIDTH - sum(widths[x:x+columns[i]]) - (table_padding*len(widths[x:x+columns[i]])+1)
             #print('summing',x,x+columns[i])
             x += columns[i]
             padding.append(_padding)
 
-        #print(widths, heights, columns, padding)
+        print(widths, heights, columns, padding)
 
         
 
@@ -989,7 +997,7 @@ def get_packed_icons(self, status = None):
             height = heights[amount]
             amount = columns[amount]
             
-            t = systems.utils.Table(amount,3)
+            t = systems.utils.Table(amount,table_padding)
             for row in range(max_height-height, max_height):
                 #print(start)
                 _padding = ' '*padding[xxx]
@@ -1050,22 +1058,23 @@ def command_look(self, line, return_gmcp=False, short = False):
             #see_exits = see_exits[:-2]
             see.append("EXITS: [" + ''.join(see_exits)[:-2] +']')
 
-        index = 0
-        for i in room.get_actors(players_first = True).values():
-            index += 1
-            if index > 8:
-                see.append('and more....')
-                break
+        if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+            index = 0
+            for i in room.get_actors(players_first = True).values():
+                index += 1
+                if index > 8:
+                    see.append('and more....')
+                    break
 
-            _ = "" + i.pretty_name(identifier = self) + " is here"
-            if i.status == ActorStatusType.DEAD:
-                _ = _ + f" and is dead"
-            if i.status == ActorStatusType.FIGHTING:
-                _ = _ + f" and is fighting"
+                _ = "" + i.pretty_name(identifier = self) + " is here"
+                if i.status == ActorStatusType.DEAD:
+                    _ = _ + f" and is dead"
+                if i.status == ActorStatusType.FIGHTING:
+                    _ = _ + f" and is fighting"
 
-            if i == self:
-                _ = _.replace('is','are')
-            see.append(_)
+                if i == self:
+                    _ = _.replace('is','are')
+                see.append(_)
         
         if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
             see.append('\n'.join(self.get_packed_icons()))
@@ -1074,22 +1083,22 @@ def command_look(self, line, return_gmcp=False, short = False):
         #see += ('_' * SCREEN.WIDTH)
         #print(SCREEN.WIDTH)
         #see.append('@green\|/___\|/\|/__\|/______\|/__\|/_\|/\|/__\|/______\|/__\|/______\|/___@normal' )
-        from configuration.constants.textures import FLOOR
-        floor = getattr(FLOOR, self.room.get_floor_id(), FLOOR.DEFAULT)
-        see.append(floor)
+        if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+            from configuration.constants.textures import FLOOR
+            floor = getattr(FLOOR, self.room.get_floor_id(), FLOOR.DEFAULT)
+            see.append(floor)
 
+        if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+            if not room.inventory_manager.is_empty():
+                see_items = []
+                for i in room.inventory_manager.items.values():
+                    if i.invisible:
+                        continue
 
-        if not room.inventory_manager.is_empty():
-            see_items = []
-            for i in room.inventory_manager.items.values():
-                if i.invisible:
-                    continue
+                    see_items.append(f"{i.pretty_name(identifier = self)} is here")
 
-                see_items.append(f"{i.pretty_name(identifier = self)} is here")
-
-            if see_items != []:
-                see.append('\n'.join(see_items))
-
+                if see_items != []:
+                    see.append('\n'.join(see_items))
         see = '\n'.join(see)
 
 

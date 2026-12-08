@@ -147,6 +147,7 @@ class CustomWanderAroundMob(Npc):
         foot.footprint_leading_dir = dir
         foot.invisible = True
         foot.premade_id = 'footprints_something_blabla'
+        foot.icon_id = 'footprint'
         
         self.room.inventory_manager.add_item(foot)
         self.footprints.append(foot)
@@ -192,6 +193,7 @@ class CustomWanderAroundMob(Npc):
             corpse.footprint_leading_dir = _exit.direction
             corpse.invisible = True
             corpse.premade_id = 'footprints_something_blabla1'
+            corpse.icon_id = 'footprint'
             
             _exit.room.inventory_manager.add_item(corpse)
             self.pre_footprints.append(corpse)

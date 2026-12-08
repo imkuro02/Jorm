@@ -7,8 +7,8 @@ var states = {
 }
 @onready var MAIN = $".."
 @onready var current_song = states['Menu']
-@onready var vol_music = 100
-@onready var vol_master = 100
+@onready var vol_music = 0
+@onready var vol_master = 0
 @onready var vol_desired = 0
 
 func _ready():
@@ -25,11 +25,11 @@ func _process(_delta):
 	vol_desired = ((vol_master + vol_music - 200) * 0.30) + base
 	if (vol_master * vol_music == 0):
 		vol_desired = -1000
-	if vol_desired == last_desired:
-		return
+	#if vol_desired == last_desired:
+	#	return
 	last_desired = vol_desired
 	volume_db = last_desired
-	print(volume_db)
+	#print(volume_db)
 	
 	
 

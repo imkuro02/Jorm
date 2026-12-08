@@ -232,8 +232,8 @@ class Item:
         }
         return my_dict
 
-    def get_icon(self, who_checks):
-        return get_icon(self)
+    def get_icon(self, who_checks = None, center = True):
+        return get_icon(obj = self, center = center)
 
     def identify(self, identifier=None):
         output = f"{self.pretty_name(identifier)}"
@@ -242,7 +242,7 @@ class Item:
                 output += ' (in your inventory)'
 
             if identifier.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-                icon = get_icon(self)
+                icon = get_icon(obj = self)
                 if icon != '':
                     output += '\n'+icon
         output += '\n'

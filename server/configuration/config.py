@@ -59,7 +59,7 @@ def icon_normalize(icon, center = False, width = 8):
             new_icon.append(row)
     return new_icon
 
-def get_icon_item(obj):
+def get_icon_item(obj, center = True):
     if obj.icon_id not in ICONS:
         return ''
 
@@ -68,7 +68,7 @@ def get_icon_item(obj):
     icon += '\nscheme '+str(obj.icon_scheme)
 
     index = 1
-    icon = '\n'.join(icon_normalize(icon, center = True, width = 8))
+    icon = '\n'.join(icon_normalize(icon, center = center, width = 8))
 
     if icon.split('\n')[-1].strip().startswith('scheme'):
         colors = icon.split('\n')[-1].strip().split(' ')
@@ -172,14 +172,17 @@ def envelope_icon(obj, icon):
         _list.append(_a)
     return '\n'.join(_list)
 
-def get_icon(obj):
+def get_icon(obj, who_checks = None, center = True):
     if type(obj).__name__ == 'Player':
+        from configuration.constants.actor_status_type import ActorStatusType
+        if obj.status == ActorStatusType.DEAD:
+            return ICONS['dead']
         _icon = icon_ear_eye_nose(get_icon_player(obj))
         #return 'X'+_icon+'Y'
         return _icon
 
     if systems.utils.get_object_parent(obj) == 'Item':
-        _icon = icon_ear_eye_nose(get_icon_item(obj), remove = True)
+        _icon = icon_ear_eye_nose(get_icon_item(obj, center = center), remove = True)
         #return 'X'+_icon+'Y'
         return _icon
 

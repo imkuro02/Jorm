@@ -78,7 +78,7 @@ class AI:
             self.use_prediction(no_checks=True)
             self.actor.skill_manager.unlearn(skill_id=skill, amount=lvl)
             self.clear_prediction()
-            return 'DO NOT CONTINUE'
+            #return 'DO NOT CONTINUE'
         return False
 
     def has_prediction(self):

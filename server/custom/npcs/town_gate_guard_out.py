@@ -32,8 +32,9 @@ class CustomTownGuard(Npc):
 
         if self.room.combat != None:
             list_pretty_name_objects = [self]
-            self.pretty_broadcast(
-                None, f'"Cut that out at once!" yells {self.id}',
-                list_pretty_name_objects = list_pretty_name_objects
-            )
-            self.room.combat.combat_over()
+            if self.room.combat.round >= 2:
+                self.pretty_broadcast(
+                    None, f'"Cut that out at once!" yells {self.id}',
+                    list_pretty_name_objects = list_pretty_name_objects
+                )
+                self.room.combat.combat_over()

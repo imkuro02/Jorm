@@ -704,9 +704,9 @@ class Actor:
         output.append(name)
         output.append(Color.BACK)
 
-        if identifier != None:
-            if identifier.ai.target == self:
-                output.insert(0, '@normal(target)')
+        #if identifier != None:
+        #    if identifier.ai.target == self:
+        #        output.insert(0, '@normal(target)')
                 
         match type(identifier).__name__:
             case "Player":

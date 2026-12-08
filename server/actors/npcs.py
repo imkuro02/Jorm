@@ -424,11 +424,13 @@ class Npc(Actor):
         corpse = load_item(item_premade_id = 'corpse')
         corpse.item_properties['corpse_npc_name'] = self.name
         corpse.item_properties['corpse_npc_id'] = self.npc_id
+        corpse.icon_id = 'dead'
         corpse.after_init()
         
         self.room.inventory_manager.add_item(corpse)
 
     def die(self):
+        '''
         if self.room == None:
             super().die()
             return
@@ -438,6 +440,7 @@ class Npc(Actor):
         if self not in self.room.combat.participants.values():
             super().die()
             return
+        '''
 
         if super().die(unload=False) == 'DO NOT CONTINUE':
             return 'DO NOT CONTINUE'
@@ -448,40 +451,41 @@ class Npc(Actor):
         # AND / OR dying twice and displaying death message twice
         #if self.room.combat == None:
         #    return 'DO NOT CONTINUE'
+        if self.room == None:
+            return
+        if self.room.combat != None:
 
-        participants = room.combat.participants.values()
-        
+            participants = room.combat.participants.values()
 
+            room.world.kill_tracking.add_kill(self)
+            
+            for actor in participants:
+                if type(actor).__name__ == "Player":
+                    if actor.status == ActorStatusType.DEAD:
+                        continue
 
-        room.world.kill_tracking.add_kill(self)
-        
-        for actor in participants:
-            if type(actor).__name__ == "Player":
-                if actor.status == ActorStatusType.DEAD:
-                    continue
+                    actor.add_tracked_npcs_killed(npc_id = self.npc_id, amount = 1)
 
-                actor.add_tracked_npcs_killed(npc_id = self.npc_id, amount = 1)
+                    drop_exp = self.stat_manager.stats[StatType.LVL] * 2
+                    drop_exp = int(drop_exp * (1 + ((float(actor.settings_manager.get_value(SETTINGS.EGO))-1)/4)))
+                    #if actor.stat_manager.stats[StatType.EXP] == 0:
+                    #    drop_exp = 0
+                    #else:
+                    #    if drop_exp <= 0:
+                    #        drop_exp = 1
+                    actor.gain_exp(drop_exp)
+                    self.drop_loot(actor, room)
+                    
+                    # self.drop_loot_on_ground()
+                    proposal = ObjectiveCountProposal(
+                        OBJECTIVE_TYPES.KILL_X, self.npc_id, 1
+                    )
+                    actor.quest_manager.propose_objective_count_addition(proposal)
 
-                drop_exp = self.stat_manager.stats[StatType.LVL] * 2
-                drop_exp = int(drop_exp * (1 + ((float(actor.settings_manager.get_value(SETTINGS.EGO))-1)/4)))
-                #if actor.stat_manager.stats[StatType.EXP] == 0:
-                #    drop_exp = 0
-                #else:
-                #    if drop_exp <= 0:
-                #        drop_exp = 1
-                actor.gain_exp(drop_exp)
-                self.drop_loot(actor, room)
-                
-                # self.drop_loot_on_ground()
-                proposal = ObjectiveCountProposal(
-                    OBJECTIVE_TYPES.KILL_X, self.npc_id, 1
-                )
-                actor.quest_manager.propose_objective_count_addition(proposal)
-
-        #del room.actors[self.id]
-        if room.combat != None:
-            if self.id in room.combat.participants:
-                del room.combat.participants[self.id]
+            #del room.actors[self.id]
+            if room.combat != None:
+                if self.id in room.combat.participants:
+                    del room.combat.participants[self.id]
 
         self.drop_corpse()
 

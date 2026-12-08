@@ -1,3 +1,21 @@
+[id:dead]
+ _______
+|       |
+| R.I.P |
+)       ( 
+|_______|
+[end]
+
+[id:footprint]
+@bblack        Oooo.
+@bblack        (   )
+@bblack         )  /
+@bblack .oooO   (_/
+@bblack (   ) 
+@bblack \  (
+@bblack  \_)
+[end]
+
 [id:fdsaf]
 @green       ___
 @green     _(   )_

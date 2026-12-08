@@ -210,6 +210,9 @@ class Combat:
         for i in self.room.actors.values():
             if type(i).__name__ == "Player":
                 i.send_line("@yellowCombat over!@normal")
+                from actors.player_only_functions.settings import SETTINGS
+                if i.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_COMBAT):
+                    i.send_line('\n'.join(i.get_packed_icons()))
 
         participants = list(self.participants.values()).copy() 
         #for i in self.participants.values():

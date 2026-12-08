@@ -213,7 +213,7 @@ size_flags_horizontal = 3
 focus_mode = 2
 theme_override_fonts/normal_font = ExtResource("19_jxno8")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_723ol")
-text = "client version: 240426
+text = "client version: 081226
 "
 meta_underlined = false
 hint_underlined = false
@@ -228,8 +228,11 @@ focus_mode = 2
 theme_override_fonts/normal_font = ExtResource("19_jxno8")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_723ol")
 bbcode_enabled = true
-text = "client version: 221026
-"
+text = "client version: 081226
+
+
+
+ <3"
 meta_underlined = false
 hint_underlined = false
 selection_enabled = true
