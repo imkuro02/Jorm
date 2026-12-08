@@ -179,6 +179,7 @@ class AI:
         used_prediction = self.prediction
         self.clear_prediction()
 
+
         if used_prediction.dont_finish_turn:
             return True
         

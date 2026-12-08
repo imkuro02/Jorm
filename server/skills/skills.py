@@ -1862,6 +1862,9 @@ class SkillConsumeCorpse(SkillTargetItem):
         for i in self.user.room.inventory_manager.items.values():
             items.append(i)
 
+        for i in self.user.inventory_manager.items.values():
+            items.append(i)
+
         for i in items:
             if 'corpse_npc_id' in i.item_properties:
                 return i
@@ -1894,27 +1897,17 @@ class SkillConsumeCorpse(SkillTargetItem):
             self.user.send_line(f'There are no corpses to eat')
             return
 
-        if not hasattr(self.other, 'corpse_npc_id'):
-            self.user.send_line(f'You cannot canibalize {self.other.name}')
+        if not 'corpse_npc_id' in self.other.item_properties:
+            self.user.send_line(f'Cannot canibalize {self.other.name}')
             return False
-
-        if self.other not in self.user.room.inventory_manager.items.values():
-            msg_o = f'{self.user.id} becomes visibly confused at the lack of a corpse'
-            msg_s = f'You become upset and confused at the lack of a corpse'
-            list_pretty_name_objects = [self.user]
-            self.user.pretty_broadcast(msg_s, msg_o, list_pretty_name_objects = list_pretty_name_objects)
-            return False
-
-        #if self.other != None:
-        #    corpse = self.other
 
         super().use()
 
         msg_o = f'{self.user.id} consumes {self.other.id}'
-        msg_s = f'You consume {self.other.id}'
+        msg_s = f'{self.user.id} consume {self.other.id}'
         list_pretty_name_objects = [self.user, self.other]
         self.user.pretty_broadcast(msg_s, msg_o, list_pretty_name_objects = list_pretty_name_objects)
-        self.user.room.inventory_manager.remove_item(self.other)
+        self.other.inventory_manager.remove_item(self.other)
 
         # calculate healing and run it
         healing = self.get_healing_value()

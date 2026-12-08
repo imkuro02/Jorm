@@ -21,9 +21,11 @@ def get_skills():
 
     return id_to_name, name_to_id
 
-
+from systems.utils import show_caller
+@show_caller
 def error(user, err):
-    print(user,err)
+    import systems
+    systems.utils.debug_print(user,err)
     user.send_line(err)
     #user.sendSound(Audio.ERROR)
   
@@ -237,7 +239,8 @@ def check_if_skill_can_be_used(skill_object):
 
     #print(user.stat_manager.stats[StatType.HP], hp_cost)
     user.stat_manager.stats[StatType.HP] -= hp_cost
-    user.send_line(f'{Color.stat[StatType.HP]}{hp_cost} {StatType.name[StatType.HP]}{Color.NORMAL} sacrificed, {Color.stat[StatType.HP]}{user.stat_manager.stats[StatType.HP]}{Color.NORMAL} left.')
+    if hp_cost > 0:
+        user.send_line(f'{Color.stat[StatType.HP]}{hp_cost} {StatType.name[StatType.HP]}{Color.NORMAL} sacrificed, {Color.stat[StatType.HP]}{user.stat_manager.stats[StatType.HP]}{Color.NORMAL} left.')
     # user.stat_manager.stats[StatType.MP] -= mp_cost
 
     return True

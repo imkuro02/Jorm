@@ -1,5 +1,5 @@
 {
-    "SHA-256": "f8066051f5046547f2dde7420397be65df0a82e00d80103d78b521abc39aedd0",
+    "SHA-256": "8ed9ee9e66584d7dfd12b7f0082e0cece1c2b8708123f69e73d98718503863a4",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -4987,7 +4987,7 @@
         },
         "mushroom_spawn_spore": {
             "skill_id": "mushroom_spawn_spore",
-            "name": "Sap a target, preventing them from acting for DURATION of turns.#END#The effect stops the moment they take ANY damage.#END#Sap cannot be used on targets that have acted this turn.#END#Sap cannot be used on targets with more FLOW than you.#END#",
+            "name": "Sporespawn",
             "description": "Release spores to fight for you.\n",
             "script_to_run": "MushroomSpawnSpore",
             "stat_scaler": 0.0,
@@ -5347,7 +5347,7 @@
         "brain_sap": {
             "skill_id": "brain_sap",
             "name": "Brain Zap",
-            "description": "Deal magical damage based on your Mind.\n",
+            "description": "Deal magical damage based on your Mind.\nDoes not wake up nightmared targets on use.\n",
             "script_to_run": "DamageByMind",
             "stat_scaler": "mind",
             "sound": "DAMAGE_MAGIC_DEALT",
