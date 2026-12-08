@@ -881,6 +881,7 @@ def get_packed_icons(self, status = None):
 
     icons_players = []
     icons_enemies = []
+    icons_items = []
     for i in self.room.get_actors(players_first = True, status = status).values():
         #if len(icons) >= 8:
         #    continue
@@ -888,9 +889,12 @@ def get_packed_icons(self, status = None):
         if icon == "":
             continue
         if i.party_manager.get_is_friendly(who_to_check = self):
-            icons_players.append(icon.split("\n"))
+            icons_players.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
         else:
-            icons_enemies.append(icon.split("\n"))
+            icons_enemies.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+
+    for i in self.room.inventory_manager.items.values():
+        icons_items.append(i.get_icon(who_checks = self).split('\n')+[i.pretty_name(identifier = self)])
 
     def pack(icons, align_right = False):
         see = []
@@ -985,7 +989,7 @@ def get_packed_icons(self, status = None):
             height = heights[amount]
             amount = columns[amount]
             
-            t = systems.utils.Table(amount,0)
+            t = systems.utils.Table(amount,3)
             for row in range(max_height-height, max_height):
                 #print(start)
                 _padding = ' '*padding[xxx]
@@ -1004,7 +1008,7 @@ def get_packed_icons(self, status = None):
         see = (['']*padding_top)+see+(['']*padding_bot)
         
         return see
-    return pack(icons_enemies, align_right = True) + pack(icons_players)
+    return pack(icons_enemies, align_right = True) + pack(icons_players) + pack(icons_items, align_right = True)
 
 def command_look(self, line, return_gmcp=False, short = False):
     def look_room(self, room_id, short = False):

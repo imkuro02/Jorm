@@ -232,14 +232,9 @@
 
 [end]
 [id:mug]
-
-
-
 @c1   
 @c1(´|   |
 @c1  |___|
-
-
 [end]
 
 [id:dinner0]

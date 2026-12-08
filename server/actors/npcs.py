@@ -443,6 +443,12 @@ class Npc(Actor):
             return 'DO NOT CONTINUE'
 
         room = self.room
+
+        # this is purely here because of spores crasing game 
+        # AND / OR dying twice and displaying death message twice
+        #if self.room.combat == None:
+        #    return 'DO NOT CONTINUE'
+
         participants = room.combat.participants.values()
         
 

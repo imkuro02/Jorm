@@ -17,6 +17,7 @@ from configuration.constants.tickrate import TICKRATE
 
 import context
 from actors.player_only_functions.settings import SETTINGS
+from configuration.config import get_icon
 
 class Item:
     def __init__(self):
@@ -231,8 +232,8 @@ class Item:
         }
         return my_dict
 
-    #def get_icon(self, who_checks = None):
-    #    return get_icon(self)
+    def get_icon(self, who_checks):
+        return get_icon(self)
 
     def identify(self, identifier=None):
         output = f"{self.pretty_name(identifier)}"
