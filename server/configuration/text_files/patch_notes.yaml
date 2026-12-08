@@ -60,6 +60,7 @@ versions:
       - Tavern Key is consumed on fast travel
       - Room exits now support custom text displayed before entering
       - Traveling Cancelled message replaced with delay text skip
+      - Experimental new ascii art drawing of rooms
       - .
       - -- IMPORTANT --
       - First traces of main questline added

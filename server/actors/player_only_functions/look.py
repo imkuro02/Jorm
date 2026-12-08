@@ -773,49 +773,19 @@ def command_scan(self, line):
 
     self.send_line(f"{self.pretty_name(identifier = self)} scan your surroundings and see: \n{see[:-1:]}")
 
+'''
 def get_packed_icons(self, status = None):
     see = []
     # XD icons
 
     icons = []
-    first_non_player = False
-
-    #icons.append(self.command_map('',return_gmcp = True).split('\n'))
     for i in self.room.get_actors(players_first = True, status = status).values():
-        #if i == self:
-        #    continue
-        #if type(i).__name__ == "Player":
-        #    continue
         if len(icons) >= 8:
             continue
         icon = i.get_icon(who_checks = self)
-        #icon = i.get_icon(who_checks = self) #get_icon(i.npc_id)
-        #icon = i.get_icon(who_checks = self)[:-1] #get_icon(i.npc_id)
-
-        #if self.protocol.enabled_godot:
-        #    import configuration.config
-        #    icon = configuration.config.envelope_icon(i, icon)
-
         if icon == "":
             continue
-
-        #if not first_non_player and type(i).__name__ != 'Player':
-        #    icons.append([' '*10])
-        #    first_non_player = True
-
         icons.append(icon.split("\n"))
-    
-    '''
-    for i in self.room.inventory_manager.items.values():
-        icon = i.get_icon(who_checks = self) #get_icon(i.npc_id)
-
-        if icon == "":
-            continue
-
-        icons.append(icon.split("\n"))
-    '''
-
-    
 
     widths =  [0] * len(icons)
     heights = [0] * len(icons)
@@ -831,9 +801,6 @@ def get_packed_icons(self, status = None):
 
             heights[index] += 1
 
-        #if elem_raw == '':
-        #    heights[index] -= 1
-            
         index += 1
 
     max_height = 0
@@ -844,6 +811,7 @@ def get_packed_icons(self, status = None):
     for i in icons:
         while len(i) < max_height:
             i.insert(0,' ')
+
     # _npcs rat;_npcs spore;_npcs rat;_npcs skeleton_soldier;l
     # _npcs green_slime;_npcs skeleton_soldier;_npcs red_slime;_npcs blue_slime;_npcs rat;l
 
@@ -906,6 +874,137 @@ def get_packed_icons(self, status = None):
     see = (['']*padding_top)+see+(['']*padding_bot)
     
     return see
+'''
+
+def get_packed_icons(self, status = None):
+    # XD icons
+
+    icons_players = []
+    icons_enemies = []
+    for i in self.room.get_actors(players_first = True, status = status).values():
+        #if len(icons) >= 8:
+        #    continue
+        icon = i.get_icon(who_checks = self)
+        if icon == "":
+            continue
+        if i.party_manager.get_is_friendly(who_to_check = self):
+            icons_players.append(icon.split("\n"))
+        else:
+            icons_enemies.append(icon.split("\n"))
+
+    def pack(icons, align_right = False):
+        see = []
+
+        widths =  [0] * len(icons)
+        heights = [0] * len(icons)
+        index = 0
+        columns = len(icons)
+        for elem in icons:
+            for line in elem:
+                elem_raw = systems.utils.remove_color(line)
+                pattern = r'\[url(?:=[^\]]*)?\](.*?)\[/url\]'
+                elem_raw = re.sub(pattern, r'\1', elem_raw)
+                if widths[index] <= len(elem_raw):
+                    widths[index] = len(elem_raw)
+
+                heights[index] += 1
+
+            index += 1
+
+        max_height = 0
+        for i in icons:
+            if len(i) >= max_height:
+                max_height = len(i)
+
+        for i in icons:
+            while len(i) < max_height:
+                i.insert(0,' ')
+
+        # _npcs rat;_npcs spore;_npcs rat;_npcs skeleton_soldier;l
+        # _npcs green_slime;_npcs skeleton_soldier;_npcs red_slime;_npcs blue_slime;_npcs rat;l
+
+        def pack_counts(widths, heights, limit=82):
+            _widths = []
+            _heights = []
+            current = []
+            current2 = []
+            total = 0
+
+            for num in widths:
+                if total + num > limit:
+                    _widths.append(current)
+                    current = []
+                    total = 0
+
+                current.append(num)
+                total += num
+
+
+            if current:
+                _widths.append(current)
+            
+
+            _widths = [len(w) for w in _widths]
+            index = 0
+            for w in _widths:
+                #print(heights[index:index+w])
+                _heights.append(max(heights[index:index+w]))
+                index += w
+
+            return _widths, _heights
+
+
+
+
+        
+        columns, heights = pack_counts(widths, heights)
+        # print(columns, 'XD', heights)
+        #
+        # [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9] [5, 4] [9, 8]
+        # [11] [7] [1]
+        x = 0
+        padding = []
+        for i, h in enumerate(heights):
+            if not align_right:
+                padding.append(0)
+                continue
+            from configuration.constants.screen import SCREEN
+            _padding = SCREEN.WIDTH - sum(widths[x:x+columns[i]])
+            #print('summing',x,x+columns[i])
+            x += columns[i]
+            padding.append(_padding)
+
+        #print(widths, heights, columns, padding)
+
+        
+
+        # SCREEN.WIDTH
+        start = 0
+        xxx = 0
+        for amount in range(start, start+len(columns)):
+            height = heights[amount]
+            amount = columns[amount]
+            
+            t = systems.utils.Table(amount,0)
+            for row in range(max_height-height, max_height):
+                #print(start)
+                _padding = ' '*padding[xxx]
+                for column in range(start, start+amount):
+                    try:
+                        t.add_data(_padding+icons[column][row])
+                    except Exception as e:
+                        t.add_data("ERR")
+                    _padding = ''
+            xxx += 1
+            start += amount
+            see.append(t.get_table())
+        
+        padding_top = 0
+        padding_bot = 0
+        see = (['']*padding_top)+see+(['']*padding_bot)
+        
+        return see
+    return pack(icons_enemies, align_right = True) + pack(icons_players)
 
 def command_look(self, line, return_gmcp=False, short = False):
     def look_room(self, room_id, short = False):
