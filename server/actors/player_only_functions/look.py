@@ -986,7 +986,7 @@ def get_packed_icons(self, status = None):
             x += columns[i]
             padding.append(_padding)
 
-        print(widths, heights, columns, padding)
+        #print(widths, heights, columns, padding)
 
         
 

@@ -1780,8 +1780,7 @@ class SkillTeleport(Skill):
             self.teleport_target = _target
             return
 
-        self.skill_failed_on_purpose_error = 'Teleport could not find a valid target'
-
+        self.skill_failed_on_purpose_error = 'Teleport could not find a valid target, syntax: "use teleport to <target>"'
     def use(self):
         if self.teleport_target == None:
             return
