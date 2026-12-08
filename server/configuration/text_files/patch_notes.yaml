@@ -60,6 +60,9 @@ versions:
       - Tavern Key is consumed on fast travel
       - Room exits now support custom text displayed before entering
       - Traveling Cancelled message replaced with delay text skip
+      - .
+      - -- IMPORTANT --
+      - First traces of main questline added
   "191126":
     id: "191126"
     title: World

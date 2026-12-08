@@ -1,5 +1,5 @@
 {
-    "SHA-256": "8ed9ee9e66584d7dfd12b7f0082e0cece1c2b8708123f69e73d98718503863a4",
+    "SHA-256": "a740cd8714277915914aad0b0f7faa2e276d078a3d20b443a6e6ae8e5701815c",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -4613,7 +4613,7 @@
         "get_practice_point": {
             "skill_id": "get_practice_point",
             "name": "Get Practice Point",
-            "description": "Get one practice point!",
+            "description": "Get one practice point!\n",
             "script_to_run": "GetPracticePoint",
             "stat_scaler": 0.0,
             "sound": "BUFF",
@@ -4629,7 +4629,7 @@
             "is_offensive": 0.0,
             "end_turn": true,
             "script_values": {
-                "level ": [
+                "levels": [
                     1.0,
                     1.0,
                     0.0

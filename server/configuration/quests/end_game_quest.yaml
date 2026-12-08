@@ -1,0 +1,20 @@
+end_game:
+  name: Reach Northwood
+  description: 
+    in_progress: |
+      A great evil resides deep in the forest.
+      It is rumored it is in the northern part of the woods.
+      Coincidentally called "Northwood".
+
+      I should head there and investigate.
+      The journey will be tough.    
+    completed: |
+      not finished
+    turned_in: |
+      not finished
+  objectives:
+    Travel North:
+      type: conversation
+      objective: this is not meant to be completed, literally just a template
+      completed_at: 1
+      

@@ -13,8 +13,21 @@ tutorial_1_tavern:
         - line: |
             ask "What do I do now?"
           goto: what_quests_are_there
+          quest_check:
+            - id: end_game
+              state: not_started
+              NOT: 1
         - line: |
-            ask "How do I do *things*"
+            ask "What do I do now?"
+          goto: start_end_game
+          quest_check:
+            - id: end_game
+              state: not_started
+          quest_start:
+            - id: end_game
+
+        - line: |
+            ask "How do I do things"
           goto: help_command
         - line: |
             offer a mysterious apple
@@ -27,15 +40,40 @@ tutorial_1_tavern:
       dialog: 
         - line: |
             <npc> says "thanks, but no thanks. You can keep it"
+      options:
+        - line: |
+            say "Ok"
+          goto: start
+
+    start_end_game:
+      dialog: 
+        - line: |
+            <npc> says "You have seen it, have you not? 
+            the forest will consumes us all, 
+            you should head north to northwood.
+            Find a way to stop it"
+      options:
+        - line: |
+            say "Ok"
+          goto: start
+          
 
     what_quests_are_there:
       dialog: 
         - line: |
             <npc> says "You should speak with the locals, they might have things to say"
+      options:
+        - line: |
+            say "Ok"
+          goto: start
 
     help_command:
       dialog: 
         - line: |
             <npc> says "You should try the "@tiphelp@normal" command.. Try it, do it now"
+      options:
+        - line: |
+            say "Ok"
+          goto: start
 
     

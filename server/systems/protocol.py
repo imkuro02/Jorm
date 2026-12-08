@@ -643,6 +643,7 @@ This ONE TIME password will not work next time you try to log in.{Color.NORMAL}
                             not in self.actor.quest_manager.quests[quest].objectives
                         ):
                             continue
+
                         if (
                             self.actor.quest_manager.quests[quest]
                             .objectives[objective]
@@ -655,6 +656,7 @@ This ONE TIME password will not work next time you try to log in.{Color.NORMAL}
                         self.actor.quest_manager.quests[quest].objectives[
                             objective
                         ].count = actor["quests"][quest][objective]["count"]
+                        
                         if quest == "daily_quest":
                             self.actor.quest_manager.quests[quest].objectives[
                                 objective
