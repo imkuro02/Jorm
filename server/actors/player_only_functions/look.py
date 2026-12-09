@@ -880,26 +880,46 @@ def get_packed_icons(self, status = None):
     # XD icons
 
     icons_players = []
+    player_count = 0
     icons_enemies = []
+    enemy_count = 0
     icons_items = []
-    for i in self.room.get_actors(players_first = True, status = status).values():
-        #if len(icons) >= 8:
-        #    continue
-        icon = i.get_icon(who_checks = self)
-        if icon == "":
-            continue
+    actors = self.room.get_actors(players_first = True, status = status).values()
+    simplified = len(actors) <= 12
+
+    for i in actors:
+        
         if i.party_manager.get_is_friendly(who_to_check = self):
-            icons_players.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            #if player_count > 6:
+            #    player_count += 1
+            #    continue
+            icon = i.get_icon(who_checks = self)
+            if not simplified or icon == "":
+                icons_players.append([' ']+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            else:
+                icons_players.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            #player_count += 1
         else:
-            icons_enemies.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            #if enemy_count > 6:
+            #    enemy_count += 1
+            #    continue
+            icon = i.get_icon(who_checks = self)
+            if not simplified or icon == "":
+                icons_enemies.append([' ']+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            else:
+                icons_enemies.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            #enemy_count += 1
+    
+
 
     for i in self.room.inventory_manager.items.values():
         if i.invisible:
             continue
         icons_enemies.append(i.get_icon(who_checks = self, center = False).split('\n')+[i.pretty_name(identifier = self)])
 
-    icons_players.insert(0,['']*7)
-    icons_enemies.insert(0,['']*10)
+    #icons_players.insert(0,['']*7)
+    if simplified:
+        icons_enemies.insert(0,['']*10)
     #icons_items.insert(0,['']*10)
 
     def pack(icons, align_right = False):
@@ -936,7 +956,7 @@ def get_packed_icons(self, status = None):
         table_padding = 3
 
 
-        def pack_counts(widths, heights, limit=82):
+        def pack_counts(widths, heights, limit=82-8):
             _widths = []
             _heights = []
             current = []
@@ -1016,92 +1036,118 @@ def get_packed_icons(self, status = None):
         see = (['']*padding_top)+see+(['']*padding_bot)
         
         return see
-    return pack(icons_enemies, align_right = True) + pack(icons_players) + pack(icons_items, align_right = True)
+    
+    see = []
+    see += pack(icons_enemies, align_right = True)
+
+    
+    if enemy_count >= 7:
+        see += [f'+{enemy_count-6} more...']
+    see += pack(icons_players)
+    if player_count >= 7:
+        see += [f'+{player_count-6} more...']
+    
+    return see
 
 def command_look(self, line, return_gmcp=False, short = False):
     def look_room(self, room_id, short = False):
         room = self.factory.world.rooms[room_id]
 
-        see = []
-        if room_id == self.room.id:
-            see.append(f"{self.pretty_name(identifier = self)} are in {room.pretty_name()}")
-        else:
-            see.append(f"{self.pretty_name(identifier = self)} look at {room.pretty_name(identifier = self)}")
-        # see += draw_local_area(self, room_id)
-        
-        see.append(f"{Color.DESCRIPTION}{room.get_description(short = short)}{Color.NORMAL}")
+        def draw_name():
+            see = []
+            if room_id == self.room.id:
+                see.append(f"{self.pretty_name(identifier = self)} are in {room.pretty_name()}")
+            else:
+                see.append(f"{self.pretty_name(identifier = self)} look at {room.pretty_name(identifier = self)}")
+            return see
 
-        exits = self.protocol.factory.world.rooms[room.id].get_active_exits(self)
+        def draw_description():
+            see = []
+            see.append(f"{Color.DESCRIPTION}{room.get_description(short = short)}{Color.NORMAL}")
+            return see
 
-        exit_count = 0
+        def draw_exits():
+            see = []
+            exits = self.protocol.factory.world.rooms[room.id].get_active_exits(self)
+            exit_count = 0
+            see_exits = []
+            for _exit in exits:
+                if _exit.secret:
+                    continue
+                _exit_dir = _exit.pretty_direction()
+                _exit_one_way = _exit.is_one_way_exit()
+                _exit_blocked = _exit.blocked and self.room.is_enemy_present()
+                _exit_item_required = _exit.item_required
+                see_exits.append(f'{_exit_dir}, ')
+                exit_count += 1
+            if exit_count == 0:
+                see.append('EXITS: You do not see a way out')
+            else:
+                see.append("EXITS: [" + ''.join(see_exits)[:-2] +']')
+            return see
+            
 
-        see_exits = []
-        for _exit in exits:
-            if _exit.secret:
-                continue
-        
-            _exit_dir = _exit.pretty_direction()
-            _exit_one_way = _exit.is_one_way_exit()
-            _exit_blocked = _exit.blocked and self.room.is_enemy_present()
-            _exit_item_required = _exit.item_required
+        def draw_ascii_art():
+            see = []
+            if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+                index = 0
+                for i in room.get_actors(players_first = True).values():
+                    index += 1
+                    if index > 8:
+                        see.append('and more....')
+                        break
 
-            see_exits.append(f'{_exit_dir}, ')
+                    _ = "" + i.pretty_name(identifier = self) + " is here"
+                    if i.status == ActorStatusType.DEAD:
+                        _ = _ + f" and is dead"
+                    if i.status == ActorStatusType.FIGHTING:
+                        _ = _ + f" and is fighting"
 
+                    if i == self:
+                        _ = _.replace('is','are')
+                    see.append(_)
+            
+            if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+                see.append('\n'.join(self.get_packed_icons()))
 
+            if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+                if not room.inventory_manager.is_empty():
+                    see_items = []
+                    for i in room.inventory_manager.items.values():
+                        if i.invisible:
+                            continue
 
-            exit_count += 1
-        
+                        see_items.append(f"{i.pretty_name(identifier = self)} is here")
 
-        if exit_count == 0:
-            see.append('EXITS: You do not see a way out')
-        else:
-            #see_exits = see_exits[:-2]
-            see.append("EXITS: [" + ''.join(see_exits)[:-2] +']')
-
-        if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-            index = 0
-            for i in room.get_actors(players_first = True).values():
-                index += 1
-                if index > 8:
-                    see.append('and more....')
-                    break
-
-                _ = "" + i.pretty_name(identifier = self) + " is here"
-                if i.status == ActorStatusType.DEAD:
-                    _ = _ + f" and is dead"
-                if i.status == ActorStatusType.FIGHTING:
-                    _ = _ + f" and is fighting"
-
-                if i == self:
-                    _ = _.replace('is','are')
-                see.append(_)
-        
-        if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-            see.append('\n'.join(self.get_packed_icons()))
+                    if see_items != []:
+                        see.append('\n'.join(see_items))
+            return see
+            
                 
-        #from configuration.constants.screen import SCREEN
-        #see += ('_' * SCREEN.WIDTH)
-        #print(SCREEN.WIDTH)
-        #see.append('@green\|/___\|/\|/__\|/______\|/__\|/_\|/\|/__\|/______\|/__\|/______\|/___@normal' )
-        if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-            from configuration.constants.textures import FLOOR
-            floor = getattr(FLOOR, self.room.get_floor_id(), FLOOR.DEFAULT)
-            see.append(floor)
+        def draw_floor():
+            see = []
+            if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+                from configuration.constants.textures import FLOOR
+                floor = getattr(FLOOR, self.room.get_floor_id(), FLOOR.DEFAULT)
+                see.append(floor)
+            return see
 
-        if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-            if not room.inventory_manager.is_empty():
-                see_items = []
-                for i in room.inventory_manager.items.values():
-                    if i.invisible:
-                        continue
+        
+        
+        
 
-                    see_items.append(f"{i.pretty_name(identifier = self)} is here")
-
-                if see_items != []:
-                    see.append('\n'.join(see_items))
-        see = '\n'.join(see)
-
-
+        codes = {
+            'a': draw_name,
+            'b': draw_description,
+            'c': draw_exits,
+            'd': draw_floor,
+            'e': draw_ascii_art,
+        }
+        code = 'eadbc'
+        _lists = []
+        for c in code:
+            _lists += codes[c]()
+        see = '\n'.join(_lists)
         
 
         if not return_gmcp:

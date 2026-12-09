@@ -488,7 +488,6 @@ class Npc(Actor):
                     del room.combat.participants[self.id]
 
         self.drop_corpse()
-
         super().unload()
 
     def set_turn(self):

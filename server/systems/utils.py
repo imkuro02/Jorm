@@ -868,7 +868,7 @@ import re
 
 
 #  usually use 80
-def chunkate(input_string, max_width=800*3):
+def chunkate(input_string, max_width=82):
     # Regex to match a color code (e.g., @red, @green, etc.) or a word
     color_code_regex = r"@[\w]+"
 
@@ -936,8 +936,8 @@ def chunkate(input_string, max_width=800*3):
     return output
 
 
-def add_line_breaks(input_string, max_width=10000):
-    return input_string + '\n'
+def add_line_breaks(input_string, max_width=82):
+    #return input_string + '\n'
     output = ""
     lines = input_string.split("\n")
     for l in lines:

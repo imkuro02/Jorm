@@ -20,7 +20,7 @@ class SETTINGS:
     VIEW_MAP = "ViewMap"
     VIEW_MAP_WALLS = 'ViewMapWalls'
     VIEW_ASCII_ART = "ViewAsciiArt"
-    VIEW_ASCII_ART_COMBAT = "ViewAsciiArtCombat"
+    VIEW_ASCII_ART_COMBAT = "ViewCombatArt"
     PVP = "Pvp"
     RESET = "Reset"
     LOGOUT = "Logout"
@@ -76,29 +76,29 @@ LIST_OFF = ["off", "false", "disabled", "disable", "0"]
 class Settings:
     def __init__(self, actor):
         self.actor = actor
-        self.info = {
-            SETTINGS.GODMODE: "only for admins, obviously",
-            SETTINGS.GMCP: "Use gmcp",
-            SETTINGS.GODOT: "Use godot client features",
-            SETTINGS.ECHO: "Echo the last input sent",
-            SETTINGS.VIEW_ROOM: "Display room information on movement",
-            SETTINGS.VIEW_MAP: "Display ascii map on movement",
-            SETTINGS.VIEW_MAP_WALLS: "Currently broken",
-            SETTINGS.VIEW_ASCII_ART: "Display icons for mobs",
-            SETTINGS.VIEW_ASCII_ART_COMBAT: "Display icons during combat",
-            SETTINGS.DEBUG: "Debug information",
-            SETTINGS.ALIAS: "Shortcuts for long commands, \"help alias\" for more info",
-            #SETTINGS.EGO: "EXP gain increased by 25% of ego, damage taken +100% of ego, damage dealt is damage/ego",
-            SETTINGS.EGO: "Increase the difficulty (and rewards) for yourself only",
-            SETTINGS.PROMPT: "\"Help prompt\" for more info",
-            #SETTINGS.EMAIL: "Recovery email address",
-            #SETTINGS.AUTO_BATTLER: "Automatically use offensive skills in combat, disables itself if you do ANYTHING in combat",
-            SETTINGS.AUTO_BATTLER: "Automatically use offensive skills in combat",
-            SETTINGS.SHORT_ROOM_DESCRIPTIONS: 'Room descriptions are short unless specifically looking',
-            SETTINGS.VOL_MASTER: "The Master volume, ranging from 0 to 100",
-            SETTINGS.VOL_EFFECTS: "The Sound Effect volume, ranging from 0 to 100",
-            SETTINGS.VOL_MUSIC: "The Music volume, ranging from 0 to 100",
-            SETTINGS.MUTE_WALK: "Dont print player movement",
+        self.info = {   
+            SETTINGS.GODMODE:                   "only for admins, obviously",
+            SETTINGS.GMCP:                      "Use gmcp",
+            SETTINGS.GODOT:                     "Use godot client features",
+            SETTINGS.ECHO:                      "Echo the last input sent",
+            SETTINGS.VIEW_ROOM:                 "Display room information on movement",
+            SETTINGS.VIEW_MAP:                  "Display ascii map on movement",
+            SETTINGS.VIEW_MAP_WALLS:            "Currently broken",
+            SETTINGS.VIEW_ASCII_ART:            "Display icons for mobs",
+            SETTINGS.VIEW_ASCII_ART_COMBAT:     "Display icons during combat",
+            SETTINGS.DEBUG:                     "Debug information",
+            SETTINGS.ALIAS:                     "Shortcuts for long commands, \"help alias\" for more info",
+            #SETTINGS.EGO:                      "EXP gain increased by 25% of ego, damage taken +100% of ego, damage dealt is damage/ego",
+            SETTINGS.EGO:                       "Increase the difficulty (and rewards) for yourself only",
+            SETTINGS.PROMPT:                    "\"Help prompt\" for more info",
+            #SETTINGS.EMAIL:                    "Recovery email address",
+            #SETTINGS.AUTO_BATTLER:             "Automatically use offensive skills in combat, disables itself if you do ANYTHING in combat",
+            SETTINGS.AUTO_BATTLER:              "Automatically use offensive skills in combat",
+            SETTINGS.SHORT_ROOM_DESCRIPTIONS:   'Shorten room descriptions',
+            SETTINGS.VOL_MASTER:                "The Master volume, ranging from 0 to 100",
+            SETTINGS.VOL_EFFECTS:               "The Sound Effect volume, ranging from 0 to 100",
+            SETTINGS.VOL_MUSIC:                 "The Music volume, ranging from 0 to 100",
+            SETTINGS.MUTE_WALK:                 "Dont print player movement",
             }
         self.defaults = {
             SETTINGS.GODMODE: False,
@@ -631,8 +631,6 @@ def command_settings(self, line):
                 col = Color.GOOD
 
             t.add_data(i, col=col)
-
-            
                 
             if i in [SETTINGS.COLOR, SETTINGS.ALIAS, SETTINGS.PROMPT]:
                 t.add_data(f"Special")
