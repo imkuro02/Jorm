@@ -773,110 +773,7 @@ def command_scan(self, line):
 
     self.send_line(f"{self.pretty_name(identifier = self)} scan your surroundings and see: \n{see[:-1:]}")
 
-'''
-def get_packed_icons(self, status = None):
-    see = []
-    # XD icons
-
-    icons = []
-    for i in self.room.get_actors(players_first = True, status = status).values():
-        if len(icons) >= 8:
-            continue
-        icon = i.get_icon(who_checks = self)
-        if icon == "":
-            continue
-        icons.append(icon.split("\n"))
-
-    widths =  [0] * len(icons)
-    heights = [0] * len(icons)
-    index = 0
-    columns = len(icons)
-    for elem in icons:
-        for line in elem:
-            elem_raw = systems.utils.remove_color(line)
-            pattern = r'\[url(?:=[^\]]*)?\](.*?)\[/url\]'
-            elem_raw = re.sub(pattern, r'\1', elem_raw)
-            if widths[index] <= len(elem_raw):
-                widths[index] = len(elem_raw)
-
-            heights[index] += 1
-
-        index += 1
-
-    max_height = 0
-    for i in icons:
-        if len(i) >= max_height:
-            max_height = len(i)
-
-    for i in icons:
-        while len(i) < max_height:
-            i.insert(0,' ')
-
-    # _npcs rat;_npcs spore;_npcs rat;_npcs skeleton_soldier;l
-    # _npcs green_slime;_npcs skeleton_soldier;_npcs red_slime;_npcs blue_slime;_npcs rat;l
-
-    def pack_counts(widths, heights, limit=82):
-        _widths = []
-        _heights = []
-        current = []
-        current2 = []
-        total = 0
-
-        for num in widths:
-            if total + num > limit:
-                _widths.append(current)
-                current = []
-                total = 0
-
-            current.append(num)
-            total += num
-
-
-        if current:
-            _widths.append(current)
-        
-
-        _widths = [len(w) for w in _widths]
-        index = 0
-        for w in _widths:
-            #print(heights[index:index+w])
-            _heights.append(max(heights[index:index+w]))
-            index += w
-
-        return _widths, _heights
-
-
-
-
-    
-    columns, heights = pack_counts(widths, heights)
-    #print(columns, 'XD', heights)
-    #print(widths, columns)
-    start = 0
-    for amount in range(start, start+len(columns)):
-        height = heights[amount]
-        amount = columns[amount]
-        
-        t = systems.utils.Table(amount,0)
-        for row in range(max_height-height, max_height):
-            for column in range(start, start+amount):
-                try:
-                    t.add_data(icons[column][row])
-                except Exception as e:
-                    t.add_data("ERR")
-                
-
-        start += amount
-        see.append(t.get_table())
-    
-    padding_top = 1
-    padding_bot = 1
-    see = (['']*padding_top)+see+(['']*padding_bot)
-    
-    return see
-'''
-
-def get_packed_icons(self, status = None):
+def get_packed_icons(self, status = None, show_all = False):
     # XD icons
 
     icons_players = []
@@ -884,41 +781,45 @@ def get_packed_icons(self, status = None):
     icons_enemies = []
     enemy_count = 0
     icons_items = []
+
     actors = self.room.get_actors(players_first = True, status = status).values()
-    simplified = len(actors) <= 12
+   
 
     for i in actors:
-        
         if i.party_manager.get_is_friendly(who_to_check = self):
-            #if player_count > 6:
-            #    player_count += 1
-            #    continue
+            if player_count > 8 and not show_all:
+                player_count += 1
+                continue
             icon = i.get_icon(who_checks = self)
-            if not simplified or icon == "":
-                icons_players.append([' ']+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            if icon == "":
+                icons_players.append([' ']+[i.prompt(actor_that_asked=self)]+[i.pretty_name(identifier = self, text_override = i.name)])
             else:
-                icons_players.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
-            #player_count += 1
+                icons_players.append(icon.split("\n")+[i.prompt(actor_that_asked=self)]+[i.pretty_name(identifier = self, text_override = i.name)])
+            player_count += 1
         else:
-            #if enemy_count > 6:
-            #    enemy_count += 1
-            #    continue
+            if enemy_count > 8 and not show_all:
+                enemy_count += 1
+                continue
             icon = i.get_icon(who_checks = self)
-            if not simplified or icon == "":
-                icons_enemies.append([' ']+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
+            if icon == "":
+                icons_enemies.append([' ']+[i.prompt(actor_that_asked=self)]+[i.pretty_name(identifier = self, text_override = i.name)])
             else:
-                icons_enemies.append(icon.split("\n")+[i.pretty_name(identifier = self)]+[i.prompt(actor_that_asked=self)])
-            #enemy_count += 1
+                icons_enemies.append(icon.split("\n")+[i.prompt(actor_that_asked=self)]+[i.pretty_name(identifier = self, text_override = i.name)])
+            enemy_count += 1
+    
+    
+    if status != ActorStatusType.FIGHTING:
+        for i in self.room.inventory_manager.items.values():
+            if i.invisible:
+                continue
+            if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+                icons_enemies.append(i.get_icon(who_checks = self, center = False).split('\n')+[i.pretty_name(identifier = self, text_override = i.name)])
+            else:
+                icons_enemies.append([i.pretty_name(identifier = self)])
     
 
-
-    for i in self.room.inventory_manager.items.values():
-        if i.invisible:
-            continue
-        icons_enemies.append(i.get_icon(who_checks = self, center = False).split('\n')+[i.pretty_name(identifier = self)])
-
     #icons_players.insert(0,['']*7)
-    if simplified:
+    if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
         icons_enemies.insert(0,['']*10)
     #icons_items.insert(0,['']*10)
 
@@ -1006,7 +907,12 @@ def get_packed_icons(self, status = None):
             x += columns[i]
             padding.append(_padding)
 
-        #print(widths, heights, columns, padding)
+        if False:
+            print(widths)
+            print(heights)
+            print(columns)
+            print(padding)
+            print('------')
 
         
 
@@ -1030,6 +936,10 @@ def get_packed_icons(self, status = None):
             xxx += 1
             start += amount
             see.append(t.get_table())
+
+            # this makes sure both players and mobs only have one row each
+            if not show_all:
+                break
         
         padding_top = 0
         padding_bot = 0
@@ -1039,13 +949,7 @@ def get_packed_icons(self, status = None):
     
     see = []
     see += pack(icons_enemies, align_right = True)
-
-    
-    if enemy_count >= 7:
-        see += [f'+{enemy_count-6} more...']
     see += pack(icons_players)
-    if player_count >= 7:
-        see += [f'+{player_count-6} more...']
     
     return see
 
@@ -1087,40 +991,38 @@ def command_look(self, line, return_gmcp=False, short = False):
             return see
             
 
+        def draw_list():
+            see = []
+            for i in room.get_actors(players_first = True).values():
+                if i == self:
+                    continue
+                _ = "" + i.pretty_name(identifier = self) + " is here"
+                if i.status == ActorStatusType.DEAD:
+                    _ = _ + f" and is dead"
+                if i.status == ActorStatusType.FIGHTING:
+                    _ = _ + f" and is fighting"
+                if i == self:
+                    _ = _.replace('is','are')
+                see.append(_)
+
+            if not room.inventory_manager.is_empty():
+                see_items = []
+                for i in room.inventory_manager.items.values():
+                    if i.invisible:
+                        continue
+                    see_items.append(f"{i.pretty_name(identifier = self)} is here")
+
+                if see_items != []:
+                    see.append('\n'.join(see_items))
+
+            return see
+
         def draw_ascii_art():
             see = []
-            if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-                index = 0
-                for i in room.get_actors(players_first = True).values():
-                    index += 1
-                    if index > 8:
-                        see.append('and more....')
-                        break
-
-                    _ = "" + i.pretty_name(identifier = self) + " is here"
-                    if i.status == ActorStatusType.DEAD:
-                        _ = _ + f" and is dead"
-                    if i.status == ActorStatusType.FIGHTING:
-                        _ = _ + f" and is fighting"
-
-                    if i == self:
-                        _ = _.replace('is','are')
-                    see.append(_)
-            
             if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
                 see.append('\n'.join(self.get_packed_icons()))
 
-            if not self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
-                if not room.inventory_manager.is_empty():
-                    see_items = []
-                    for i in room.inventory_manager.items.values():
-                        if i.invisible:
-                            continue
-
-                        see_items.append(f"{i.pretty_name(identifier = self)} is here")
-
-                    if see_items != []:
-                        see.append('\n'.join(see_items))
+            
             return see
             
                 
@@ -1132,9 +1034,6 @@ def command_look(self, line, return_gmcp=False, short = False):
                 see.append(floor)
             return see
 
-        
-        
-        
 
         codes = {
             'a': draw_name,
@@ -1142,8 +1041,9 @@ def command_look(self, line, return_gmcp=False, short = False):
             'c': draw_exits,
             'd': draw_floor,
             'e': draw_ascii_art,
+            'f': draw_list,
         }
-        code = 'eadbc'
+        code = 'eadbfc'
         _lists = []
         for c in code:
             _lists += codes[c]()

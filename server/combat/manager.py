@@ -298,7 +298,7 @@ class Combat:
             # if i remove this check, then they will display
             # as alive on the combat over screen, because they didnt die yet? 
             # idk
-            if self.time_since_turn_finished > 1:
+            if self.time_since_turn_finished > 1 or self.turn <= 0:
                 self.combat_over()
 
             # self.combat_over()

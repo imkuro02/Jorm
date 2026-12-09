@@ -462,8 +462,14 @@ def use(self, line, silent=False):
         return True
 
     if self.room.combat.current_actor != self:
-        self.send_line(f'{Color.IMPORTANT}Your action will be executed on your turn{Color.NORMAL}')
-        
+        self.send_line(f'{Color.IMPORTANT}Not your turn{Color.NORMAL}')
+        return True
+        # 09.12.26
+        # a new cool bug i discovered:
+        # if you queue a command, especially while 100 bots are running
+        # you might queue a command to attack something that is dead and UNLOADED
+        # so for now just dont queue shit
+
         self.ai.prediction_queue.append(self.ai.prediction)
         self.ai.prediction = None
 

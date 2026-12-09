@@ -476,7 +476,7 @@ class Actor:
         
 
         justing = 3
-        no_armor = "   "  # '0'
+        no_armor = "___"  # '0'
         just_space = "_"
         translations = {
             "#LIFE#": no_armor.rjust(justing, just_space)

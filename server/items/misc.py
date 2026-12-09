@@ -113,7 +113,13 @@ class Item:
                 )
         '''
 
-    def pretty_name(self, identifier = None, rank_only=False, show_affixes=False):
+    def pretty_name(self, identifier = None, rank_only=False, show_affixes=False, text_override = None):
+        # if text_override is not empty, replace the name with whatever the text says
+        name = self.name
+
+        if text_override:
+            name = text_override
+
         def get_article(word):  # chatGPT
             vowels = "aeiou"
             if word == "":
@@ -138,7 +144,7 @@ class Item:
             case "consumable":
                 col = "@white"
 
-        output = f"{col}{self.name}@normal"
+        output = f"{col}{name}@normal"
 
         if self.item_type == ItemType.EQUIPMENT:
             reforge_id = self.get_reforge_id()
@@ -146,7 +152,7 @@ class Item:
                 reforge_name = EQUIPMENT_REFORGES[reforge_id]["name"]
                 if reforge_name != None:
                     #output = f"@byellow{reforge_name} {col}{self.name}@normal"
-                    output = f"{col}{reforge_name.lower().capitalize()} {self.name.lower()}@normal"
+                    output = f"{col}{reforge_name.lower().capitalize()} {name.lower()}@normal"
 
         if identifier != None:
             if identifier.ai.target == self:

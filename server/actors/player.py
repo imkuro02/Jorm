@@ -911,21 +911,15 @@ class Player(Actor):
 
 
             
-            if not self.protocol.enabled_godot:
-                _text0 = f'{Color.COMBAT_TURN}Your turn Overview{Color.NORMAL}'
-                _text1 = ''#f'{Color.COMBAT_TURN}Your turn{Color.NORMAL}'
-                if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_COMBAT):
-                    _text1 = '\n'.join(self.get_packed_icons(status = self.status))
-                _prompts = self.show_prompts(return_gmcp=True, status = self.status).strip()
-                output_self = f"{_text0}\n{_text1}\n{_prompts}"
-                self.send_line(output_self)
+
+            _text0 = f'{Color.COMBAT_TURN}Your turn Overview{Color.NORMAL}'
+            if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_COMBAT):
+                _prompts = '\n'.join(self.get_packed_icons(status = self.status, show_all = True))
             else:
-                _text1 = f'{Color.COMBAT_TURN}Your turn{Color.NORMAL}'
-                if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_COMBAT):
-                    _text1 += '\n'
-                    _text1 += '\n'.join(self.get_packed_icons(status = self.status))
-                output_self = f"{_text1}"
-                self.send_line(output_self)
+                _prompts = self.show_prompts(return_gmcp=True, status = self.status).strip()
+            output_self = f"{_text0}\n{_prompts}"
+
+            self.send_line(output_self)
 
         # self.send_line(self.prompt(self))
 
