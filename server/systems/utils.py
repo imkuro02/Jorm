@@ -937,7 +937,7 @@ def chunkate(input_string, max_width=82):
 
 
 def add_line_breaks(input_string, max_width=82):
-    #return input_string + '\n'
+    return input_string + '\n'
     output = ""
     lines = input_string.split("\n")
     for l in lines:

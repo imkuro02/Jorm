@@ -857,7 +857,7 @@ def get_packed_icons(self, status = None, show_all = False):
         table_padding = 3
 
 
-        def pack_counts(widths, heights, limit=82-8):
+        def pack_counts(widths, heights, limit=82):
             _widths = []
             _heights = []
             current = []

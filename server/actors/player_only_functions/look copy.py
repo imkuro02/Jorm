@@ -1162,7 +1162,7 @@ def command_look(self, line, return_gmcp=False, short = False, force_art = False
             'd': draw_floor,
             'e': draw_ascii_art,
         }
-        code = 'eadbc'
+        code = 'decab'
         _lists = []
         for c in code:
             _lists += codes[c]()
