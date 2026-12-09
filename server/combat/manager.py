@@ -292,7 +292,16 @@ class Combat:
                     participating_parties.append(i.party_manager.get_party_id())
 
         if len(participating_parties) <= 1:
-            self.combat_over()
+
+            # this is exclusively here in cases where an enemy
+            # kills themselves on their turn start instantly
+            # if i remove this check, then they will display
+            # as alive on the combat over screen, because they didnt die yet? 
+            # idk
+            if self.time_since_turn_finished > 1:
+                self.combat_over()
+
+            # self.combat_over()
             return
 
         # systems.utils.debug_print(participating_parties)
