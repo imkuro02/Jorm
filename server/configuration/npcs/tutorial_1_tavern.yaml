@@ -48,7 +48,7 @@ tutorial_1_tavern:
     start_end_game:
       dialog: 
         - line: |
-            <npc> says "You have seen it, have you not? the forest will consume us all, you should head north to northwood. Find a way to stop it"
+            <npc> says "You have seen it, have you not? the forest will consume us all, you should head north. Find a way to stop it"
       options:
         - line: |
             say "Ok"
