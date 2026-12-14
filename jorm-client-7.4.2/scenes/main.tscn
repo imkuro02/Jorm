@@ -138,7 +138,7 @@ script = ExtResource("3_gkcnj")
 metadata/_edit_group_ = true
 
 [node name="ascii_map" type="RichTextLabel" parent="canvas/sidebar" unique_id=546041929]
-custom_minimum_size = Vector2(384, 398)
+custom_minimum_size = Vector2(384, 374)
 layout_mode = 2
 focus_mode = 2
 theme_override_fonts/normal_font = ExtResource("19_jxno8")
