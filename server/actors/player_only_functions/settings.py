@@ -18,6 +18,7 @@ class SETTINGS:
     LOOK = "Look"
     VIEW_ROOM = "ViewRoom"
     VIEW_MAP = "ViewMap"
+    NEW_ROOM_SPLIT = "ClearRoom"
     VIEW_ASCII_ART = "ViewAsciiArt"
     VIEW_ASCII_ART_FLOOR = "ViewFloorArt"
     VIEW_ASCII_ART_ROOM = "ViewRoomArt"
@@ -49,6 +50,7 @@ class SETTINGS:
         EGO,
         VIEW_ROOM,
         VIEW_MAP,
+        NEW_ROOM_SPLIT,
         VIEW_ASCII_ART,
         VIEW_ASCII_ART_FLOOR,
         VIEW_ASCII_ART_ROOM,
@@ -85,6 +87,7 @@ class Settings:
             SETTINGS.ECHO:                      "Echo the last input sent",
             SETTINGS.VIEW_ROOM:                 "Display room information on movement",
             SETTINGS.VIEW_MAP:                  "Display ascii map on movement",
+            SETTINGS.NEW_ROOM_SPLIT:            "Clear the screen when entering new room (godot only)",
             SETTINGS.VIEW_ASCII_ART:            "Display icons for mobs",
             SETTINGS.VIEW_ASCII_ART_FLOOR:      "Display floor ascii art when looking",
             SETTINGS.VIEW_ASCII_ART_ROOM:       "Display icons when looking in rooms",
@@ -110,6 +113,7 @@ class Settings:
             SETTINGS.GODOT: False,
             SETTINGS.ECHO: True,
             SETTINGS.VIEW_ROOM: True,
+            SETTINGS.NEW_ROOM_SPLIT: True,
             SETTINGS.VIEW_MAP: True,
             SETTINGS.VIEW_ASCII_ART: True,
             SETTINGS.VIEW_ASCII_ART_FLOOR: True,
@@ -121,7 +125,7 @@ class Settings:
             SETTINGS.EGO: 1,
             SETTINGS.PROMPT: "p0",
             SETTINGS.AUTO_BATTLER: False,
-            SETTINGS.SHORT_ROOM_DESCRIPTIONS: False,
+            SETTINGS.SHORT_ROOM_DESCRIPTIONS: True,
             #SETTINGS.EMAIL: "",
             SETTINGS.VOL_MASTER: 100,
             SETTINGS.VOL_EFFECTS: 75,
@@ -345,6 +349,18 @@ class Settings:
                 self.settings[SETTINGS.VIEW_MAP] = self.true_or_false(value)
                 self.actor.send_line(
                     f"View Map enabled: {self.settings[SETTINGS.VIEW_MAP]}"
+                )
+
+            case SETTINGS.NEW_ROOM_SPLIT:
+                if len(line) == 1:
+                    self.actor.send_line(
+                        "Clear Room setting needs an argument (on or off?)"
+                    )
+                    return
+                value = line[1]
+                self.settings[SETTINGS.NEW_ROOM_SPLIT] = self.true_or_false(value)
+                self.actor.send_line(
+                    f"Clear Room enabled: {self.settings[SETTINGS.NEW_ROOM_SPLIT]}"
                 )
 
 

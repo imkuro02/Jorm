@@ -186,6 +186,8 @@ func handle_gmcp(message: String):
 		'ACTOR_STATUS':
 			BGM.change_state(dict_string)
 			GRAYSCALE_SHADER.visible = 'Dead' in dict_string
+			ASCIIMAP.visible = 'Fighting' not in dict_string
+			
 			
 		'ExpBar':
 			EXPBAR.fill_exp(data_dict['exp_cur'], data_dict['exp_max'], data_dict['lvl'])

@@ -857,7 +857,7 @@ def get_packed_icons(self, status = None, show_all = False):
         table_padding = 3
 
 
-        def pack_counts(widths, heights, limit=82):
+        def pack_counts(widths, heights, limit=82-5):
             _widths = []
             _heights = []
             current = []
@@ -1324,9 +1324,11 @@ def get_nearby_rooms2(self, view_range=1,
 '''
 
 def new_room_look(self):
-    self.protocol.send_gmcp(
-            'this can say anything', 'GODOT_CLIENT_OUTPUT_SPLIT_ADD_PADDING'
-        )
+    if self.settings_manager.get_value(SETTINGS.NEW_ROOM_SPLIT):
+        self.protocol.send_gmcp(
+                'this can say anything', 'GODOT_CLIENT_OUTPUT_SPLIT_ADD_PADDING'
+            )
+            
     if self.settings_manager.get_value(SETTINGS.VIEW_ROOM):
 
         # this is only used for the godot client

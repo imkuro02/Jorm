@@ -65,10 +65,10 @@ color = Color(0.243137, 0, 0.243137, 1)
 
 [node name="input" type="ColorRect" parent="canvas" unique_id=322450952]
 custom_minimum_size = Vector2(0, 32)
-offset_left = 392.0
-offset_top = 928.0
-offset_right = 1264.0
-offset_bottom = 960.0
+offset_left = 384.0
+offset_top = 920.0
+offset_right = 1256.0
+offset_bottom = 952.0
 color = Color(0.775063, 0.775063, 0.775063, 1)
 metadata/_edit_group_ = true
 
@@ -107,8 +107,7 @@ theme_override_fonts/font = ExtResource("19_jxno8")
 text = " >"
 
 [node name="sidebar" type="BoxContainer" parent="canvas" unique_id=143669951]
-offset_left = 8.0
-offset_right = 392.0
+offset_right = 384.0
 offset_bottom = 960.0
 vertical = true
 metadata/_edit_group_ = true
@@ -126,7 +125,7 @@ bbcode_enabled = true
 selection_enabled = true
 script = ExtResource("3_gkcnj")
 
-[node name="not used" type="RichTextLabel" parent="canvas/sidebar" unique_id=107860303]
+[node name="not_used" type="RichTextLabel" parent="canvas/sidebar" unique_id=107860303]
 layout_mode = 2
 size_flags_vertical = 3
 focus_mode = 2
@@ -252,9 +251,10 @@ selection_enabled = true
 script = ExtResource("3_gkcnj")
 
 [node name="smooth_exp_bar" type="RichTextLabel" parent="canvas" unique_id=1608031217]
-offset_left = 392.0
+visible = false
+offset_left = 384.0
 offset_top = 896.0
-offset_right = 1264.0
+offset_right = 1256.0
 offset_bottom = 916.0
 theme_override_fonts/normal_font = ExtResource("19_jxno8")
 bbcode_enabled = true

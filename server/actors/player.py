@@ -206,7 +206,7 @@ class UpdateChecker:
 
         #self.tick_send_exp()
         #self.tick_send_time()
-
+        _split = ''
         _split = '-' * _len
         _map = _split
 
@@ -910,16 +910,16 @@ class Player(Actor):
             '''
 
 
-            
-
-            _text0 = f'{Color.COMBAT_TURN}Your turn Overview{Color.NORMAL}'
+            _text0 = f'{Color.COMBAT_TURN}Your turn{Color.NORMAL}'
+            _prompts = ''
             if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_COMBAT):
-                _prompts = '\n'.join(self.get_packed_icons(status = self.status, show_all = True))
+                _prompts = '\n'+('\n'.join(self.get_packed_icons(status = self.status, show_all = True)))
             else:
-                _prompts = self.show_prompts(return_gmcp=True, status = self.status).strip()
-            output_self = f"{_text0}\n{_prompts}"
-
+                if not self.protocol.enabled_godot:
+                    _prompts = '\n'+self.show_prompts(return_gmcp=True, status = self.status).strip()
+            output_self = f"{_text0}{_prompts}"
             self.send_line(output_self)
+            
 
         # self.send_line(self.prompt(self))
 

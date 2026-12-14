@@ -600,7 +600,7 @@ def add_godot_url_fight_etc(object, identifier, output):
             _o += f'[url={__o}]{"Char ":<{spaces}}[/url]'
             _o += f'[url=Rest->rest,]{"Rest ":<{spaces}}[/url]'
             _o += f'[url=Log Out->set logout,]{"Quit ":<{spaces}}[/url]'
-            return output + '\n' + _o
+            return output + '\n' + _o#.replace('[/url]','\n[/url]')
 
     return output
 

@@ -27,6 +27,7 @@ func clear_log():
 var lines: Array[String] = []
 const MAX_LINES := 130
 
+var extra_padding = 5 #5
 var padding_for_new_rooms = 35
 var padding_already_added = 0
 var last_padding = 0
@@ -82,7 +83,7 @@ func get_message(message, GODOT_CLIENT_OUTPUT_SPLIT_ADD_PADDING = false):
 		
 	if name == 'output_combat':
 		var cp = line_count_after-line_count_before
-		$"../../../container/output/output".padding_for_new_rooms = padding_for_new_rooms+(5-self.get_line_count())
+		$"../../../container/output/output".padding_for_new_rooms = padding_for_new_rooms+(extra_padding-self.get_line_count())
 		$"../../../container/output/output".get_message('')
 		
 	

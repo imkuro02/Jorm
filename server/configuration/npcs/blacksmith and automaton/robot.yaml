@@ -45,7 +45,7 @@ npc_robot:
             accept
           goto: robot_scrap_accept
           quest_start: 
-              id: robot_scrap
+          - id: robot_scrap
           quest_check:
           - id: robot_scrap
             state: not_started
