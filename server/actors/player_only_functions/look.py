@@ -26,7 +26,7 @@ from systems.utils import dict_checksum
 CLEANGRID = None
 def command_map(self, line, return_gmcp = False):
 
-    setting_render_walls = self.settings_manager.get_value(SETTINGS.VIEW_MAP_WALLS)
+    setting_render_walls = True #self.settings_manager.get_value(SETTINGS.VIEW_MAP_WALLS)
     if self.room == None:
         return
     room_id = self.room.id
@@ -143,7 +143,7 @@ def command_map(self, line, return_gmcp = False):
 def command_mapaaa(self, line, return_gmcp = False):
     t_start = time.time()
 
-    setting_render_walls = self.settings_manager.get_value(SETTINGS.VIEW_MAP_WALLS)
+    setting_render_walls = True #self.settings_manager.get_value(SETTINGS.VIEW_MAP_WALLS)
     if self.room == None:
         return
     room_id = self.room.id
@@ -281,7 +281,7 @@ def command_mapaaa(self, line, return_gmcp = False):
         self.send_line(str(_map))
         
 def command_map3(self, line, return_gmcp=False):
-    setting_render_walls = self.settings_manager.get_value(SETTINGS.VIEW_MAP_WALLS)
+    setting_render_walls = True #self.settings_manager.get_value(SETTINGS.VIEW_MAP_WALLS)
     if self.room == None:
         return
     room_id = self.room.id
@@ -1019,7 +1019,8 @@ def command_look(self, line, return_gmcp=False, short = False):
 
         def draw_ascii_art():
             see = []
-            if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+            if (self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART) 
+            and self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_ROOM)):
                 see.append('\n'.join(self.get_packed_icons()))
 
             
@@ -1028,13 +1029,14 @@ def command_look(self, line, return_gmcp=False, short = False):
                 
         def draw_floor():
             see = []
-            if self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART):
+            if (self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART) 
+            and self.settings_manager.get_value(SETTINGS.VIEW_ASCII_ART_FLOOR)):
                 from configuration.constants.textures import FLOOR
                 floor = getattr(FLOOR, self.room.get_floor_id(), FLOOR.DEFAULT)
                 see.append(floor)
             return see
 
-
+        '''
         codes = {
             'a': draw_name,
             'b': draw_description,
@@ -1043,10 +1045,15 @@ def command_look(self, line, return_gmcp=False, short = False):
             'e': draw_ascii_art,
             'f': draw_list,
         }
-        code = 'eadbfc'
+        '''
+        from configuration.constants.look_codes import CODES
+        codes = CODES
+        code = 'deadbfc'
+        code = self.settings_manager.get_value(SETTINGS.LOOK_CODE_MANUAL)
+
         _lists = []
         for c in code:
-            _lists += codes[c]()
+            _lists += locals()[codes[c]]()
         see = '\n'.join(_lists)
         
 

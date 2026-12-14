@@ -1,5 +1,5 @@
 {
-    "SHA-256": "a740cd8714277915914aad0b0f7faa2e276d078a3d20b443a6e6ae8e5701815c",
+    "SHA-256": "4407e067fd4465443a71e2c164a3b95dba6283c3350bf75c0b7fe89603359ef6",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -679,7 +679,7 @@
                 "summoning_rock": 39
             },
             "combat_loop": {},
-            "can_start_fights": true,
+            "can_start_fights": false,
             "dont_join_fights": false,
             "no_random_loot": false,
             "drop_tags": [
@@ -5347,7 +5347,7 @@
         "brain_sap": {
             "skill_id": "brain_sap",
             "name": "Brain Zap",
-            "description": "Deal magical damage based on your Mind.\nDoes not wake up nightmared targets on use.\n",
+            "description": "Get one practice point!\n",
             "script_to_run": "DamageByMind",
             "stat_scaler": "mind",
             "sound": "DAMAGE_MAGIC_DEALT",

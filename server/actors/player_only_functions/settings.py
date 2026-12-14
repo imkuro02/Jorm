@@ -1,5 +1,5 @@
 from configuration.constants.color import Color
-from systems.utils import Table, match_word
+from systems.utils import Table, match_word_get_list
 from configuration.constants.actor_status_type import ActorStatusType
 BANNED_ALIASES = [
     "settings",
@@ -18,14 +18,15 @@ class SETTINGS:
     LOOK = "Look"
     VIEW_ROOM = "ViewRoom"
     VIEW_MAP = "ViewMap"
-    VIEW_MAP_WALLS = 'ViewMapWalls'
     VIEW_ASCII_ART = "ViewAsciiArt"
+    VIEW_ASCII_ART_FLOOR = "ViewFloorArt"
+    VIEW_ASCII_ART_ROOM = "ViewRoomArt"
     VIEW_ASCII_ART_COMBAT = "ViewCombatArt"
+    LOOK_CODE_MANUAL = "LookOrder"
     PVP = "Pvp"
     RESET = "Reset"
     LOGOUT = "Logout"
     DEBUG = "Debug"
-    DEBUGMUTED = "DebugMuted"
     #PWD = "Password"
     #USR = "Username"  # not in LIST_SETTINGS
     NAME = 'Name'
@@ -48,9 +49,11 @@ class SETTINGS:
         EGO,
         VIEW_ROOM,
         VIEW_MAP,
-        VIEW_MAP_WALLS,
         VIEW_ASCII_ART,
+        VIEW_ASCII_ART_FLOOR,
+        VIEW_ASCII_ART_ROOM,
         VIEW_ASCII_ART_COMBAT,
+        LOOK_CODE_MANUAL,
         PVP,
         RESET,
         LOGOUT,
@@ -62,7 +65,6 @@ class SETTINGS:
         PROMPT,
         AUTO_BATTLER,
         SHORT_ROOM_DESCRIPTIONS,
-        DEBUGMUTED,
         VOL_MASTER,VOL_EFFECTS,VOL_MUSIC,
         MUTE_WALK,
         #COLOR,  
@@ -83,9 +85,11 @@ class Settings:
             SETTINGS.ECHO:                      "Echo the last input sent",
             SETTINGS.VIEW_ROOM:                 "Display room information on movement",
             SETTINGS.VIEW_MAP:                  "Display ascii map on movement",
-            SETTINGS.VIEW_MAP_WALLS:            "Currently broken",
             SETTINGS.VIEW_ASCII_ART:            "Display icons for mobs",
+            SETTINGS.VIEW_ASCII_ART_FLOOR:      "Display floor ascii art when looking",
+            SETTINGS.VIEW_ASCII_ART_ROOM:       "Display icons when looking in rooms",
             SETTINGS.VIEW_ASCII_ART_COMBAT:     "Display icons during combat",
+            SETTINGS.LOOK_CODE_MANUAL:          "Order of room information",
             SETTINGS.DEBUG:                     "Debug information",
             SETTINGS.ALIAS:                     "Shortcuts for long commands, \"help alias\" for more info",
             #SETTINGS.EGO:                      "EXP gain increased by 25% of ego, damage taken +100% of ego, damage dealt is damage/ego",
@@ -107,11 +111,12 @@ class Settings:
             SETTINGS.ECHO: True,
             SETTINGS.VIEW_ROOM: True,
             SETTINGS.VIEW_MAP: True,
-            SETTINGS.VIEW_MAP_WALLS: True,
             SETTINGS.VIEW_ASCII_ART: True,
+            SETTINGS.VIEW_ASCII_ART_FLOOR: True,
+            SETTINGS.VIEW_ASCII_ART_ROOM: True,
             SETTINGS.VIEW_ASCII_ART_COMBAT: True,
+            SETTINGS.LOOK_CODE_MANUAL: "dedabcf",
             SETTINGS.DEBUG: False,
-            SETTINGS.DEBUGMUTED: False,
             SETTINGS.ALIAS: {},
             SETTINGS.EGO: 1,
             SETTINGS.PROMPT: "p0",
@@ -201,8 +206,8 @@ class Settings:
         original_line = line
         line = line.split()
 
-        command = match_word(line[0], SETTINGS.LIST_SETTINGS)
-
+        command = match_word_get_list(line[0], SETTINGS.LIST_SETTINGS)
+        command = command[0][0]
         # self.actor.send_line(f'{line}, {command}')
         match command:
             case SETTINGS.RESET:
@@ -342,17 +347,6 @@ class Settings:
                     f"View Map enabled: {self.settings[SETTINGS.VIEW_MAP]}"
                 )
 
-            case SETTINGS.VIEW_MAP_WALLS:
-                if len(line) == 1:
-                    self.actor.send_line(
-                        "View Map Walls setting needs an argument (on or off?)"
-                    )
-                    return
-                value = line[1]
-                self.settings[SETTINGS.VIEW_MAP_WALLS] = self.true_or_false(value)
-                self.actor.send_line(
-                    f"View Map Walls enabled: {self.settings[SETTINGS.VIEW_MAP_WALLS]}"
-                )
 
             case SETTINGS.VIEW_ASCII_ART:
                 if len(line) == 1:
@@ -366,6 +360,30 @@ class Settings:
                     f"View Ascii Art enabled: {self.settings[SETTINGS.VIEW_ASCII_ART]}"
                 )
 
+            case SETTINGS.VIEW_ASCII_ART_FLOOR:
+                if len(line) == 1:
+                    self.actor.send_line(
+                        "View Floor Art setting needs an argument (on or off?)"
+                    )
+                    return
+                value = line[1]
+                self.settings[SETTINGS.VIEW_ASCII_ART_FLOOR] = self.true_or_false(value)
+                self.actor.send_line(
+                    f"View Floor Art enabled: {self.settings[SETTINGS.VIEW_ASCII_ART_FLOOR]}"
+                )
+            
+            case SETTINGS.VIEW_ASCII_ART_ROOM:
+                if len(line) == 1:
+                    self.actor.send_line(
+                        "View Ascii Art Room setting needs an argument (on or off?)"
+                    )
+                    return
+                value = line[1]
+                self.settings[SETTINGS.VIEW_ASCII_ART_ROOM] = self.true_or_false(value)
+                self.actor.send_line(
+                    f"View Ascii Art Room enabled: {self.settings[SETTINGS.VIEW_ASCII_ART_ROOM]}"
+                )
+
             case SETTINGS.VIEW_ASCII_ART_COMBAT:
                 if len(line) == 1:
                     self.actor.send_line(
@@ -377,6 +395,27 @@ class Settings:
                 self.actor.send_line(
                     f"View Ascii Art Combat enabled: {self.settings[SETTINGS.VIEW_ASCII_ART_COMBAT]}"
                 )
+
+            case SETTINGS.LOOK_CODE_MANUAL:
+                prompt = " ".join(original_line.split()[1:])
+                from configuration.constants.look_codes import CODES
+                string = []
+                for c in CODES:
+                    string.append(f'{c} = {CODES[c]}')
+                string = '\n'.join(string)
+                self.actor.send_line(
+                    f'Look Codes:\n{string}"'
+                )
+                if prompt != " " and prompt != "":
+                    self.settings[SETTINGS.LOOK_CODE_MANUAL] = prompt
+                self.actor.send_line(
+                    f'Default Look Order is: "{self.defaults[SETTINGS.LOOK_CODE_MANUAL]}"'
+                )
+                self.actor.send_line(
+                    f'Current Look Order is: "{self.get_value(SETTINGS.LOOK_CODE_MANUAL)}"'
+                )
+                return
+                
 
             case SETTINGS.VIEW_ROOM:
                 if len(line) == 1:
@@ -397,14 +436,6 @@ class Settings:
                 value = line[1]
                 self.settings[SETTINGS.DEBUG] = self.true_or_false(value)
                 self.actor.send_line(f"Debug enabled: {self.settings[SETTINGS.DEBUG]}")
-
-            case SETTINGS.DEBUGMUTED:
-                if len(line) == 1:
-                    self.actor.send_line("DebugMuted setting needs an argument (on or off?)")
-                    return
-                value = line[1]
-                self.settings[SETTINGS.DEBUGMUTED] = self.true_or_false(value)
-                self.actor.send_line(f"DebugMuted enabled: {self.settings[SETTINGS.DEBUGMUTED]}")
 
             case SETTINGS.LOGOUT:
                 proto = self.actor.protocol
@@ -624,15 +655,16 @@ def command_settings(self, line):
 
             _default = True
             s = s0
-            col = Color.BAD
+            col = Color.NORMAL
+            #col = Color.BAD
             if i in s1:
                 _default = False
                 s = s1
-                col = Color.GOOD
+                #col = Color.GOOD
 
             t.add_data(i, col=col)
                 
-            if i in [SETTINGS.COLOR, SETTINGS.ALIAS, SETTINGS.PROMPT]:
+            if i in [SETTINGS.COLOR, SETTINGS.ALIAS, SETTINGS.PROMPT, SETTINGS.LOOK_CODE_MANUAL]:
                 t.add_data(f"Special")
                 if i in self.settings_manager.info:
                     t.add_data(self.settings_manager.info[i])
