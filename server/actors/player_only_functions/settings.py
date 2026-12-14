@@ -115,7 +115,7 @@ class Settings:
             SETTINGS.VIEW_ASCII_ART_FLOOR: True,
             SETTINGS.VIEW_ASCII_ART_ROOM: True,
             SETTINGS.VIEW_ASCII_ART_COMBAT: True,
-            SETTINGS.LOOK_CODE_MANUAL: "dedabcf",
+            SETTINGS.LOOK_CODE_MANUAL: "edabcf",
             SETTINGS.DEBUG: False,
             SETTINGS.ALIAS: {},
             SETTINGS.EGO: 1,

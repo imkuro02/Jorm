@@ -34,25 +34,17 @@ versions:
     title: Synergies
     unixtime: 1775631568
     features:
-      - -- TANK -- 
+      - -- COMBAT -- 
       - Guard, Daimon and Bash now synergize
       - Guard stores damage that can be used for Bash
       - Daimon allows Guard to not break on damage received
-      - .
-      - -- ROGUE -- 
       - Sap shamelessly added from WoW
       - Sap has no use requirements if you are stealthed
       - Stealth has a chance to not be dispelled when struck
       - Stealth halves all non stab damage and healing you do
-      - .
-      - -- HEALER -- 
-      -   
-      - -- MAGE --
       - Flash added, a small stun / damage amplifier
-      - Brain Zap does not wake up nightmared targets
-      - .
-      - -- OTHER --
       - Brain Sap renamed to Brain Zap
+      - Brain Zap does not wake up nightmared targets
       - Skills that cost Life announce Life consumed / remaining
       - Different settings related to ascii art added
       - Tavern Key is consumed on fast travel
