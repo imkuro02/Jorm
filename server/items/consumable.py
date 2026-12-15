@@ -72,7 +72,7 @@ class Consumable(Item):
         if items[0] not in player.inventory_manager.items.values():
             attempting_var = 'can_'+old_line.split()[0]
             attempting = old_line.split()[0]
-            player.send_line(f'{self.pretty_name(identifier = player)} must be in your inventory for you to {attempting} it.')
+            player.send_line(f'{items[0].pretty_name(identifier = player)} must be in your inventory for you to {attempting} it.')
             return True
             
 

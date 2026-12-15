@@ -1,5 +1,5 @@
 {
-    "SHA-256": "4407e067fd4465443a71e2c164a3b95dba6283c3350bf75c0b7fe89603359ef6",
+    "SHA-256": "0ea92ace02341edb7297fdcbab1abffc08f5c700d119ae3d1e0db71ffd6d08e6",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -685,6 +685,65 @@
             "drop_tags": [
                 "all",
                 "snail"
+            ]
+        },
+        "frog": {
+            "npc_id": "frog",
+            "class": "Npc",
+            "ai": "Enemy",
+            "name": "Frog",
+            "description": "A green critter with shiny slick green skin, it has dark spots all over its back, its eyes as empty as what is behind them.",
+            "stats": {
+                "hp": 30,
+                "phy_armor": 0,
+                "mag_armor": 0,
+                "grit": 5,
+                "flow": 20,
+                "mind": 5,
+                "soul": 0,
+                "exp": 1,
+                "lvl": 2
+            },
+            "drop_corpse": true,
+            "include_in_daily_quests": true,
+            "skills": {
+                "sap": 1,
+                "nudge": 1
+            },
+            "on_death_skills_use": null,
+            "on_start_skills_use": "sap=1",
+            "loot": {
+                "custom_potion": 75,
+                "custom_potion_ingredient_0": 100,
+                "axe": 155,
+                "bag_0": 1250,
+                "flow body 1": 155,
+                "flow body 3": 155,
+                "flow body 6": 260,
+                "flow body 9": 365,
+                "flow head 1": 155,
+                "flow head 3": 155,
+                "flow head 6": 260,
+                "flow head 9": 365,
+                "flow relic 1": 155,
+                "flow trinket 1": 155,
+                "flow trinket 3": 155,
+                "flow trinket 6": 260,
+                "flow trinket 9": 365,
+                "flow weapon 1": 155,
+                "flow weapon 3": 155,
+                "flow weapon 6": 260,
+                "flow weapon 9": 365,
+                "rock": 38,
+                "summoning_rock": 38
+            },
+            "combat_loop": {},
+            "can_start_fights": false,
+            "dont_join_fights": false,
+            "no_random_loot": false,
+            "drop_tags": [
+                "all",
+                "frog"
             ]
         },
         "bar_drunk_0": {
@@ -16752,7 +16811,7 @@
             "dont_load": 0,
             "premade_id": "crossroad_sign",
             "name": "Crossroad Sign",
-            "class": "Item",
+            "class": "CustomReadable",
             "icon_id": 0,
             "icon_scheme": 0,
             "stack_max_amount": 1,
@@ -16777,7 +16836,7 @@
             "dont_load": 0,
             "premade_id": "tutorial_sign",
             "name": "Tutorial Sign",
-            "class": "Item",
+            "class": "CustomReadable",
             "icon_id": 0,
             "icon_scheme": 0,
             "stack_max_amount": 0,
@@ -16802,7 +16861,7 @@
             "dont_load": 0,
             "premade_id": "tutorial_paper_1",
             "name": "A piece of paper",
-            "class": "Item",
+            "class": "CustomReadable",
             "icon_id": 0,
             "icon_scheme": 0,
             "stack_max_amount": 9,
@@ -16827,7 +16886,7 @@
             "dont_load": 0,
             "premade_id": "tutorial_paper_2",
             "name": "Another piece of paper",
-            "class": "Item",
+            "class": "CustomReadable",
             "icon_id": 0,
             "icon_scheme": 0,
             "stack_max_amount": 9,
@@ -17102,7 +17161,7 @@
             "dont_load": 0,
             "premade_id": "scenery_tavern_table_carving",
             "name": "Carving in the table",
-            "class": "Item",
+            "class": "CustomReadable",
             "icon_id": 0,
             "icon_scheme": 0,
             "stack_max_amount": 9,
@@ -17177,7 +17236,7 @@
             "dont_load": 0,
             "premade_id": "scenery_ioizor_statue",
             "name": "Statue of Ioizor",
-            "class": "Item",
+            "class": "CustomReadable",
             "icon_id": 0,
             "icon_scheme": 0,
             "stack_max_amount": 9,

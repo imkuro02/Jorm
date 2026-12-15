@@ -10,6 +10,7 @@ class CustomLetter(Item):
         self.item_properties['letter_signed'] = ''
 
         self.trigger_manager.trigger_add('write', self.trigger_write)
+        self.trigger_manager.trigger_add('read', self.trigger_read)
 
     def question_list_dialog_answers(self, dialog_obj):
         if len(dialog_obj.answers['title']) >= 30:
@@ -25,6 +26,17 @@ class CustomLetter(Item):
 
         dialog_obj.player.send_line('You seal the letter')
 
+    def trigger_read(self, player, line):
+        if len(line.split())<=1:
+            return False
+        items = player.get_item(line = " ".join(line.split()[1:]).strip(), search_mode='self_and_room')
+        if items == None:
+            return False
+        if items[0] == self:
+            output = items[0].identify(identifier=player)
+            player.send_line(f"{player.pretty_name(identifier = player)} look at " + output)
+            return True
+        return False
 
     def trigger_write(self, player, line):
         item_name_or_id = line.replace('write ','')

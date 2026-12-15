@@ -193,6 +193,13 @@ big_rat
 @bgreen Y_@green(@yellow?@green)
 [end]
 
+[id:frog]
+@yellow @@green..@yellow@
+@green( ~  )-._
+@green \  '    )
+@green M><M m><m   
+[end]
+
 [id:orange_mushroom]
 @yellow    _,-"'-,_
 @yellow ,-"   @redo  .8@yellow'\
