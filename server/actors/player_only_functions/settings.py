@@ -282,9 +282,11 @@ class Settings:
                     return
                 if len(line) == 2:  # clear an alias
                     alias = line[1]
-                    if alias in self.settings[SETTINGS.ALIAS]:
+                    if alias in self.get_value(SETTINGS.ALIAS):
                         self.actor.send_line(f'Clear alias "{alias}"')
                         del self.settings[SETTINGS.ALIAS][alias]
+                    else:
+                        self.actor.send_line(f'No "{alias}" alias')
                     return
                 if len(line) >= 3:  # set an alias
                     alias = line[1]
