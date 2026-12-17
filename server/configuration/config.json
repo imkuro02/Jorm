@@ -1,5 +1,5 @@
 {
-    "SHA-256": "b16a7eea9168134e3640bc877fe6b537e48557391a47dd03be7e47c922bd8ae7",
+    "SHA-256": "0c0a43dcb93d3b7cb00a93ef5fde33b904bc777903d399c127dcecd2913a8c38",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -87,6 +87,37 @@
             "no_random_loot": false,
             "drop_tags": [
                 "all"
+            ]
+        },
+        "grasskiller": {
+            "npc_id": "grasskiller",
+            "class": "Npc",
+            "ai": "Enemy",
+            "name": "Scaper",
+            "description": "A short figure with a clay pot hanging by their belly.",
+            "stats": {
+                "hp": 1,
+                "phy_armor": 1,
+                "mag_armor": 1,
+                "grit": 1,
+                "flow": 1,
+                "mind": 1,
+                "soul": 1,
+                "exp": 1,
+                "lvl": 1
+            },
+            "drop_corpse": true,
+            "include_in_daily_quests": false,
+            "skills": {},
+            "on_death_skills_use": null,
+            "on_start_skills_use": null,
+            "loot": {},
+            "combat_loop": {},
+            "can_start_fights": false,
+            "dont_join_fights": true,
+            "no_random_loot": true,
+            "drop_tags": [
+                "none"
             ]
         },
         "roommate": {
@@ -17080,6 +17111,31 @@
             "ambience": "A drop of ale trickles from the tap of the keg.",
             "can_pick_up": false,
             "description": "A keg of ale, there is a label on the side, \"carlsberg\""
+        },
+        "scenery_grasskiller_grass": {
+            "item_type": "misc",
+            "dont_load": 0,
+            "premade_id": "scenery_grasskiller_grass",
+            "name": "Grass",
+            "class": "Item",
+            "icon_id": 0,
+            "icon_scheme": 0,
+            "stack_max_amount": 9,
+            "drop_tags": "none",
+            "drop_from_random": false,
+            "drop_chance_base": 40,
+            "drop_chance_level": 0,
+            "drop_chance_under_bonus": 20,
+            "drop_chance_over_bonus": -1,
+            "drop_chance_range_under": 1,
+            "drop_chance_range_over": 100,
+            "drop_chance_stat_filter": "none",
+            "description_room": "Tall grass is growing here",
+            "invisible": true,
+            "ambience_sfx": null,
+            "ambience": null,
+            "can_pick_up": false,
+            "description": "Rapidly growing grass is spreading like a desease here, stand still for too long and it clings to the boots."
         },
         "scenery_campfire": {
             "item_type": "misc",

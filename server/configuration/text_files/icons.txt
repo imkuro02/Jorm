@@ -905,3 +905,23 @@ _ \O   o/ _
 @yellow  //@normalQ~Q)
 @yellow  >>@bblackbb
 [end]
+
+[id:grasskiller]
+@green@-._
+@normal o.o?
+@normal:@yellow__@normal: \
+@yellow(__) @normal| 
+[end]
+
+  _;._
+  )oO(
+  /''\
+ /:__:\
+ |(__)|
+    .
+ ._/(_.
+  )--(
+ /:__:\
+ |(__)|
+
+

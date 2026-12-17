@@ -1,0 +1,7 @@
+grasskiller:
+  tree:
+    intro:
+      dialog:
+        - line: |
+            <npc> splashes a handful of salts on the ground, the grass beneath them is withering away.
+    
