@@ -1,5 +1,5 @@
 {
-    "SHA-256": "0ea92ace02341edb7297fdcbab1abffc08f5c700d119ae3d1e0db71ffd6d08e6",
+    "SHA-256": "b16a7eea9168134e3640bc877fe6b537e48557391a47dd03be7e47c922bd8ae7",
     "enemies": {
         "rubble": {
             "npc_id": "rubble",
@@ -5694,7 +5694,7 @@
         "necromancer_ressurect": {
             "skill_id": "necromancer_ressurect",
             "name": "Necromancy",
-            "description": "Ressurect the corpse of a fallen enemy to fight for you.\nLife, Hold and Ward will be set to 33% of the original creatures stats.\nLife, Hold and Ward will receive a bonus of casters SOUL.\nThe duration of the spell lasts SOUL amount of turns.\n",
+            "description": "Ressurect the corpse of a fallen enemy to fight for you.\nLife, Hold and Ward will be set to 33% of the original creatures stats.\nLife, Hold and Ward will receive a bonus of casters SOUL.\nThe duration of the spell lasts SOUL amount of turns.\nDismissing the ressurected corpse will heal you for its remaining LIFE.\n",
             "script_to_run": "NecromancerRessurect",
             "stat_scaler": 0.0,
             "sound": "BUFF",

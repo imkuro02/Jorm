@@ -57,6 +57,7 @@ versions:
       - Snails are no longer aggressive
       - Frogs added
       - Some misc items (paper and signs) can be "read"
+      - Ressurected targets can be dismissed by caster for healing
   "191126":
     id: "191126"
     title: World

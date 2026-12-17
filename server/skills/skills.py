@@ -1959,7 +1959,7 @@ class SkillNecromancerRessurect(SkillTargetItem):
 
             # send_line
             list_pretty_name_objects = [self.user]
-            self.user.pretty_broadcast(f'{self.user.id} resurrect {self.other.item_properties['corpse_npc_id']}',
+            self.user.pretty_broadcast(f'{self.user.id} resurrect {self.other.item_properties['corpse_npc_name']}',
                 f'{self.user.id} resurrects {self.other.item_properties['corpse_npc_id']}',
                 list_pretty_name_objects = list_pretty_name_objects)
 
@@ -2014,7 +2014,17 @@ class SkillNecromancerRessurect(SkillTargetItem):
                     f'{player.id} dismisses {self.id}',
                     list_pretty_name_objects = list_pretty_name_objects)
 
+                damage_obj = Damage(
+                    damage_taker_actor  = player,
+                    damage_source_actor = player,
+                    damage_source_action=self,
+                    damage_value=self.stat_manager.stats[StatType.HP],
+                    damage_type=DamageType.HEALING
+                )
+                damage_obj.run()
+
                 self.die()
+                
                 return True
 
             def trigger_rename(self, player, line):
