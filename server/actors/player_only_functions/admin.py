@@ -281,7 +281,7 @@ def command_ranks(self, line):
         t.add_data(ranks[i]["name"])
         t.add_data(ranks[i]["exp"])
         #t.add_data(ranks[i]["quests_turned_in"])
-        #t.add_data(ranks[i]["explored_rooms"])
+        #t.add_data(ranks[i]["tracked_explored_rooms"])
         # t.add_data(systems.utils.get_datetime_from_unix(ranks[i]['date_of_creation']))
         #t.add_data(systems.utils.get_datetime_ago_from_unix(ranks[i]['date_of_last_login']))
         t.add_data(systems.utils.seconds_to_dhm(ranks[i]['time_in_game']))
@@ -537,8 +537,8 @@ def command_export(self, line):
         actor_dict = actor.__dict__
         for key in actor_dict:
             _dict[key] = actor_dict[key]
-        if 'explored_rooms' in _dict:
-            del _dict['explored_rooms']
+        if 'tracked_explored_rooms' in _dict:
+            del _dict['tracked_explored_rooms']
         if 'msghistory' in _dict:
             del _dict['msg_history']
         _dict = str(_dict)

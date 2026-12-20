@@ -964,7 +964,7 @@ class Actor:
             output += f'Total kills: {self.get_tracked_npcs_killed_total()}, '
             output += f'Unique kills: {len(self.tracked_npcs_killed)} / {len([e for e in LORE["enemies"].values() if e['dont_join_fights'] == False])}, '
             output += f'Most kills: {self.get_tracked_npcs_killed_most_of()}\n'
-            output += f'Rooms explored: {len(self.explored_rooms)}, '
+            output += f'Rooms explored: {len(self.tracked_explored_rooms)}, '
             output += f'Time in Game: {systems.utils.seconds_to_dhm(self.time_in_game)}'
 
 

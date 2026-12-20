@@ -121,7 +121,7 @@ class Database:
         )""")
 
         self.cursor.execute("""
-        CREATE TABLE IF NOT EXISTS explored_rooms (
+        CREATE TABLE IF NOT EXISTS tracked_explored_rooms (
             actor_id TEXT NOT NULL,
             room_id TEXT NOT NULL,
             FOREIGN KEY(actor_id) REFERENCES actors(actor_id)
@@ -135,22 +135,6 @@ class Database:
             enemy_id TEXT NOT NULL,
             amount INT NOT NULL,
             FOREIGN KEY(actor_id) REFERENCES actors(actor_id)
-        )""")
-
-        self.cursor.execute("""
-        CREATE TABLE IF NOT EXISTS tracked_items_dropped_from_npcs_killed (
-            actor_id TEXT NOT NULL,
-            enemy_id TEXT NOT NULL,
-            premade_id TEXT NOT NULL,
-            amount INT NOT NULL,
-            FOREIGN KEY(actor_id) REFERENCES actors(actor_id)
-        )""")
-
-        self.cursor.execute("""
-        CREATE TABLE IF NOT EXISTS tracked_global_npcs_killed (
-            enemy_id TEXT NOT NULL,
-            premade_id TEXT NOT NULL,
-            amount INT NOT NULL
         )""")
 
         # Commit changes
@@ -229,7 +213,7 @@ class Database:
                         and q != "daily_quest"
                     ]
                 ),
-                "explored_rooms": len([q for q in actor["explored_rooms"]]),
+                "tracked_explored_rooms": len([q for q in actor["tracked_explored_rooms"]]),
             }
             # systems.utils.debug_print(actor['quests'], actor['quests'].values())
             actor_objs.append(actor_obj)
@@ -280,7 +264,7 @@ class Database:
                         and q != "daily_quest"
                     ]
                 ),
-                "explored_rooms": len([q for q in actor["explored_rooms"]]),
+                "tracked_explored_rooms": len([q for q in actor["tracked_explored_rooms"]]),
             }
             # systems.utils.debug_print(actor['quests'], actor['quests'].values())
             actor_objs.append(actor_obj)
@@ -633,18 +617,18 @@ class Database:
         my_dict["actor_id"] = actor_id
         self.cursor.execute(
             """
-            DELETE FROM explored_rooms WHERE actor_id = ?
+            DELETE FROM tracked_explored_rooms WHERE actor_id = ?
         """,
             (actor_id,),
         )
 
-        for key in actor.explored_rooms:
+        for key in actor.tracked_explored_rooms:
             my_dict["actor_id"] = actor_id
             my_dict["room_id"] = key
             # systems.utils.debug_print(f'{actor_id} adds {key}')
             self.cursor.execute(
                 """
-                INSERT INTO explored_rooms (
+                INSERT INTO tracked_explored_rooms (
                     actor_id, room_id
                 ) VALUES (
                     :actor_id, :room_id
@@ -685,7 +669,7 @@ class Database:
             my_dict["amount"] =      _dic['amount']
             self.cursor.execute(
                 """
-                INSERT INTO explored_rooms (
+                INSERT INTO tracked_explored_rooms (
                     actor_id, enemy_id, premade_id, amount
                 ) VALUES (
                     :actor_id, :enemy_id, :premade_id, :amount
@@ -868,12 +852,12 @@ class Database:
 
         self.cursor.execute(
             """
-            SELECT * FROM explored_rooms WHERE actor_id = ?
+            SELECT * FROM tracked_explored_rooms WHERE actor_id = ?
         """,
             (actor_id,),
         )
 
-        explored_rooms = self.cursor.fetchall()
+        tracked_explored_rooms = self.cursor.fetchall()
 
         self.cursor.execute(
             """
@@ -978,11 +962,11 @@ class Database:
         # systems.utils.debug_print(my_dict['friends'])
 
         # systems.utils.debug_print(my_dict['settings_aliases'])
-        my_dict["explored_rooms"] = []
-        if explored_rooms != None:
-            for explored_room in explored_rooms:
+        my_dict["tracked_explored_rooms"] = []
+        if tracked_explored_rooms != None:
+            for explored_room in tracked_explored_rooms:
                 # systems.utils.debug_print('loading friend,',friend)
-                my_dict["explored_rooms"].append(explored_room)
+                my_dict["tracked_explored_rooms"].append(explored_room)
         # systems.utils.debug_print(my_dict['friends'])
 
         my_dict['tracked_npcs_killed'] = {}

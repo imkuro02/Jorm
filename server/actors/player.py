@@ -284,8 +284,7 @@ class Player(Actor):
         self.date_of_last_login = systems.utils.get_unix_timestamp()
         self.time_in_game = 0
 
-        self.explored_rooms = []
-        self.explored_rooms_this_session = []
+        self.tracked_explored_rooms = []
 
         self.settings_manager = Settings(self)
         self.ai = PlayerAI(self)

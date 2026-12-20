@@ -787,12 +787,12 @@ This ONE TIME password will not work next time you try to log in.{Color.NORMAL}
                         continue
                     self.actor.friend_manager.friends.append(i[1])
 
-            # systems.utils.debug_print(actor['explored_rooms'])
-            if actor["explored_rooms"] != []:
-                for i in actor["explored_rooms"]:
+            # systems.utils.debug_print(actor['tracked_explored_rooms'])
+            if actor["tracked_explored_rooms"] != []:
+                for i in actor["tracked_explored_rooms"]:
                     if i[1] not in self.actor.room.world.rooms:
                         continue
-                    self.actor.explored_rooms.append(i[1])
+                    self.actor.tracked_explored_rooms.append(i[1])
 
             for i in actor['tracked_npcs_killed']:
                 self.actor.tracked_npcs_killed[i] = actor['tracked_npcs_killed'][i]

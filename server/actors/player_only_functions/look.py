@@ -100,7 +100,7 @@ def command_map(self, line, return_gmcp = False):
             if has_down and has_up:
                 cell = 'X'
 
-            if room.get_real_id() not in self.explored_rooms and self.room != room:
+            if room.get_real_id() not in self.tracked_explored_rooms and self.room != room:
                 color = '@bblack'
                 cell = '?'
 
@@ -221,7 +221,7 @@ def command_mapaaa(self, line, return_gmcp = False):
             if has_down and has_up:
                 cell = 'X'
 
-            if room.get_real_id() not in self.explored_rooms and self.room != room:
+            if room.get_real_id() not in self.tracked_explored_rooms and self.room != room:
                 color = '@bblack'
                 cell = '?'
 
@@ -403,7 +403,7 @@ def command_map3(self, line, return_gmcp=False):
 
             room = self.protocol.factory.world.rooms[grid[room_loc]]
 
-            #if room.get_real_id() not in self.explored_rooms:
+            #if room.get_real_id() not in self.tracked_explored_rooms:
             #    continue
 
             # if room.doorway:
@@ -419,7 +419,7 @@ def command_map3(self, line, return_gmcp=False):
                     continue
                 if _exit.secret:
                     continue
-                # if room.get_real_id() not in self.explored_rooms:
+                # if room.get_real_id() not in self.tracked_explored_rooms:
                 #    continue
                 # if _exit.item_required != None:
                 #    continue
@@ -443,7 +443,7 @@ def command_map3(self, line, return_gmcp=False):
                 # if _loc not in grid:
                 #    continue
 
-                if not room.doorway:  # and room.get_real_id() in self.explored_rooms:
+                if not room.doorway:  # and room.get_real_id() in self.tracked_explored_rooms:
                     # systems.utils.debug_print(_exit.to_room_id, grid.values())
                     if _exit.to_room_id not in grid.values():
                         if _loc in grid:
@@ -636,7 +636,7 @@ def command_map3(self, line, return_gmcp=False):
             #    cell += Art.SPECIAL_EXIT_AND_PLAYER
             elif loc == START_LOC:
                 cell += Art.PLAYER_HERE
-            elif room.get_real_id() not in self.explored_rooms:
+            elif room.get_real_id() not in self.tracked_explored_rooms:
                 cell += Art.GROUND_UNEXPLORED
             # elif room.doorway:
             #    cell += Art.DOOR_M

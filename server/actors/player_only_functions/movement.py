@@ -9,14 +9,9 @@ from affects.affects import Affect
 from configuration.constants.tickrate import TICKRATE
 from configuration.constants.message_type import MessageType
 def add_explored_room(actor):
-    if hasattr(actor, 'explored_rooms'):
-        if actor.room.get_real_id() not in actor.explored_rooms:
-            actor.explored_rooms.append(actor.room.get_real_id())
-
-    if hasattr(actor, 'explored_rooms_this_session'):
-        if actor.room.get_real_id() not in actor.explored_rooms_this_session:
-            actor.explored_rooms_this_session.append(actor.room.get_real_id())
-
+    if hasattr(actor, 'tracked_explored_rooms'):
+        if actor.room.get_real_id() not in actor.tracked_explored_rooms:
+            actor.tracked_explored_rooms.append(actor.room.get_real_id())
             
 import random
 @check_not_in_party_or_is_party_leader
@@ -315,7 +310,7 @@ def command_go(self, line = '', room_id = None):
             roll = 1
             if direction.get_room_obj().get_real_id() == self.room_previous:
                 roll = 0
-            #if direction.get_room_obj().get_real_id() in self.explored_rooms_this_session:
+            #if direction.get_room_obj().get_real_id() in self.tracked_explored_rooms_this_session:
             #    roll = 0
             #if self.stat_manager.stats[StatType.LVL] < (highest_can_start_fights_level+3):
             #    roll = 1#random.randint(0,5)
