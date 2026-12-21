@@ -29,6 +29,9 @@ versions:
   #
   #
   #
+
+  # on database run this: ALTER TABLE old_table_name RENAME TO new_table_name;
+  # ALTER TABLE explored_rooms RENAME TO tracked_explored_rooms;
   "261126":
     id: "261126"
     title: Big Update
