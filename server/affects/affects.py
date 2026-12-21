@@ -50,10 +50,13 @@ class Affect:
         self.hidden = hidden
         self.silent = silent
 
-    def pretty_name(self, identifier = None):
+    def pretty_name(self, identifier = None, text_override = None):
+        name = self.name
+        if text_override:
+            name = text_override
         if self.turns <= 1:
-            return f'{self.name}'
-        return f'{self.name} x{self.turns}' 
+            return f'{name}'
+        return f'{name} x{self.turns}' 
 
     def merge_request(self, affect_to_merge):
         return False
@@ -267,8 +270,11 @@ class AffectPrimed(Affect):
         del kwargs['power']
         super().__init__(*args, **kwargs)
 
-    def pretty_name(self, identifier = None):
-        return f'{self.name} for {self.power} damage'
+    def pretty_name(self, identifier = None, text_override = None):
+        name = self.name
+        if text_override:
+            name = text_override
+        return f'{name} for {self.power} damage'
 
 class AffectGuarding(Affect):
     def __init__(self, *args, **kwargs):

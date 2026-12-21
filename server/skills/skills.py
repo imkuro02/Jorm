@@ -196,12 +196,15 @@ class Skill:
             return self.get_dmg_value_override
     '''
 
-    def pretty_name(self, identifier = None):
+    def pretty_name(self, identifier = None, text_override = None):
+        name = self.name
+        if text_override:
+            name = text_override
         
         if self.name == None:
             return systems.utils.add_godot_url_skill_pretty_name(identifier, self.skill_id)
         else:
-            return self.name
+            return name
 
     def use_broadcast(self):
         perspectives = {
@@ -264,9 +267,16 @@ class Skill:
                 _line_to_send = perspectives["user on user"]
                 
             
+                
             _line_to_send = _line_to_send.replace("#USER#", self.user.id)
             _line_to_send = _line_to_send.replace("#OTHER#", self.other.id)
             _line_to_send = _line_to_send.replace("#SKILL#", self.id)
+
+            if self.user.id == receiver.id:
+                _line_to_send = _line_to_send.replace(receiver.id, receiver.id+'#You')
+            else:
+                _line_to_send = _line_to_send.replace(receiver.id, receiver.id+'#you')
+
 
             list_pretty_name_objects = [self, self.user, self.other]
             receiver.pretty_broadcast(
@@ -682,7 +692,7 @@ class SkillStrike(SkillDamage):
         super().__init__(*args, **kwargs)
         self.name_prefix = ''
 
-    def pretty_name(self, identifier = None):
+    def pretty_name(self, identifier = None, text_override = None):
         if self.name == None:
             return self.name_prefix + systems.utils.add_godot_url_skill_pretty_name(identifier, self.skill_id)
         else:
@@ -958,7 +968,7 @@ class SkillDoubleWhack(SkillDamageByGritFlow):
             return d
 
 class SkillFireball(SkillDamage):
-    def pretty_name(self, identifier = None):
+    def pretty_name(self, identifier = None, text_override = None):
         if hasattr(self, 'fireball_dmg_obj'):
             if self.fireball_dmg_obj.damage_type == DamageType.PHYSICAL:
                 return 'Knuckle-Sandwich ' + systems.utils.add_godot_url_skill_pretty_name(identifier, self.skill_id)

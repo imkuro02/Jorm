@@ -37,6 +37,12 @@ versions:
     title: Big Update
     unixtime: 1775631568
     features:
+      - MAP
+      - Snails are no longer aggressive
+      - Frogs have been added
+      - Added the scaper
+      - Added a wandering octopus
+      - COMBAT
       - Guard, Daimon and Bash now synergize
       - Guard stores damage that can be used for Bash
       - Daimon allows Guard to not break on damage received
@@ -48,6 +54,7 @@ versions:
       - Brain Sap renamed to Brain Zap
       - Brain Zap does not wake up nightmared targets
       - Skills that cost Life announce Life consumed / remaining
+      - OTHER
       - Different settings related to ascii art added
       - Tavern Key is consumed on fast travel
       - Room exits now support custom text displayed before entering
@@ -57,8 +64,6 @@ versions:
       - Fixed snail and spore server crash
       - Tombstone icons 
       - Staggered ascii layout
-      - Snails are no longer aggressive
-      - Frogs added
       - Some misc items (paper and signs) can be "read"
       - Ressurected targets can be dismissed by caster for healing
   "191126":

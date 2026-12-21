@@ -355,7 +355,7 @@ def use(self, line, silent=False):
             self.id = None
             # builtins.AttributeError: 'FakeSkill' object has no attribute 'id'
 
-        def pretty_name(self):
+        def pretty_name(self, identifier = None, text_override = None):
             return self.name
 
     for skill in list_of_skill_names:
