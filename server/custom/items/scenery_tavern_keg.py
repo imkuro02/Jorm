@@ -31,7 +31,7 @@ class CustomSceneryTavernKeg(Item):
             return True
         
         list_pretty_name_objects = [player]
-        player.pretty_broadcast(f'{player.id} fill a mug of ale',f'{player.id} fills a mug of ale',
+        player.pretty_broadcast(f'{player.id}#You fill a mug of ale',f'{player.id} fills a mug of ale',
             list_pretty_name_objects = list_pretty_name_objects)
         #player.inventory_manager.remove_item(items[0], 1)
         mug_of_ale = load_item('tavern_food_item_mug_of_ale')

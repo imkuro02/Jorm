@@ -391,8 +391,8 @@ def command_brew(self, line):
         return False
 
     list_pretty_name_objects = [player, obj_1, obj_2]
-    br1 = f'{player.id} mix {obj_2.id} into {obj_1.id}'
-    br2 = f'{player.id} mixes {obj_2.id} into {obj_1.id}'
+    br1 = f'{player.id}#You mix {obj_2.id} into {obj_1.id}'
+    br2 = f'{player.id}#You mixes {obj_2.id} into {obj_1.id}'
     player.pretty_broadcast(br1,br2,list_pretty_name_objects=list_pretty_name_objects,sound=Audio.DRINK)
 
     player.inventory_manager.remove_item(obj_2, 1)

@@ -2010,7 +2010,7 @@ class SkillNecromancerRessurect(SkillTargetItem):
 
                 list_pretty_name_objects = [player, self]
                 player.pretty_broadcast(
-                    f'{player.id} dismiss {self.id}',
+                    f'{player.id}#You dismiss {self.id}',
                     f'{player.id} dismisses {self.id}',
                     list_pretty_name_objects = list_pretty_name_objects)
 
@@ -2048,7 +2048,7 @@ class SkillNecromancerRessurect(SkillTargetItem):
 
                 list_pretty_name_objects = [player]
                 player.pretty_broadcast(
-                    f'{player.id} rename {self.name} to "{new_name}"',
+                    f'{player.id}#You rename {self.name} to "{new_name}"',
                     f'{player.id} renames {self.name} to "{new_name}"',
                     list_pretty_name_objects = list_pretty_name_objects)
 

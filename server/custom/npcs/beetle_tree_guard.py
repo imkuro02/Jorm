@@ -26,7 +26,7 @@ class CustomBeetleTreeGuard(Npc):
 
         if self.anger_levels[player] >= 4:
             player.pretty_broadcast(
-                f'{self.id} gets angry and wrestles you\nYou tumble into the water below the log\nSPLASH!',
+                f'{self.id} gets angry and wrestles {player.id}#you\n{player.id}#you tumble into the water below the log\nSPLASH!',
                 f'{self.id} gets angry and wrestles {player.id}\n{player.id} tumbles into the water below the log\nSPLASH!',
                 list_pretty_name_objects=[self, player]
             )
@@ -44,8 +44,8 @@ class CustomBeetleTreeGuard(Npc):
             return True
         else:
             player.pretty_broadcast(
-                f'{self.id} stands in your way, looking annoyed',
-                f'{self.id} stands in {player.id}s way, looking annoyed',
+                f'{self.id} stands in {player.id}#your way, looking annoyed',
+                f'{self.id} stands in {player.id}\'s way, looking annoyed',
                 list_pretty_name_objects=[self, player]
             )
             return True

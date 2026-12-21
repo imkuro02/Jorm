@@ -87,7 +87,7 @@ class Consumable(Item):
             list_pretty_name_objects = [self, player]
             
             player.pretty_broadcast(
-                f'{player.id} {attempting} the {self.id}', 
+                f'{player.id}#You {attempting} the {self.id}', 
                 f'{player.id} {attempting}s the {self.id}', 
                 list_pretty_name_objects = list_pretty_name_objects,
                 sound = sound)

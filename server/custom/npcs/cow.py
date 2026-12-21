@@ -37,21 +37,21 @@ class CustomCow(Npc):
         if self.status != ActorStatusType.NORMAL:
             list_pretty_name_objects = [self, player]
             player.pretty_broadcast(
-                f'{player.id} try to milk {self.id} but they are busy mooing about!',
-                f'{player.id} tries to pet {self.id} but they are busy mooing about!',
+                f'{player.id}#You try to milk {self.id} but they are busy mooing about!',
+                f'{player.id} tries to milk {self.id} but they are busy mooing about!',
                 list_pretty_name_objects = list_pretty_name_objects
             )
             return True
 
         list_pretty_name_objects = [self, player]
         player.pretty_broadcast(
-            f'{player.id} milk {self.id}, you soon come to regret this decision',
+            f'{player.id}#You milk {self.id}, you soon come to regret this decision',
             f'{player.id} milks {self.id}, they soon come to regret this decision',
             list_pretty_name_objects = list_pretty_name_objects
         )
 
         e = create_npc(self.room, 'mini_boss_bull')
-        e.pretty_broadcast(f'A raging bull charges at {player.id}!',f'A raging bull charges at {player.id}!', list_pretty_name_objects = [player])
+        e.pretty_broadcast(f'A raging bull charges at {player.id}#You!',f'A raging bull charges at {player.id}!', list_pretty_name_objects = [player])
         _pl = player
         if _pl.party_manager.party != None:
             _pl = _pl.party_manager.party.leader

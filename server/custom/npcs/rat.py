@@ -39,14 +39,14 @@ class CustomRat(Npc):
 
         if self.status != ActorStatusType.NORMAL:
             player.pretty_broadcast(
-                f'{player.id} try to pet {self.id} but they are busy skittering about!',
+                f'{player.id}#You try to pet {self.id} but they are busy skittering about!',
                 f'{player.id} tries to pet {self.id} but they are busy skittering about!',
                 list_pretty_name_objects = list_pretty_name_objects
             )
             return True
 
         player.pretty_broadcast(
-            f'{player.id} pet {self.id}',
+            f'{player.id}#You pet {self.id}',
             f'{player.id} pets {self.id} ',
             list_pretty_name_objects = list_pretty_name_objects
         )

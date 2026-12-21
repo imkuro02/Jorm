@@ -1285,7 +1285,11 @@ class Actor:
                 for obj in list_pretty_name_objects:
                     if obj.id == None:
                         continue
-                    custom_line = custom_line.replace(obj.id, obj.pretty_name(player))
+                    custom_line = custom_line.replace(obj.id+'#Your', obj.pretty_name(player, text_override = 'Your'))
+                    custom_line = custom_line.replace(obj.id+'#your', obj.pretty_name(player, text_override = 'your'))
+                    custom_line = custom_line.replace(obj.id+'#You', obj.pretty_name(player, text_override = 'You'))
+                    custom_line = custom_line.replace(obj.id+'#you', obj.pretty_name(player, text_override = 'you'))
+                    custom_line = custom_line.replace(obj.id, obj.pretty_name(player, text_override = obj.name))
                 player.send_line(f"{custom_line}", msg_type=msg_type)
                 if sound != None: player.sendSound(sound)
 
@@ -1297,7 +1301,12 @@ class Actor:
 
                 custom_line = line_others
                 for obj in list_pretty_name_objects:
-                    custom_line = custom_line.replace(obj.id, obj.pretty_name(player))
+                    custom_line = custom_line.replace(obj.id+'#Your', obj.pretty_name(player, text_override = 'Your'))
+                    custom_line = custom_line.replace(obj.id+'#your', obj.pretty_name(player, text_override = 'your'))
+                    custom_line = custom_line.replace(obj.id+'#You', obj.pretty_name(player, text_override = 'You'))
+                    custom_line = custom_line.replace(obj.id+'#you', obj.pretty_name(player, text_override = 'you'))
+                    custom_line = custom_line.replace(obj.id+'\'s', obj.pretty_name(player, text_override = obj.name+'\'s'))
+                    custom_line = custom_line.replace(obj.id, obj.pretty_name(player, text_override = obj.name))
                 player.send_line(f"{custom_line}", msg_type=msg_type)
                 if sound != None: player.sendSound(sound)
 
