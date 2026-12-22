@@ -5,4 +5,7 @@ class FLOOR:
     ROCK =      '@bblack*.-  " . *`  =,"   *.-  " " . *`  =,"*.-  " *.-  " . *`  = " . *`  =,"*.-  "   =,"@normal'
     BRICK =     '@bblackITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITITIT@normal'
     GRASS =     '@green\|/___\|/\|/__\|/______\|/__\|/_\|/\|/__\|/______\|/__\|/______\|/___\|/__\|/_____@normal'
+    GRASS_RED =     '@red\|/___\|/\|/__\|/______\|/__\|/_\|/\|/__\|/______\|/__\|/______\|/___\|/__\|/_____@normal'
+    GRASS_BLUE =     '@blue\|/___\|/\|/__\|/______\|/__\|/_\|/\|/__\|/______\|/__\|/______\|/___\|/__\|/_____@normal'
+    GRASS_PURPLE =     '@purple\|/___\|/\|/__\|/______\|/__\|/_\|/\|/__\|/______\|/__\|/______\|/___\|/__\|/_____@normal'
     WATER =     '@cyan~~     ~~~~     ~     ~~~              ~~~           ~~                 ~~~     ~~@normal'
