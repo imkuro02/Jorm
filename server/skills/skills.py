@@ -267,10 +267,16 @@ class Skill:
                 _line_to_send = perspectives["user on user"]
                 
             
-                
+            # i dont like this but this might be necessary in cases like
+            # idk a snail being killed with kill command (casting brain zap on death)
+            '''
             _line_to_send = _line_to_send.replace("#USER#", str(self.user.id))
             _line_to_send = _line_to_send.replace("#OTHER#", str(self.other.id))
             _line_to_send = _line_to_send.replace("#SKILL#", str(self.id))
+            '''
+            _line_to_send = _line_to_send.replace("#USER#", self.user.id)
+            _line_to_send = _line_to_send.replace("#OTHER#", self.other.id)
+            _line_to_send = _line_to_send.replace("#SKILL#", self.id)
 
             if self.user.id == receiver.id:
                 _line_to_send = _line_to_send.replace(receiver.id, receiver.id+'#You')

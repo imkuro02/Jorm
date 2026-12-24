@@ -1,0 +1,42 @@
+
+happened when "_kill the" on a snail
+
+
+Traceback (most recent call last):
+  File "/home/kuro/Projects/Jorm/server/env/lib64/python3.14/site-packages/twisted/internet/defer.py", line 205, in maybeDeferred
+    result = f(*args, **kwargs)
+  File "/home/kuro/Projects/Jorm/server/__main__.py", line 51, in tick
+    self.world.tick()
+  File "/home/kuro/Projects/Jorm/server/systems/world.py", line 410, in tick
+    i.tick()
+  File "/home/kuro/Projects/Jorm/server/systems/room.py", line 436, in tick
+    e.tick()
+  File "/home/kuro/Projects/Jorm/server/actors/player.py", line 496, in tick
+    self.handle(to_handle)
+  File "/home/kuro/Projects/Jorm/server/actors/player.py", line 883, in handle
+    script(line)
+  File "/home/kuro/Projects/Jorm/server/actors/player_only_functions/admin.py", line 497, in command_kill
+    actor.die()
+  File "/home/kuro/Projects/Jorm/server/custom/npcs/wander_around_mob.py", line 263, in die
+    super().die()
+  File "/home/kuro/Projects/Jorm/server/actors/npcs.py", line 445, in die
+    if super().die(unload=False) == 'DO NOT CONTINUE':
+  File "/home/kuro/Projects/Jorm/server/actors/actor.py", line 1084, in die
+    if self.ai.die() == 'DO NOT CONTINUE':
+  File "/home/kuro/Projects/Jorm/server/actors/ai.py", line 80, in die
+    self.use_prediction(no_checks=True)
+  File "/home/kuro/Projects/Jorm/server/actors/ai.py", line 322, in use_prediction
+    if super().use_prediction(no_checks=no_checks):
+  File "/home/kuro/Projects/Jorm/server/actors/ai.py", line 174, in use_prediction
+    self.prediction.pre_use()
+  File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 414, in pre_use
+    self.use()
+  File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 668, in use
+    return super().use(dmg_stat_scale=StatType.MIND, dmg_type=DamageType.MAGICAL)
+  File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 609, in use
+    super().use()
+  File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 314, in use
+    self.use_broadcast()
+  File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 272, in use_broadcast
+    _line_to_send = _line_to_send.replace("#OTHER#", self.other.id)
+builtins.AttributeError: 'NoneType' object has no attribute 'id'
