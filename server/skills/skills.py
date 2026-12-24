@@ -268,9 +268,9 @@ class Skill:
                 
             
                 
-            _line_to_send = _line_to_send.replace("#USER#", self.user.id)
-            _line_to_send = _line_to_send.replace("#OTHER#", self.other.id)
-            _line_to_send = _line_to_send.replace("#SKILL#", self.id)
+            _line_to_send = _line_to_send.replace("#USER#", str(self.user.id))
+            _line_to_send = _line_to_send.replace("#OTHER#", str(self.other.id))
+            _line_to_send = _line_to_send.replace("#SKILL#", str(self.id))
 
             if self.user.id == receiver.id:
                 _line_to_send = _line_to_send.replace(receiver.id, receiver.id+'#You')

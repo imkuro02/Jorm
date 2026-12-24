@@ -51,10 +51,10 @@ damp_cave_fairy:
             say "Yes"
           goto: turn_in_damp_cave_fairy_quest
           quest_check:
-            - id: damp_cave_fairy_quest
-              state: completed
+          - id: damp_cave_fairy_quest
+            state: completed
           quest_turn_in:
-            - id: damp_cave_fairy_quest
+          - id: damp_cave_fairy_quest
 
     start_damp_cave_fairy_quest:
       dialog:

@@ -36,8 +36,8 @@ daily_quest_board:
             say "I would like to turn in my quest"
           goto: daily_quest_completed
           quest_check:
-            - id: daily_quest
-              state: completed
+          - id: daily_quest
+            state: completed
           quest_turn_in:
           - id: daily_quest
             reward_practice_points: 1

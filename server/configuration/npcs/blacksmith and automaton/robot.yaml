@@ -53,8 +53,8 @@ npc_robot:
             tell them you killed the Lumberjack Automaton
           goto: scrapping
           quest_turn_in:
-              id: robot_scrap
-              reward_exp: 50
+          - id: robot_scrap
+            reward_exp: 50
           quest_check:
           - id: robot_scrap
             state: completed
