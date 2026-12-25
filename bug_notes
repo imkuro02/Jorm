@@ -40,3 +40,15 @@ Traceback (most recent call last):
   File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 272, in use_broadcast
     _line_to_send = _line_to_send.replace("#OTHER#", self.other.id)
 builtins.AttributeError: 'NoneType' object has no attribute 'id'
+
+   if super().die(unload=False) == 'DO NOT CONTINUE':
+  File "/home/kuro/Projects/Jorm/server/actors/actor.py", line 1084, in die
+    if self.ai.die() == 'DO NOT CONTINUE':
+  File "/home/kuro/Projects/Jorm/server/actors/ai.py", line 80, in die
+    self.use_prediction(no_checks=True)
+  File "/home/kuro/Projects/Jorm/server/actors/ai.py", line 322, in use_prediction
+    if super().use_prediction(no_checks=no_checks):
+  File "/home/kuro/Projects/Jorm/server/actors/ai.py", line 174, in use_prediction
+    self.prediction.pre_use()
+  File "/home/kuro/Projects/Jorm/server/skills/skills.py", line 414, in pre_use
+    self.use()

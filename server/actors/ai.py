@@ -67,6 +67,8 @@ class AI:
         if self.actor.on_death_skills_use != None:
             if self.actor.room.combat == None:
                 return False
+            if self.actor not in self.actor.room.combat.participants:
+                return False
             br = f'{self.actor.id} is dying!'
             self.actor.pretty_broadcast(br, br, list_pretty_name_objects = [self.actor])
             skill, lvl = self.actor.on_death_skills_use.split("=")
