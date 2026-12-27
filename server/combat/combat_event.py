@@ -101,7 +101,14 @@ class CombatEvent:
                     continue
                 if self.queue == []:
                     if not _nothing_ever_happens:
-                        actor.pretty_broadcast(msg.replace('#XD#',''),msg.replace('#XD#','s'),sound=sound,list_pretty_name_objects = [obj.damage_taker_actor,obj.damage_source_actor,obj.damage_source_action])
+                        actor.pretty_broadcast(
+                            msg.replace('#XD#','').replace(f'{obj.damage_taker_actor.id}', f'{obj.damage_taker_actor.id}#You'),
+                            msg.replace('#XD#','s'),
+                            sound=sound,
+                            list_pretty_name_objects = [
+                                obj.damage_taker_actor,obj.damage_source_actor,obj.damage_source_action
+                                ]
+                            )
                     actor.stat_manager.hp_mp_clamp_update()
 
         self.popped = []
@@ -202,13 +209,13 @@ class CombatEvent:
         actor = damage_obj.damage_taker_actor
 
         if pa > 0 and pa1 <1:
-            _s = f"{actor.id} {Color.COMBAT_IMPORTANT}have no more {StatType.name[StatType.PHYARMOR]}{Color.NORMAL}"
+            _s = f"{actor.id}#You {Color.COMBAT_IMPORTANT}have no more {StatType.name[StatType.PHYARMOR]}{Color.NORMAL}"
             _o = f"{actor.id} {Color.COMBAT_IMPORTANT}has no more {StatType.name[StatType.PHYARMOR]}{Color.NORMAL}"
             sound = Audio.BREAK_PHYARMOR
             damage_obj.damage_taker_actor.pretty_broadcast(_s,_o, sound=sound, msg_type=[MessageType.COMBAT], list_pretty_name_objects = [actor])
         if ma > 0 and ma1 <1:
             sound = Audio.BREAK_MAGARMOR
-            _s = f"{actor.id} {Color.COMBAT_IMPORTANT}have no more {StatType.name[StatType.MAGARMOR]}{Color.NORMAL}"
+            _s = f"{actor.id}#you {Color.COMBAT_IMPORTANT}have no more {StatType.name[StatType.MAGARMOR]}{Color.NORMAL}"
             _o = f"{actor.id} {Color.COMBAT_IMPORTANT}has no more {StatType.name[StatType.MAGARMOR]}{Color.NORMAL}"
             damage_obj.damage_taker_actor.pretty_broadcast(_s,_o, sound=sound, msg_type=[MessageType.COMBAT], list_pretty_name_objects = [actor])
 

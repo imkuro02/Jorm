@@ -602,7 +602,7 @@ class AffectEthereal(Affect):
             damage_obj.damage_type = DamageType.CANCELLED
             list_pretty_name_objects = [damage_obj.damage_taker_actor]
             damage_obj.damage_taker_actor.pretty_broadcast(
-                f"{damage_obj.damage_taker_actor.id} take no damage because you are ethereal",
+                f"{damage_obj.damage_taker_actor.id}#You take no damage because you are ethereal",
                 f"{damage_obj.damage_taker_actor.id} takes no damage because they are ethereal",
                 list_pretty_name_objects = list_pretty_name_objects
             )
@@ -617,7 +617,7 @@ class AffectEthereal(Affect):
             damage_obj.damage_type = DamageType.CANCELLED
             list_pretty_name_objects = [damage_obj.damage_source_actor]
             damage_obj.damage_source_actor.pretty_broadcast(
-                f"{damage_obj.damage_source_actor.id} cannot deal damage since you are ethereal",
+                f"{damage_obj.damage_source_actor.id}#You cannot deal damage since you are ethereal",
                 f"{damage_obj.damage_source_actor.id} cannot deal damage since they are ethereal",
                 list_pretty_name_objects = list_pretty_name_objects
             )
