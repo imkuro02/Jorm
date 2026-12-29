@@ -289,14 +289,14 @@ class Item:
         list_pretty_name_objects = [self, user]
         if user != target:
             user.pretty_broadcast(
-                f"You rub {self.id} on {target.id}... Nothing happens.",
-                f"{user.id} rubs {self.id} on {target.id}... Nothing happens.",
+                f"{user.id}#You rub {self.id}# on {target.id}#... Nothing happens.",
+                f"{user.id}# rubs {self.id}# on {target.id}#... Nothing happens.",
                 list_pretty_name_objects = list_pretty_name_objects
             )
         else:
             user.pretty_broadcast(
-                f"You rub {self.id} on yourself... Nothing happens.",
-                f"{user.id} rubs {self.id} on themselves... Nothing happens.",
+                f"{user.id}#You rub {self.id}# on yourself... Nothing happens.",
+                f"{user.id}# rubs {self.id}# on themselves... Nothing happens.",
                 list_pretty_name_objects = list_pretty_name_objects
             )
         return False

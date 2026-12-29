@@ -248,7 +248,7 @@ class Npc(Actor):
 
             list_pretty_name_objects = [self]
             self.pretty_broadcast('',
-            f'{self.id} is adding temporary afflictions of AffectBoostStat for party balance, the boost is "{amount}"', 
+            f'{self.id}# is adding temporary afflictions of AffectBoostStat for party balance, the boost is "{amount}"', 
             list_pretty_name_objects = list_pretty_name_objects,
             msg_type = [MessageType.DEBUG]
             )
@@ -279,14 +279,14 @@ class Npc(Actor):
         if start == 'start':
             if not they_talk_to_you:
                 talker.pretty_broadcast(
-                    f"{talker.id} approach {self.id}",
-                    f"{talker.id} approaches {self.id}",
+                    f"{talker.id}#You approach {self.id}#",
+                    f"{talker.id}# approaches {self.id}#",
                     list_pretty_name_objects = [self, talker]
                 )
             else:
                 talker.pretty_broadcast(
-                    f"{self.id} approaches {talker.id}",
-                    f"{self.id} approaches {talker.id}",
+                    f"{self.id}# approaches {talker.id}#you",
+                    f"{self.id}# approaches {talker.id}#",
                     list_pretty_name_objects = [self, talker]
                 )
 

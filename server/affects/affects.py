@@ -84,8 +84,8 @@ class Affect:
                 # )
                 list_pretty_name_objects = [self.affect_manager.actor, self]
                 self.affect_manager.actor.pretty_broadcast(
-                    f"{self.affect_manager.actor.id} resist {self.id}",
-                    f"{self.affect_manager.actor.id} resists {self.id}",
+                    f"{self.affect_manager.actor.id}#You resist {self.id}#",
+                    f"{self.affect_manager.actor.id}# resists {self.id}#",
                     list_pretty_name_objects = list_pretty_name_objects,
                 )
                 self.affect_manager.pop_affect(self)
@@ -102,8 +102,8 @@ class Affect:
             
         list_pretty_name_objects = [self.affect_manager.actor, self]
         self.affect_manager.actor.pretty_broadcast(
-            f"{self.affect_manager.actor.id} are {self.id}",
-            f"{self.affect_manager.actor.id} is {self.id}",
+            f"{self.affect_manager.actor.id}#You are {self.id}#",
+            f"{self.affect_manager.actor.id}# is {self.id}#",
             list_pretty_name_objects = list_pretty_name_objects
         )
 
@@ -112,8 +112,8 @@ class Affect:
         if not silent and not self.hidden and not self.silent:
             list_pretty_name_objects = [self.affect_manager.actor, self]
             self.affect_manager.actor.pretty_broadcast(
-                f"{self.affect_manager.actor.id} are no longer {self.id}",
-                f"{self.affect_manager.actor.id} is no longer {self.id}",
+                f"{self.affect_manager.actor.id}#You are no longer {self.id}#",
+                f"{self.affect_manager.actor.id}# is no longer {self.id}#",
                 list_pretty_name_objects = list_pretty_name_objects
             )
         self.affect_manager.pop_affect(self)
@@ -182,8 +182,8 @@ class AffectDelayedAction(Affect):
         self.get_prediction_string_clear = True
         list_pretty_name_objects = [self.affect_target_actor, self.skills_to_use_objects[0]]
         self.affect_target_actor.pretty_broadcast(
-            f"{self.affect_target_actor.id} are Charging {self.skills_to_use_objects[0].id}",
-            f"{self.affect_target_actor.id} is Charging {self.skills_to_use_objects[0].id}",
+            f"{self.affect_target_actor.id}#You are Charging {self.skills_to_use_objects[0].id}#",
+            f"{self.affect_target_actor.id}# is Charging {self.skills_to_use_objects[0].id}#",
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.affect_target_actor.finish_turn()
@@ -236,8 +236,8 @@ class AffectStunned(Affect):
         super().set_turn()
         list_pretty_name_objects = [self.affect_target_actor]
         self.affect_target_actor.pretty_broadcast(
-            f"{self.affect_target_actor.id} are too stunned to act!",
-            f"{self.affect_target_actor.id} is too stunned to act!",
+            f"{self.affect_target_actor.id}#You are too stunned to act!",
+            f"{self.affect_target_actor.id}# is too stunned to act!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.affect_target_actor.finish_turn()
@@ -253,8 +253,8 @@ class AffectSapped(Affect):
         super().set_turn()
         list_pretty_name_objects = [self.affect_target_actor]
         self.affect_target_actor.pretty_broadcast(
-            f"{self.affect_target_actor.id} are too sapped to act!",
-            f"{self.affect_target_actor.id} is too sapped to act!",
+            f"{self.affect_target_actor.id}#You are too sapped to act!",
+            f"{self.affect_target_actor.id}# is too sapped to act!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.affect_target_actor.finish_turn()
@@ -289,8 +289,8 @@ class AffectGuarding(Affect):
         
         list_pretty_name_objects = [self.affect_target_actor]
         self.affect_target_actor.pretty_broadcast(
-            f"{self.affect_target_actor.id} are guarding and cannot act!",
-            f"{self.affect_target_actor.id} is guarding and cannot act!",
+            f"{self.affect_target_actor.id}#You are guarding and cannot act!",
+            f"{self.affect_target_actor.id}# is guarding and cannot act!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.affect_target_actor.finish_turn()
@@ -365,8 +365,8 @@ class AffectNightmare(Affect):
         super().set_turn()
         list_pretty_name_objects = [self.affect_target_actor]
         self.affect_target_actor.pretty_broadcast(
-            f"{self.affect_target_actor.id} are sleeping and cannot act!",
-            f"{self.affect_target_actor.id} is sleeping and cannot act!",
+            f"{self.affect_target_actor.id}#You are sleeping and cannot act!",
+            f"{self.affect_target_actor.id}# is sleeping and cannot act!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.affect_target_actor.finish_turn()
@@ -603,7 +603,7 @@ class AffectEthereal(Affect):
             list_pretty_name_objects = [damage_obj.damage_taker_actor]
             damage_obj.damage_taker_actor.pretty_broadcast(
                 f"{damage_obj.damage_taker_actor.id}#You take no damage because you are ethereal",
-                f"{damage_obj.damage_taker_actor.id} takes no damage because they are ethereal",
+                f"{damage_obj.damage_taker_actor.id}# takes no damage because they are ethereal",
                 list_pretty_name_objects = list_pretty_name_objects
             )
 
@@ -618,7 +618,7 @@ class AffectEthereal(Affect):
             list_pretty_name_objects = [damage_obj.damage_source_actor]
             damage_obj.damage_source_actor.pretty_broadcast(
                 f"{damage_obj.damage_source_actor.id}#You cannot deal damage since you are ethereal",
-                f"{damage_obj.damage_source_actor.id} cannot deal damage since they are ethereal",
+                f"{damage_obj.damage_source_actor.id}# cannot deal damage since they are ethereal",
                 list_pretty_name_objects = list_pretty_name_objects
             )
         return damage_obj
@@ -645,8 +645,8 @@ class AffectFlashed(Affect):
             damage_obj.damage_value = 0
             list_pretty_name_objects = [damage_obj.damage_source_actor]
             damage_obj.damage_source_actor.pretty_broadcast(
-                f"{damage_obj.damage_source_actor.id} cannot deal physical damage since {damage_obj.damage_source_actor.id} are flashed",
-                f"{damage_obj.damage_source_actor.id} cannot deal physical damage since they are flashed",
+                f"{damage_obj.damage_source_actor.id}#You cannot deal physical damage since {damage_obj.damage_source_actor.id}#you are flashed",
+                f"{damage_obj.damage_source_actor.id}# cannot deal physical damage since they are flashed",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             self.on_finished()
@@ -804,9 +804,9 @@ class AffectPromise(Affect):
         super().set_turn()
         i = self.affect_target_actor
         if self.accumulated_damage >= 0:
-            br = f'{i.id} will take {self.accumulated_damage} pure damage in {self.turns+1} turn{"s" if self.turns>1 else ""} from {self.name}'
+            br = f'{i.id}#You will take {self.accumulated_damage} pure damage in {self.turns+1} turn{"s" if self.turns>1 else ""} from {self.name}'
         else:
-            br = f'{i.id} will heal {self.accumulated_damage*-1} life in {self.turns+1} turn{"s" if self.turns>1 else ""} from {self.name}'
+            br = f'{i.id}#You will heal {self.accumulated_damage*-1} life in {self.turns+1} turn{"s" if self.turns>1 else ""} from {self.name}'
         i.pretty_broadcast(br,br,list_pretty_name_objects=[i, self])
 
     def on_finished(self, silent=False):
@@ -1211,7 +1211,7 @@ class ReforgeChanceDontEndTurnOnHeal(AffectReforge):
             damage_obj.damage_source_action.dont_finish_turn = True
             #_p.send_line('success, skill wont end turn')
             list_pretty_name_objects = [self.source_item]
-            _p.pretty_broadcast(f'Your {self.source_item.id} makes this turn last longer',None,list_pretty_name_objects = list_pretty_name_objects)
+            _p.pretty_broadcast(f'Your {self.source_item.id}# makes this turn last longer',None,list_pretty_name_objects = list_pretty_name_objects)
             return damage_obj
         
 
@@ -1241,7 +1241,7 @@ class ReforgeChanceDontEndTurnOnUseStealth(AffectReforge):
             skill_obj.dont_finish_turn = True
             #_p.send_line('success, skill wont end turn')
             list_pretty_name_objects = [self.source_item]
-            _p.pretty_broadcast(f'Your {self.source_item.id} makes this turn last longer', None, list_pretty_name_objects = list_pretty_name_objects)
+            _p.pretty_broadcast(f'Your {self.source_item.id}# makes this turn last longer', None, list_pretty_name_objects = list_pretty_name_objects)
             return skill_obj
 
     def take_damage_before_calc(self, damage_obj):
@@ -1279,8 +1279,9 @@ class ReforgeChanceToUseSkill(AffectReforge):
             from skills.manager import construct_skill
             _skill_obj = construct_skill(self.reforge_variables["var_b"])
             _skill_obj = _skill_obj(skill_id = self.reforge_variables["var_b"], user = _s, other = skill_obj.other)
-            br = f'{self.source_item.id} used {_skill_obj.id} on {skill_obj.other.id}'
-            _s.pretty_broadcast(br, br, list_pretty_name_objects = [self.source_item, _skill_obj, skill_obj.other])
+            br = f'{self.source_item.id}#You used {_skill_obj.id}# on {skill_obj.other.id}#'
+            br2 = f'{self.source_item.id}# used {_skill_obj.id}# on {skill_obj.other.id}#'
+            _s.pretty_broadcast(br, br2, list_pretty_name_objects = [self.source_item, _skill_obj, skill_obj.other])
 
             _skill_obj.dont_finish_turn = True
             _skill_obj.no_cooldown = True

@@ -1127,8 +1127,8 @@ class Actor:
 
         list_pretty_name_objects = [self]
         self.pretty_broadcast(
-            f"{Color.BAD}You died{Color.NORMAL}... {tooltip}",
-            f"{self.id} {Color.BAD}{die_line}{Color.NORMAL}",
+            f"{Color.BAD}#You died{Color.NORMAL}... {tooltip}",
+            f"{self.id}# {Color.BAD}{die_line}{Color.NORMAL}",
             list_pretty_name_objects = list_pretty_name_objects,
             sound = sound,
             send_to = 'room'
@@ -1289,9 +1289,10 @@ class Actor:
                     custom_line = custom_line.replace(obj.id+'#your', obj.pretty_name(player, text_override = 'your'))
                     custom_line = custom_line.replace(obj.id+'#You', obj.pretty_name(player, text_override = 'You'))
                     custom_line = custom_line.replace(obj.id+'#you', obj.pretty_name(player, text_override = 'you'))
-                    custom_line = custom_line.replace(obj.id+'\'s', obj.pretty_name(player, text_override = str(obj.name)+'\'s'))
-                    custom_line = (' '+custom_line+' ').replace(' '+obj.id+' ', ' '+obj.pretty_name(player, text_override = str(obj.name))+' ')
-                    custom_line = custom_line.strip()
+                    custom_line = custom_line.replace(obj.id+'#\'s', obj.pretty_name(player, text_override = str(obj.name)+'\'s'))
+                    custom_line = (custom_line).replace(f'{obj.id}#',obj.pretty_name(player, text_override = str(obj.name)))
+                    #custom_line = (' '+custom_line+' ').replace(' '+obj.id+' ', ' '+obj.pretty_name(player, text_override = str(obj.name))+' ')
+                    #custom_line = (custom_line).replace(obj.id,obj.pretty_name(player, text_override = str(obj.name)))
                 player.send_line(f"{custom_line}", msg_type=msg_type)
                 if sound != None: player.sendSound(sound)
 
@@ -1307,9 +1308,8 @@ class Actor:
                     custom_line = custom_line.replace(obj.id+'#your', obj.pretty_name(player, text_override = 'your'))
                     custom_line = custom_line.replace(obj.id+'#You', obj.pretty_name(player, text_override = 'You'))
                     custom_line = custom_line.replace(obj.id+'#you', obj.pretty_name(player, text_override = 'you'))
-                    custom_line = custom_line.replace(obj.id+'\'s', obj.pretty_name(player, text_override = str(obj.name)+'\'s'))
-                    custom_line = (' '+custom_line+' ').replace(' '+obj.id+' ', ' '+obj.pretty_name(player, text_override = str(obj.name))+' ')
-                    custom_line = custom_line.strip()
+                    custom_line = custom_line.replace(obj.id+'#\'s', obj.pretty_name(player, text_override = str(obj.name)+'\'s'))
+                    custom_line = (custom_line).replace(f'{obj.id}#',obj.pretty_name(player, text_override = str(obj.name)))
                 player.send_line(f"{custom_line}", msg_type=msg_type)
                 if sound != None: player.sendSound(sound)
 

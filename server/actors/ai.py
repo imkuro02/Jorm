@@ -69,7 +69,7 @@ class AI:
                 return False
             if self.actor not in self.actor.room.combat.participants:
                 return False
-            br = f'{self.actor.id} is dying!'
+            br = f'{self.actor.id}# is dying!'
             self.actor.pretty_broadcast(br, br, list_pretty_name_objects = [self.actor])
             skill, lvl = self.actor.on_death_skills_use.split("=")
 
@@ -325,7 +325,7 @@ class EnemyAI(AI):
             return True
         list_pretty_name_objects = [self.actor]
         self.actor.pretty_broadcast(
-            "You do nothing!", f"{self.actor.id} does nothing!",
+            f"{self.actor.id}#You do nothing!", f"{self.actor.id}# does nothing!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         # self.predict_use_best_skill()

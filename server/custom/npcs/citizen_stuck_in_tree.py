@@ -35,12 +35,12 @@ class CustomCitizenStruckInTree(Npc):
         if self.stuck_in_tree():
             greet_message(
                 self = self, 
-                message = f'{self.id} yells "hey over here! im stuck in the tree!"',
+                message = f'{self.id}# yells "hey over here! im stuck in the tree!"',
             )
         else:
             greet_message(
                 self = self, 
-                message = f'{self.id} nods at you',
+                message = f'{self.id}# nods at you',
             )
 
     def talk_to(self, talker, start = 'start'):

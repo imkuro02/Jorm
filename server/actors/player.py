@@ -110,7 +110,7 @@ class FriendManager:
                 if self.owner.id in prot.actor.friend_manager.friends:
                     list_pretty_name_objects = [self.owner]
                     prot.actor.send_line(
-                        f"Your friend {self.owner.id} has logged in",
+                        f"Your friend {self.owner.id}# has logged in",
                         list_pretty_name_objects = list_pretty_name_objects,
                         msg_type=[MessageType.GOSSIP],
                     )
@@ -123,7 +123,7 @@ class FriendManager:
                 if self.owner.id in prot.actor.friend_manager.friends:
                     list_pretty_name_objects = [self.owner]
                     prot.actor.send_line(
-                        f"Your friend {self.owner.id} has logged out",
+                        f"Your friend {self.owner.id}# has logged out",
                         list_pretty_name_objects = list_pretty_name_objects,
                         msg_type=[MessageType.GOSSIP],
                     )
@@ -140,7 +140,7 @@ class FriendManager:
                 if self.owner.id in prot.actor.friend_manager.friends:
                     list_pretty_name_objects = [self.owner]
                     prot.actor.send_line(
-                        f'{self.owner.id} gossips "@important{line}@normal"',
+                        f'{self.owner.id}# gossips "@important{line}@normal"',
                         list_pretty_name_objects = list_pretty_name_objects,
                         msg_type=[MessageType.CHAT, MessageType.GOSSIP],
                     )
@@ -351,7 +351,7 @@ class Player(Actor):
                 def question_list_dialog_answers(self, dialog_obj):
                     if self.player.status != ActorStatusType.DEAD:
                         return True
-                    br = f'"{dialog_obj.answers['last words']}" - {self.player.id}'
+                    br = f'"{dialog_obj.answers['last words']}" - {self.player.id}#'
                     self.player.pretty_broadcast(br, br, list_pretty_name_objects = [self.player], send_to = 'world')
                     self.player.command_rest('')
                     return True

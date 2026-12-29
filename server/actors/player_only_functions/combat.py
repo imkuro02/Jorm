@@ -57,7 +57,7 @@ def command_pass_turn(self, line):
         return
     list_pretty_name_objects = [self]
     self.pretty_broadcast(
-        "You pass your turn", f"{self.id} passes their turn.",
+        f"{self.id}#You pass your turn", f"{self.id}# passes their turn.",
         list_pretty_name_objects = list_pretty_name_objects
     )
     self.finish_turn()
@@ -634,7 +634,7 @@ def rest_here(self, line):
     self.sendSound(Audio.BUFF)
 
     list_pretty_name_objects = [self]
-    self.pretty_broadcast(f"You rest", f"{self.id} rests",
+    self.pretty_broadcast(f"{self.id}#You rest", f"{self.id}# rests",
     list_pretty_name_objects = list_pretty_name_objects)
 
     self.stat_manager.stats[StatType.HP] = int(self.stat_manager.stats[StatType.HPMAX])
@@ -722,17 +722,17 @@ def rest_home(self, line):
 
         #self.new_room_look()
         list_pretty_name_objects = [self]
-        self.pretty_broadcast(f"{self.id} ressurect", f"{self.id} has ressurected",
+        self.pretty_broadcast(f"{self.id}#You ressurect", f"{self.id}# has ressurected",
         list_pretty_name_objects = list_pretty_name_objects)
     else:
         
         if self.room.id == self.recall_site:
             list_pretty_name_objects = [self]
-            self.pretty_broadcast(f"{self.id} rest", f"{self.id} rests",
+            self.pretty_broadcast(f"{self.id}#You rest", f"{self.id}# rests",
             list_pretty_name_objects = list_pretty_name_objects)
         else:
             list_pretty_name_objects = [self]
-            self.pretty_broadcast(None, f"{self.id} returns back to rest",
+            self.pretty_broadcast(None, f"{self.id}# returns back to rest",
             list_pretty_name_objects = list_pretty_name_objects)
 
             # tp home
@@ -749,7 +749,7 @@ def rest_home(self, line):
             #self.new_room_look()
             list_pretty_name_objects = [self]
             self.pretty_broadcast(
-                "You returned to rest", f"{self.id} has returned to rest",
+                f"{self.id}#You returned to rest", f"{self.id}# has returned to rest",
                 list_pretty_name_objects = list_pretty_name_objects
             )
 

@@ -24,7 +24,7 @@ class gambling_dialog(Dialog):
             list_pretty_name_objects = [self.npc, self.player]
             self.npc.pretty_broadcast(
                 f"",
-                f'{self.npc.id} says "{self.player.id}, I dont tolerate cheap tactics, im keeping your money"',
+                f'{self.npc.id}# says "{self.player.id}#, I dont tolerate cheap tactics, im keeping your money"',
                 list_pretty_name_objects = list_pretty_name_objects
             )
             return super().end_dialog()
@@ -79,7 +79,7 @@ class gambling_dialog(Dialog):
             list_pretty_name_objects = [self.npc, self.player]
             self.npc.pretty_broadcast(
                 f"",
-                f'{self.npc.id} says "{self.player.id} You can\'t change your bid now"',
+                f'{self.npc.id}# says "{self.player.id}# You can\'t change your bid now"',
                 list_pretty_name_objects = list_pretty_name_objects
             )
             return True
@@ -92,13 +92,13 @@ class gambling_dialog(Dialog):
             # super().end_dialog()
             list_pretty_name_objects = [self.player, self.npc]
             self.player.pretty_broadcast(
-                f"{self.player.id} bid {self.to_gamble} scrap",
-                f"{self.player.id} bids {self.to_gamble} scrap",
+                f"{self.player.id}#You bid {self.to_gamble}# scrap",
+                f"{self.player.id}# bids {self.to_gamble}# scrap",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             self.player.pretty_broadcast(
-                f'"{self.player.pretty_name(identifier = self.player, text_override = self.player.name)} Im not stupid.." says {self.npc.id}. "{self.player.id} don\'t have enough scrap"',
-                f'"{self.player.id} Im not stupid.." says {self.npc.id}. "You don\'t have enough scrap"',
+                f'"{self.player.pretty_name(identifier = self.player, text_override = self.player.name)} Im not stupid.." says {self.npc.id}#. "{self.player.id}# don\'t have enough scrap"',
+                f'"{self.player.id}# Im not stupid.." says {self.npc.id}. "{self.player.id}#you don\'t have enough scrap"',
                 list_pretty_name_objects = list_pretty_name_objects
             )
             self.to_gamble = 0
@@ -108,8 +108,8 @@ class gambling_dialog(Dialog):
 
         list_pretty_name_objects = {self.player}
         self.player.pretty_broadcast(
-            f"{self.player.id} bid {self.to_gamble} scrap",
-            f"{self.player.id} bids {self.to_gamble} scrap",
+            f"{self.player.id}#You bid {self.to_gamble}# scrap",
+            f"{self.player.id}# bids {self.to_gamble}# scrap",
             list_pretty_name_objects = list_pretty_name_objects
         )
         self.is_gambling = True
@@ -134,7 +134,7 @@ class gambling_dialog(Dialog):
             list_pretty_name_objects = [self.player, self.npc]
             self.npc.pretty_broadcast(
                 None,
-                f"{self.npc.id} takes {self.to_gamble} scrap",
+                f"{self.npc.id}# takes {self.to_gamble} scrap",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             return
@@ -147,8 +147,8 @@ class gambling_dialog(Dialog):
 
             list_pretty_name_objects = [self.player, self.npc]
             self.player.pretty_broadcast(
-                f"{self.npc.id} rolls a {roll}!",
-                f"{self.npc.id} rolls a {roll}",
+                f"{self.npc.id}# rolls a {roll}!",
+                f"{self.npc.id}# rolls a {roll}",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             return
@@ -156,8 +156,8 @@ class gambling_dialog(Dialog):
         if self.ticks >= pause_time * 3:
             list_pretty_name_objects = [self.player, self.npc]
             self.player.pretty_broadcast(
-                f'{self.npc.id} says "a {self.rolls[0]}, {self.rolls[1]} and a {self.rolls[2]}"!',
-                f'{self.npc.id} says "a {self.rolls[0]}, {self.rolls[1]} and a {self.rolls[2]}"',
+                f'{self.npc.id}# says "a {self.rolls[0]}, {self.rolls[1]} and a {self.rolls[2]}"!',
+                f'{self.npc.id}# says "a {self.rolls[0]}, {self.rolls[1]} and a {self.rolls[2]}"',
                 list_pretty_name_objects = list_pretty_name_objects
             )
 
@@ -176,8 +176,8 @@ class gambling_dialog(Dialog):
 
             list_pretty_name_objects = [self.npc]
             self.player.pretty_broadcast(
-                f"{self.npc.id} {output}",
-                f"{self.npc.id} {output}",
+                f"{self.npc.id}# {output}",
+                f"{self.npc.id}# {output}",
                 list_pretty_name_objects = list_pretty_name_objects
             )
 
@@ -214,7 +214,7 @@ class CustomGambler(Npc):
     def trigger_gamble(self, player, line):
         if len(line.split())!=2:
             list_pretty_name_objects = [self]
-            player.send_line(f'{self.id} says "If you want to gamble, either talk to me, or "gamble <amount>""',
+            player.send_line(f'{self.id}# says "If you want to gamble, either talk to me, or "gamble <amount>""',
             list_pretty_name_objects = list_pretty_name_objects)
             return True
         self.talk_to(player)

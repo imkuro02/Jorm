@@ -9,7 +9,7 @@ def command_say(self, line):
     #print(line)
     list_pretty_name_objects = [self]
     self.pretty_broadcast(
-        f'You say "@cyan{line}@normal"',
+        f'{self.id}#You say "@cyan{line}@normal"',
         f'{self.id} says "@cyan{line}@normal"@normal',
         list_pretty_name_objects = list_pretty_name_objects,
         msg_type = [MessageType.SAY, MessageType.CHAT],
@@ -21,8 +21,8 @@ def command_shout(self, line):
     line = line + '@back'
     list_pretty_name_objects = [self]
     self.pretty_broadcast(
-        f'You shout "@cyan{line}@normal"',
-        f'{self.id} shouts "@cyan{line}@normal" from "{self.room.pretty_name()}@normal"',
+        f'{self.id}#You shout "@cyan{line}@normal"',
+        f'{self.id}# shouts "@cyan{line}@normal" from "{self.room.pretty_name()}@normal"',
         list_pretty_name_objects = list_pretty_name_objects,
         send_to = 'world', msg_type = [MessageType.SHOUT, MessageType.CHAT],
         sound = 'notif1.wav')
@@ -128,5 +128,5 @@ def command_roll(self, line):
     roll = random.randint(rmin,rmax)
     list_pretty_name_objects = [self]
     self.pretty_broadcast(
-        f'You roll: @green{roll}/{rmax}@normal',
-        f'{self.id} rolls: @green{roll}/{rmax}@normal')
+        f'{self.id}#You roll: @green{roll}/{rmax}@normal',
+        f'{self.id}# rolls: @green{roll}/{rmax}@normal')

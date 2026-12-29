@@ -154,7 +154,7 @@ class CustomWanderAroundMob(Npc):
 
         for i in self.room.actors.values():
             list_pretty_name_objects = [self]
-            br = f'{self.id} {Color.BAD}leaves a trail of footprints behind.{Color.BACK}'
+            br = f'{self.id}# {Color.BAD}leaves a trail of footprints behind.{Color.BACK}'
             i.pretty_broadcast(br,br, list_pretty_name_objects = list_pretty_name_objects)
             break
 

@@ -76,7 +76,7 @@ class CombatEvent:
 
             msg = ''
             #msg += f'{color} '
-            msg += f'{obj.damage_taker_actor.id} '
+            msg += f'{obj.damage_taker_actor.id}# '
             
             _nothing_ever_happens = True
             for i in diff:
@@ -91,7 +91,7 @@ class CombatEvent:
 
             msg = ' '.join(msg.split()[:-1])+ ' '
             msg += f'from '
-            msg += f'{obj.damage_source_action.id}'
+            msg += f'{obj.damage_source_action.id}#'
             
 
             actors = []
@@ -102,7 +102,7 @@ class CombatEvent:
                 if self.queue == []:
                     if not _nothing_ever_happens:
                         actor.pretty_broadcast(
-                            msg.replace('#XD#','').replace(f'{obj.damage_taker_actor.id}', f'{obj.damage_taker_actor.id}#You'),
+                            msg.replace('#XD#','').replace(f'{obj.damage_taker_actor.id}#', f'{obj.damage_taker_actor.id}#You'),
                             msg.replace('#XD#','s'),
                             sound=sound,
                             list_pretty_name_objects = [
@@ -210,13 +210,13 @@ class CombatEvent:
 
         if pa > 0 and pa1 <1:
             _s = f"{actor.id}#You {Color.COMBAT_IMPORTANT}have no more {StatType.name[StatType.PHYARMOR]}{Color.NORMAL}"
-            _o = f"{actor.id} {Color.COMBAT_IMPORTANT}has no more {StatType.name[StatType.PHYARMOR]}{Color.NORMAL}"
+            _o = f"{actor.id}# {Color.COMBAT_IMPORTANT}has no more {StatType.name[StatType.PHYARMOR]}{Color.NORMAL}"
             sound = Audio.BREAK_PHYARMOR
             damage_obj.damage_taker_actor.pretty_broadcast(_s,_o, sound=sound, msg_type=[MessageType.COMBAT], list_pretty_name_objects = [actor])
         if ma > 0 and ma1 <1:
             sound = Audio.BREAK_MAGARMOR
             _s = f"{actor.id}#you {Color.COMBAT_IMPORTANT}have no more {StatType.name[StatType.MAGARMOR]}{Color.NORMAL}"
-            _o = f"{actor.id} {Color.COMBAT_IMPORTANT}has no more {StatType.name[StatType.MAGARMOR]}{Color.NORMAL}"
+            _o = f"{actor.id}# {Color.COMBAT_IMPORTANT}has no more {StatType.name[StatType.MAGARMOR]}{Color.NORMAL}"
             damage_obj.damage_taker_actor.pretty_broadcast(_s,_o, sound=sound, msg_type=[MessageType.COMBAT], list_pretty_name_objects = [actor])
 
 

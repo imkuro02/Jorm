@@ -31,7 +31,7 @@ class EquipSkillManager:
     def unlearn(self, skill_id, amount=1):
         if skill_id not in self.skills:
             systems.utils.debug_print(
-                f"{self.item.name} cant unlearn {skill_id} because it is not learned"
+                f"{self.item.name} cant unlearn {skill_id}# because it is not learned"
             )
             return
 
@@ -672,7 +672,7 @@ class Equipment(Item):
                 reforge_obj = getattr(affects, affliction_to_create)
             except AttributeError:
                 reforge_obj = affects.AffectReforge
-                err = f"cant set affliction object of {affliction_to_create} on {self} of id {self.premade_id} of unique id {self.id} finish_turn()"
+                err = f"cant set affliction object of {affliction_to_create} on {self} of id {self.premade_id} of unique id {self.id}# finish_turn()"
                 self.inventory_manager.owner.simple_broadcast(err, err)
 
 

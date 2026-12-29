@@ -33,7 +33,7 @@ class TradeWindow:
 
         list_pretty_name_objects = [trader]
         trader.pretty_broadcast(
-            f"{trader.id} accept the trade", f"{trader.id} accepts the trade",
+            f"{trader.id}#You accept the trade", f"{trader.id}# accepts the trade",
             list_pretty_name_objects = list_pretty_name_objects
         )
 

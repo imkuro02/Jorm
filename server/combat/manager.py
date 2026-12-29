@@ -104,8 +104,8 @@ class Combat:
         self.participants[participant.id] = participant
         list_pretty_name_objects = [participant]
         participant.pretty_broadcast(
-            f"{participant.id} join the combat",
-            f"{participant.id} joins the combat",
+            f"{participant.id}#You join the combat",
+            f"{participant.id}# joins the combat",
             list_pretty_name_objects = list_pretty_name_objects
         )
         # reset threat to 0 at start of combat
@@ -358,7 +358,7 @@ class Combat:
                 if type(par).__name__ != "Player":
                     continue
                 for i in self.order:
-                    order = order + i.id + " -> "
+                    order = order + i.id+'#' + " -> "
                     list_pretty_name_objects.append(i)
                 
                 # par.send_line(('#'*80)+'\n'+order)

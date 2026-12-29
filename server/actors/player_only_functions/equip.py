@@ -99,8 +99,8 @@ def inventory_equip(self, item, forced=False):
             #    f"You equip {item.name}", f"{self.pretty_name(self)} equips {item.pretty_name(self)}"
             #)
             self.pretty_broadcast(
-                line_self =     f"You equip {item.id}",
-                line_others =   f"{self.id} equips {item.id}",
+                line_self =     f"{self.id}#You equip {item.id}#",
+                line_others =   f"{self.id}# equips {item.id}#",
                 list_pretty_name_objects = [self, item]  
             )
 
@@ -153,8 +153,8 @@ def inventory_unequip(self, item, silent=False):
         self.stat_manager.hp_mp_clamp_update()
         self.sendSound(Audio.ITEM_GET)
         self.pretty_broadcast(
-                line_self =     f"You unequip {item.id}",
-                line_others =   f"{self.id} unequips {item.id}",
+                line_self =     f"{self.id}#You unequip {item.id}#",
+                line_others =   f"{self.id}# unequips {item.id}#",
                 list_pretty_name_objects = [self, item]  
             )
 

@@ -84,8 +84,8 @@ def command_get(self, line):
         return
 
     self.pretty_broadcast(
-        line_self =     f"You get {', '.join(str(obj.id) for obj in items_gotten)}",
-        line_others =   f"{self.id} gets {', '.join(str(obj.id) for obj in items_gotten)}",
+        line_self =     f"{self.id}#You get {', '.join(str(obj.id)+'#' for obj in items_gotten)}",
+        line_others =   f"{self.id} gets {', '.join(str(obj.id)+'#' for obj in items_gotten)}",
         list_pretty_name_objects =  list_pretty_name_objects  
     )
 
@@ -132,8 +132,8 @@ def command_drop(self, line):
         return
 
     self.pretty_broadcast(
-        line_self =     f"You drop {', '.join(str(obj.id) for obj in items_gotten)}",
-        line_others =   f"{self.id} drops {', '.join(str(obj.id) for obj in items_gotten)}",
+        line_self =     f"{self.id}# drop {', '.join(str(obj.id)+'#' for obj in items_gotten)}",
+        line_others =   f"{self.id}# drops {', '.join(str(obj.id)+'#' for obj in items_gotten)}",
         list_pretty_name_objects =  list_pretty_name_objects  
     )
 

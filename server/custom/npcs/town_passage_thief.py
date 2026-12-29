@@ -25,8 +25,8 @@ class CustomPassageThief(Npc):
 
         if self.anger_levels[player] >= 4:
             player.pretty_broadcast(
-                f'{self.id} punches {player.id}#you in the stomach',
-                f'{self.id} punches {player.id} in the stomach',
+                f'{self.id}# punches {player.id}#you in the stomach',
+                f'{self.id}# punches {player.id}# in the stomach',
                 list_pretty_name_objects=[self, player]
             )
             damage_obj = Damage(
@@ -43,8 +43,8 @@ class CustomPassageThief(Npc):
             return True
         else:
             player.pretty_broadcast(
-                f'{self.id} stands in {player.id}#your way, looking annoyed. "There is a line here, {player.id}"',
-                f'{self.id} stands in {player.id}\'s way, looking annoyed. "There is a line here, {player.id}"',
+                f'{self.id}# stands in {player.id}#your way, looking annoyed. "There is a line here, {player.id}#"',
+                f'{self.id}# stands in {player.id}#\'s way, looking annoyed. "There is a line here, {player.id}#"',
                 list_pretty_name_objects=[self, player]
             )
             return True

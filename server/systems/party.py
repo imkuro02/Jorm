@@ -33,8 +33,8 @@ class Party:
         if self.actor != participant:
             list_pretty_name_objects = [self.actor, participant]
             participant.pretty_broadcast(
-                f"{participant.id} join {self.actor.id}'s party. You will automatically follow, and fight with your party.\n(help party for more information)",
-                f"{participant.id} joins the party",
+                f'{participant.id}#You join {self.actor.id}#\'s party. You will automatically follow, and fight with your party.\n(help party for more information)',
+                f'{participant.id}# joins the party',
                 list_pretty_name_objects = list_pretty_name_objects,
                 send_to="room_party",
             )
@@ -45,8 +45,8 @@ class Party:
 
         list_pretty_name_objects = [participant]
         participant.pretty_broadcast(
-            f"{participant.id} leave the party",
-            f"{participant.id} leaves the party",
+            f"{participant.id}#You leave the party",
+            f"{participant.id}# leaves the party",
             list_pretty_name_objects = list_pretty_name_objects,
             send_to="room_party",
         )
@@ -217,8 +217,8 @@ class PartyManager:
         if par in self.party.participants.values():
             list_pretty_name_objects = [par]
             par.pretty_broadcast(
-                f"{par.id} have been kicked from the party",
-                f"{par.id} has been kicked from the party",
+                f"{par.id}#You have been kicked from the party",
+                f"{par.id}# has been kicked from the party",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             self.party.remove_participant(par)
@@ -251,8 +251,8 @@ class PartyManager:
         if par in self.party.participants.values():
             list_pretty_name_objects = [par]
             par.pretty_broadcast(
-                f"{par.id} have been promoted to party leader",
-                f"{par.id} has been promoted to party leader",
+                f"{par.id}#You have been promoted to party leader",
+                f"{par.id}# has been promoted to party leader",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             transferred_rooms = []

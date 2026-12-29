@@ -156,7 +156,7 @@ class Skill:
 
             valid.append(i)
 
-        msg = f'{self.user.name} valid targets = {valid} for skill {self.skill_id}'
+        msg = f'{self.user.name} valid targets = {valid} for skill {self.skill_id}#'
         self.user.simple_broadcast(msg,msg, msg_type = ['debug'])
         return valid
 
@@ -266,14 +266,14 @@ class Skill:
             ):
                 _line_to_send = perspectives["user on user"]
                 
-            _line_to_send = _line_to_send.replace("#USER#", self.user.id)
-            _line_to_send = _line_to_send.replace("#OTHER#", self.other.id)
-            _line_to_send = _line_to_send.replace("#SKILL#", self.id)
+            _line_to_send = _line_to_send.replace("#USER#", self.user.id+'#')
+            _line_to_send = _line_to_send.replace("#OTHER#", self.other.id+'#')
+            _line_to_send = _line_to_send.replace("#SKILL#", self.id+'#')
 
             if self.user.id == receiver.id:
-                _line_to_send = _line_to_send.replace(receiver.id, receiver.id+'#You')
+                _line_to_send = _line_to_send.replace(receiver.id+'#', receiver.id+'#You')
             else:
-                _line_to_send = _line_to_send.replace(receiver.id, receiver.id+'#you')
+                _line_to_send = _line_to_send.replace(receiver.id+'#', receiver.id+'#you')
 
 
             list_pretty_name_objects = [self, self.user, self.other]
@@ -1357,8 +1357,9 @@ class SkillGuardianAngel(Skill):
                 return damage_obj
                 
         if self.skill_id in self.user.skill_manager.cooldowns:
-            br = f'{self.user.id} failed to use {self.id}, its on cooldown!'
-            self.user.pretty_broadcast(br,br,list_pretty_name_objects=[self, self.user], sound = Audio.ERROR)
+            br = f'{self.user.id}#You failed to use {self.id}#, its on cooldown!'
+            br2 = f'{self.user.id} failed to use {self.id}#, its on cooldown!'
+            self.user.pretty_broadcast(br,br2,list_pretty_name_objects=[self, self.user], sound = Audio.ERROR)
             return damage_obj
         
         self.silent_use = True
@@ -1663,8 +1664,8 @@ class SkillSlimeApplyCooldown(Skill):
             x = int(self.calculate_script_value(value = 'duration'))
 
             self.other.skill_manager.add_cooldown(skill_id, x)
-            msg_s = f'Your {SKILLS[skill_id]["name"]} is slimed'
-            msg_o = f'{self.other.id}\'s {SKILLS[skill_id]["name"]} is slimed'
+            msg_s = f'{self.other.id}#your {SKILLS[skill_id]["name"]} is slimed'
+            msg_o = f'{self.other.id}#\'s {SKILLS[skill_id]["name"]} is slimed'
             list_pretty_name_objects = [self.other]
             self.other.pretty_broadcast(msg_s, msg_o, msg_type=[MessageType.COMBAT], list_pretty_name_objects = list_pretty_name_objects)
             
@@ -1910,8 +1911,8 @@ class SkillConsumeCorpse(SkillTargetItem):
 
         super().use()
 
-        msg_o = f'{self.user.id} consumes {self.other.id}'
-        msg_s = f'{self.user.id} consume {self.other.id}'
+        msg_o = f'{self.user.id}# consumes {self.other.id}#'
+        msg_s = f'{self.user.id}#You consume {self.other.id}#'
         list_pretty_name_objects = [self.user, self.other]
         self.user.pretty_broadcast(msg_s, msg_o, list_pretty_name_objects = list_pretty_name_objects)
         self.other.inventory_manager.remove_item(self.other)
@@ -1967,8 +1968,8 @@ class SkillNecromancerRessurect(SkillTargetItem):
 
             # send_line
             list_pretty_name_objects = [self.user]
-            self.user.pretty_broadcast(f'{self.user.id} resurrect {self.other.item_properties['corpse_npc_name']}',
-                f'{self.user.id} resurrects {self.other.item_properties['corpse_npc_id']}',
+            self.user.pretty_broadcast(f'{self.user.id}#You resurrect {self.other.item_properties['corpse_npc_name']}',
+                f'{self.user.id}# resurrects {self.other.item_properties['corpse_npc_id']}',
                 list_pretty_name_objects = list_pretty_name_objects)
 
             npc_class = Npc
@@ -2018,8 +2019,8 @@ class SkillNecromancerRessurect(SkillTargetItem):
 
                 list_pretty_name_objects = [player, self]
                 player.pretty_broadcast(
-                    f'{player.id}#You dismiss {self.id}',
-                    f'{player.id} dismisses {self.id}',
+                    f'{player.id}#You dismiss {self.id}#',
+                    f'{player.id}# dismisses {self.id}#',
                     list_pretty_name_objects = list_pretty_name_objects)
 
                 damage_obj = Damage(
@@ -2056,8 +2057,8 @@ class SkillNecromancerRessurect(SkillTargetItem):
 
                 list_pretty_name_objects = [player]
                 player.pretty_broadcast(
-                    f'{player.id}#You rename {self.name} to "{new_name}"',
-                    f'{player.id} renames {self.name} to "{new_name}"',
+                    f'{player.id}#You rename {self.name} to "{new_name}#"',
+                    f'{player.id}# renames {self.name} to "{new_name}#"',
                     list_pretty_name_objects = list_pretty_name_objects)
 
                 self.name = new_name
@@ -2165,8 +2166,9 @@ class SkillMushroomSpawnSpore(Skill):
 class SkillSummonGoblinBackup(Skill):
     def use(self):
         if self.calculate_script_value('chance') < random.randint(1,100):
-            br = f'{self.user.id} can\'t call for help!'
-            self.user.pretty_broadcast(br, br, list_pretty_name_objects = [self.user])
+            br = f'{self.user.id}#You can\'t call for help!'
+            br2 = f'{self.user.id}# can\'t call for help!'
+            self.user.pretty_broadcast(br, br2, list_pretty_name_objects = [self.user])
             return
 
         super().use()
@@ -2201,7 +2203,7 @@ class SkillAnglerTransform(SkillBoostStat):
         self.silent_use = True
         Skill.use(self)
         list_pretty_name_objects = [self.user]
-        self.user.pretty_broadcast(None, f'{self.user.id}s pupils dilate and jaw dislocates, they grow taller.', list_pretty_name_objects = list_pretty_name_objects)
+        self.user.pretty_broadcast(None, f'{self.user.id}#\'s pupils dilate and jaw dislocates, they grow taller.', list_pretty_name_objects = list_pretty_name_objects)
         super().use(name_of_boost="Grit Blessed", stat=StatType.GRIT, bonus = 1, hidden = True)
         super().use(name_of_boost="Flow Blessed", stat=StatType.FLOW, bonus = 0.5, hidden = True)
         super().use(name_of_boost="Mind Blessed", stat=StatType.MIND, bonus = 0.5, hidden = True)

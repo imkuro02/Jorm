@@ -41,7 +41,7 @@ def command_flee(self, line):
     #    return
 
     list_pretty_name_objects = [self]
-    self.pretty_broadcast('You flee!', f'{self.id} flees!', 
+    self.pretty_broadcast(f'{self.id}#You flee!', f'{self.id}# flees!', 
         list_pretty_name_objects = list_pretty_name_objects, sound = Audio.BUFF)
 
     for par in self.room.combat.participants.values():
@@ -272,8 +272,8 @@ def command_go(self, line = '', room_id = None):
         
         if direction == None:
             self.pretty_broadcast(
-                f'You walk into a wall',
-                f'{self.id} walks into a wall',
+                f'{self.id}#You walk into a wall',
+                f'{self.id}# walks into a wall',
                 sound = Audio.ERROR, send_to = 'room',
                 list_pretty_name_objects = [self],
                 msg_type = [MessageType.MOVEMENT],

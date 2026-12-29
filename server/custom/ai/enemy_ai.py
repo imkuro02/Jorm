@@ -54,7 +54,7 @@ class CowardAI(AI):
             if roll > random.randint(1, 100):
                 # random_dir = random.choice(self.actor.room.exits)
                 list_pretty_name_objects = [self.actor]
-                self.actor.pretty_broadcast(None, f"{self.actor.id} flees!",
+                self.actor.pretty_broadcast(None, f"{self.actor.id}# flees!",
                     list_pretty_name_objects = list_pretty_name_objects)
                 # new_room = random_dir.get_room_obj().id
 
@@ -73,7 +73,7 @@ class CowardAI(AI):
             return True
         list_pretty_name_objects = [self.actor]
         self.actor.simple_broadcast(
-            f"{self.actor.id}", f"{self.actor.id} does nothing!",
+            f"{self.actor.id}#", f"{self.actor.id}# does nothing!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         # self.predict_use_best_skill()
@@ -123,7 +123,7 @@ class BossRatAI(AI):
 
             list_pretty_name_objects = [self.actor]
             self.actor.pretty_broadcast(
-                None, f"{self.actor.id} Devours the rats! healing for {heal}",
+                None, f"{self.actor.id}# Devours the rats! healing for {heal}",
                 list_pretty_name_objects = list_pretty_name_objects
             )
             self.actor.heal(value=heal, silent=True)
@@ -133,7 +133,7 @@ class BossRatAI(AI):
 
         if self.turn == 3:
             list_pretty_name_objects = [self.actor]
-            self.actor.pretty_broadcast(None, f"{self.actor.id} roars loudly!",
+            self.actor.pretty_broadcast(None, f"{self.actor.id}# roars loudly!",
                 list_pretty_name_objects = list_pretty_name_objects)
 
             for i in range(0, random.randint(1, 3)):
@@ -153,7 +153,7 @@ class BossRatAI(AI):
             return True
         list_pretty_name_objects = [self.actor]
         self.actor.simple_broadcast(
-            f"{self.actor.id} do nothing!", f"{self.actor.id} does nothing!",
+            f"{self.actor.id}#You do nothing!", f"{self.actor.id}# does nothing!",
             list_pretty_name_objects = list_pretty_name_objects
         )
         # self.predict_use_best_skill()

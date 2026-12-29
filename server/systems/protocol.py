@@ -838,8 +838,8 @@ This ONE TIME password will not work next time you try to log in.{Color.NORMAL}
         self.actor.new_room_look()
         list_pretty_name_objects = [self.actor]
         self.actor.pretty_broadcast(
-            f'{self.actor.id} logged on',
-            f'{self.actor.id} has logged on',
+            f'{self.actor.id}#You logged on',
+            f'{self.actor.id}# has logged on',
             send_to = 'world', msg_type = [MessageType.SHOUT, MessageType.CHAT],
             list_pretty_name_objects = list_pretty_name_objects
             #sound = 'notif1.wav'
@@ -876,8 +876,8 @@ This ONE TIME password will not work next time you try to log in.{Color.NORMAL}
 
         list_pretty_name_objects = [self.actor]
         self.actor.pretty_broadcast(
-            f'{self.actor.id} logged off',
-            f'{self.actor.id} has logged off',
+            f'{self.actor.id}#You logged off',
+            f'{self.actor.id}# has logged off',
             send_to = 'world', msg_type = [MessageType.SHOUT, MessageType.CHAT],
             list_pretty_name_objects = list_pretty_name_objects
             #sound = 'notif1.wav'
