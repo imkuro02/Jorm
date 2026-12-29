@@ -129,7 +129,7 @@ class Settings:
             #SETTINGS.EMAIL: "",
             SETTINGS.VOL_MASTER: 100,
             SETTINGS.VOL_EFFECTS: 75,
-            SETTINGS.VOL_MUSIC: 50,
+            SETTINGS.VOL_MUSIC: 0,
             SETTINGS.MUTE_WALK: False,
             SETTINGS.COLOR: {
                 "@normal":              "",
