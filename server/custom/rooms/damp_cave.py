@@ -46,10 +46,12 @@ class damp_cave(Room):
         else:
 
             if not has_torch:
-                br = f'{actor.id} can\'t see without a torch!'
-                actor.pretty_broadcast(br,br,list_pretty_name_objects=[actor])
+                br = f'{actor.id}#You can\'t see without a torch!'
+                br2 = f'{actor.id} can\'t see without a torch!'
+                actor.pretty_broadcast(br,br2,list_pretty_name_objects=[actor])
             else:
-                br = f'{actor.id} use a torch to keep the darkness away.'
+                br = f'{actor.id}#You use a torch to keep the darkness away.'
+                br2 = f'{actor.id} use a torch to keep the darkness away.'
                 actor.pretty_broadcast(br,None,list_pretty_name_objects=[actor])
 
         if damage and not quest_completed:
