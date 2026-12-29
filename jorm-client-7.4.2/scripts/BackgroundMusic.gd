@@ -7,8 +7,8 @@ var states = {
 }
 @onready var MAIN = $".."
 @onready var current_song = states['Menu']
-@onready var vol_music = 0
-@onready var vol_master = 0
+@onready var vol_music = 1
+@onready var vol_master = 1
 @onready var vol_desired = 0
 
 func _ready():
@@ -29,13 +29,11 @@ func _process(_delta):
 	#	return
 	last_desired = vol_desired
 	volume_db = last_desired
-	#print(volume_db)
-	
-	
 
 func change_state(state):
+	if (vol_master * vol_music == 0):
+		return
 	if load(states[state]) != stream:
-		
 		var _time1 = 0.0
 		var _time2 = 0.0
 		if state != 'Fighting':
