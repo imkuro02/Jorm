@@ -446,6 +446,9 @@ def use(self, line, silent=False):
 
     self.ai.clear_prediction()
 
+    if self.room.combat.current_actor != self:
+        self.send_line(f'{Color.IMPORTANT}Action queued{Color.NORMAL}')
+
     if _action.name in skill_name_to_id:
         self.ai.prediction = construct_skill(skill_name_to_id[_action.name])(skill_id = skill_name_to_id[_action.name], user = self)
         self.ai.prediction.other = _target
@@ -461,6 +464,7 @@ def use(self, line, silent=False):
         self.ai.clear_prediction()
         return True
 
+    '''
     if self.room.combat.current_actor != self:
         self.send_line(f'{Color.IMPORTANT}Not your turn{Color.NORMAL}')
         return True
@@ -476,6 +480,7 @@ def use(self, line, silent=False):
         #self.ai.use_prediction()
         #self.ai.clear_prediction()
         return True
+    '''
 
     #self.ai.clear_prediction()
     return True

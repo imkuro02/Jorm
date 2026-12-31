@@ -295,7 +295,7 @@ class PartyManager:
         line = " ".join(line.split()[1::]).strip()
 
         best_match, best_score = systems.utils.match_word(
-            command, party_commands.keys(), get_score=True
+            command, list(party_commands.keys()), get_score=True
         )
         if best_score < 75:
             self.actor.send_line(
