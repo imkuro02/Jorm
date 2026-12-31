@@ -5,6 +5,7 @@ from configuration.constants.stat_type import StatType
 from items.manager import load_item
 from systems.quest import QUEST_STATE_TYPES, ObjectiveCountProposal
 from configuration.constants.room_constant import RoomConstant
+from configuration.constants.audio import Audio
 
 class Dialog:
     def __init__(self, _player, _npc, _dialog_tree, start = 'start'):
@@ -524,6 +525,8 @@ class Dialog:
                     self.player.send_line(
                         f"{Color.GOOD}Quest turned in{Color.NORMAL}: {self.player.quest_manager.quests[_answer['id']].name}"
                     )
+                    self.player.sendSound(Audio.QUEST_TURNED_IN)
+
                 else:
                     self.player.send_line(
                         f"{Color.BAD}Quest failed to turn in{Color.NORMAL}: {_answer['id']}"

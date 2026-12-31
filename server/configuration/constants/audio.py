@@ -26,6 +26,9 @@ class Audio:
     DROPLETS = 'droplets.wav'
     STORE_BELL = 'store_bells.mp3'
 
+    QUEST_STARTED =     'notif2.wav'
+    QUEST_TURNED_IN =   'notif3.wav'
+
     # convert CONSTANT name into the value
     def load(key):
         if key == None:

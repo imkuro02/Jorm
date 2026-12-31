@@ -4,6 +4,7 @@ import systems.utils
 from configuration.config import ENEMIES, ITEMS, NPCS, QUESTS
 from configuration.constants.color import Color
 from configuration.constants.stat_type import StatType
+from configuration.constants.audio import Audio
 
 from items.manager import load_item
 from systems.utils import unload
@@ -163,6 +164,7 @@ class QuestManager:
         self.quests[quest_id] = quest
         if silent == False:
             self.actor.send_line(f"{Color.GOOD}New quest{Color.NORMAL}: {quest.name}")
+            self.actor.sendSound(Audio.QUEST_STARTED)
             # self.view(quest.name)
         self.actor.inventory_manager.count_quest_items()
 
@@ -358,6 +360,8 @@ class Quest:
                     self.quest_manager.actor.send_line(
                         f"{Color.GOOD}Quest completed{Color.BACK}: {QUESTS[objective.quest_id]['name']}"
                     )
+                    self.quest_manager.actor.sendSound(Audio.QUEST_STARTED)
+
                     
             if proposal_accepted:
                 break
